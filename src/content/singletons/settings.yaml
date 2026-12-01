@@ -1,11 +1,11 @@
 # TODO: review placeholder values (email, WhatsApp number, office hours).
-businessName: Qualitee
+businessName: QUALITEE
 ownerName: Aaron Southey
 legalName: ''
 email: hello@qualitee.co # TODO: confirm address
 phone: ''
 whatsappNumber: '+447700900000' # TODO: real WhatsApp number, E.164 format
-whatsappPrefill: "Hi Qualitee, I'd like to talk about testing for our product."
+whatsappPrefill: "Hi QUALITEE, I'd like to talk about testing for our product."
 officeHours: 'Mon–Fri, 9am–5:30pm UK time'
 responseTime: 'We reply within 1 working day'
 socials:

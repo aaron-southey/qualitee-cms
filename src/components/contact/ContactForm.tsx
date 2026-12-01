@@ -395,7 +395,7 @@ export default function ContactForm({ services, responseTime }: Props) {
             className="mt-1 size-5 shrink-0 accent-[var(--primary)]"
           />
           <label htmlFor={id('consent')} className="text-sm">
-            I agree that Qualitee may use these details to reply to my enquiry, as described in the{' '}
+            I agree that QUALITEE may use these details to reply to my enquiry, as described in the{' '}
             <a href="/legal/privacy" className="font-semibold text-primary underline underline-offset-4">
               privacy policy
             </a>

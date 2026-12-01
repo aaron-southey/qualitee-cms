@@ -31,11 +31,11 @@ describe('email templates', () => {
 
   it('personalises the auto-reply', () => {
     const r = autoReplyEmail(data, {
-      businessName: 'Qualitee',
+      businessName: 'QUALITEE',
       responseTime: 'We reply within 1 working day',
       siteUrl: 'https://example.co.uk',
     });
-    expect(r.subject).toBe('Thanks for getting in touch with Qualitee');
+    expect(r.subject).toBe('Thanks for getting in touch with QUALITEE');
     expect(r.html).toContain('Hi Eve,');
     expect(r.text).toContain('We reply within 1 working day.');
   });

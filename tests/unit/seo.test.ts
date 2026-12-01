@@ -4,8 +4,8 @@ import { breadcrumbJsonLd, faqJsonLd, articleJsonLd } from '../../src/lib/jsonld
 
 describe('seo helpers', () => {
   it('builds page titles', () => {
-    expect(pageTitle()).toBe('Qualitee | AI speed. Expert judgement.');
-    expect(pageTitle('Services')).toBe('Services | Qualitee');
+    expect(pageTitle()).toBe('QUALITEE | AI speed. Expert judgement.');
+    expect(pageTitle('Services')).toBe('Services | QUALITEE');
   });
 
   it('normalises canonical URLs', () => {

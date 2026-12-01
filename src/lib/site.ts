@@ -1,5 +1,5 @@
 export const SITE = {
-  name: 'Qualitee',
+  name: 'QUALITEE',
   url: 'https://qualitee.co',
   tagline: 'AI speed. Expert judgement.',
   description:

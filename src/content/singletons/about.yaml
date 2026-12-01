@@ -1,6 +1,6 @@
 founderName: Aaron Southey
 founderRole: Founder and Principal QA Consultant
-intro: Qualitee is led by Aaron Southey, a QA automation lead who builds testing that teams trust and businesses can see the value of. The idea behind it is simple. AI can make testing dramatically faster, but someone who knows what good looks like has to be accountable for the result.
+intro: QUALITEE is led by Aaron Southey, a QA automation lead who builds testing that teams trust and businesses can see the value of. The idea behind it is simple. AI can make testing dramatically faster, but someone who knows what good looks like has to be accountable for the result.
 summary: Aaron builds quality engineering from the ground up, from the strategy and the automation to the pipelines and the team habits that make it stick. He is as comfortable working with your developers as presenting to your board.
 sectors: ''
 story: |-
@@ -12,9 +12,9 @@ story: |-
 
   When AI coding agents arrived, I put them to work in my own testing and saw both sides. They can produce in an afternoon what used to take a sprint. They also produce confident nonsense: tests that pass whatever the application does. The answer is not to avoid AI or to trust it blindly. It is to pair it with rigorous expert review.
 
-  That is Qualitee. AI agents handle the volume, and specialist QA engineers review and sign off everything they produce, so you get the speed without the risk. As the team grows, every engineer who joins works the same way.
+  That is QUALITEE. AI agents handle the volume, and specialist QA engineers review and sign off everything they produce, so you get the speed without the risk. As the team grows, every engineer who joins works the same way.
 photo: ../../assets/images/about/photo.jpg
-photoAlt: Aaron Southey, founder of Qualitee
+photoAlt: Aaron Southey, founder of QUALITEE
 highlights: []
 credentials:
   - Quality strategy and roadmaps that connect testing to business outcomes

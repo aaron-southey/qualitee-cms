@@ -3,7 +3,7 @@ import { SITE } from './site';
 export const TITLE_MAX = 60;
 export const DESCRIPTION_MAX = 160;
 
-/** "Page | Qualitee", or just the brand line on the home page. */
+/** "Page | QUALITEE", or just the brand line on the home page. */
 export function pageTitle(title?: string): string {
   if (!title || title === SITE.name) return `${SITE.name} | ${SITE.tagline}`;
   return `${title} | ${SITE.name}`;

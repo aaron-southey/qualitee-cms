@@ -10,7 +10,7 @@ const PAGES = [
 test('home page has a single h1 and primary CTA', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page).toHaveTitle(/Qualitee/);
+  await expect(page).toHaveTitle(/QUALITEE/);
   await expect(page.getByRole('link', { name: 'Book a free consultation' }).first()).toHaveAttribute(
     'href',
     '/contact',

@@ -17,7 +17,7 @@ const required = (label: string, description?: string) =>
 export default config({
   storage: import.meta.env.PROD ? { kind: 'github', repo: GITHUB_REPO } : { kind: 'local' },
   ui: {
-    brand: { name: 'Qualitee' },
+    brand: { name: 'QUALITEE' },
     navigation: {
       Pages: ['home', 'about'],
       Content: ['services', 'caseStudies', 'posts', 'testimonials', 'faqs'],
@@ -33,7 +33,7 @@ export default config({
         businessName: required('Business name'),
         ownerName: required(
           'Owner name',
-          'Shown as "Qualitee is a trading name of …" until a company is registered.',
+          'Shown as "QUALITEE is a trading name of …" until a company is registered.',
         ),
         legalName: fields.text({
           label: 'Registered company name',

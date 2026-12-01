@@ -1,6 +1,6 @@
-# Qualitee website and CMS
+# QUALITEE website and CMS
 
-Marketing site for Qualitee, a UK AI-enabled software testing consultancy. **AI speed. Expert judgement.**
+Marketing site for QUALITEE, a UK AI-enabled software testing consultancy. **AI speed. Expert judgement.**
 
 Built with Astro 7, TypeScript (strict), Tailwind CSS v4 and Keystatic, deployed to Vercel. Pages are prerendered;
 only the Keystatic admin and the contact form action run on the server.
@@ -69,7 +69,7 @@ vercel.json                Security headers
   hides when its title is blank.
 - **Site settings** (email, optional phone, WhatsApp number in E.164 format such as `+447700900000`, office hours,
   LinkedIn, optional Cal.com link) drive the footer, contact page, WhatsApp button, legal pages and structured data.
-- **Business identity:** before incorporation, leave the company fields blank. The footer shows just "© Qualitee";
+- **Business identity:** before incorporation, leave the company fields blank. The footer shows just "© QUALITEE";
   the privacy policy still names the owner as data controller, because UK GDPR requires it. Once incorporated, fill
   in the registered company name, company number and registered office, and the footer, terms and privacy policy
   switch to the company automatically.
