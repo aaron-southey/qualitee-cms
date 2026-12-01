@@ -7,7 +7,11 @@ export const prerender = true;
 
 export const getStaticPaths = (async () => {
   const pages: { slug: string; title: string; eyebrow?: string }[] = [
-    { slug: 'home', title: SITE.tagline, eyebrow: 'AI-enabled software testing' },
+    {
+      slug: 'home',
+      title: 'Ship faster with testing you can trust.',
+      eyebrow: 'AI-enabled software testing',
+    },
     { slug: 'services', title: 'Software testing services for growing product teams', eyebrow: 'Services' },
     {
       slug: 'how-we-work',
