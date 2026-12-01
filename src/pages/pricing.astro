@@ -1,0 +1,99 @@
+---
+import Check from '@lucide/astro/icons/check';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Section from '../components/ui/Section.astro';
+import EngagementCard from '../components/cards/EngagementCard.astro';
+import ProcessSteps from '../components/sections/ProcessSteps.astro';
+import OffersSection from '../components/sections/OffersSection.astro';
+import OutcomeMeasures from '../components/sections/OutcomeMeasures.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { getApproach, getEngagements, getHome, getJourney, getOffers, getPricing } from '../lib/content';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+
+const [pricing, engagements, offers, journey, approach, home] = await Promise.all([
+  getPricing(),
+  getEngagements(),
+  getOffers(),
+  getJourney(),
+  getApproach(),
+  getHome(),
+]);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Pricing', path: '/pricing' },
+];
+---
+
+<BaseLayout
+  title="Pricing"
+  description="Fixed-price QA health checks and automation pilots, monthly retainers and day-rate consultancy, with deliverables, assumptions and exclusions stated up front."
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+>
+  <PageHeader
+    eyebrow="Pricing"
+    title="Clear scope, fixed prices, measured outcomes"
+    intro={pricing.intro}
+    crumbs={crumbs}
+  />
+
+  <Section
+    id="journey"
+    eyebrow="How engagements fit together"
+    title="Start small, prove it, then scale"
+    intro="Each step earns the next. You can stop after any of them and keep everything we have produced."
+  >
+    <ProcessSteps steps={journey} />
+  </Section>
+
+  <Section
+    id="engagements"
+    tone="muted"
+    eyebrow="Engagements"
+    title="What each engagement includes"
+    intro="Every price states what it covers, what it assumes and what is quoted separately, so there are no surprises on either side."
+  >
+    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-engagements>
+      {engagements.map((e) => (
+        <li>
+          <EngagementCard engagement={e} />
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <OffersSection
+    offers={offers}
+    tone="default"
+    title="Packaged specialist engagements"
+    intro="Fixed scope, fixed price, built around the situations teams most often bring to us."
+  />
+
+  <Section
+    id="measures"
+    tone="muted"
+    eyebrow="Outcomes, not hours"
+    title="What we measure"
+    intro="You are paying for faster, safer releases. These are the measures we use to show whether that is happening."
+  >
+    <OutcomeMeasures measures={approach.measures} />
+  </Section>
+
+  <Section id="terms" eyebrow="Commercial terms" title="The small print, up front">
+    <ul class="max-w-3xl space-y-3">
+      {pricing.terms.map((t) => (
+        <li class="flex gap-3">
+          <Check size={20} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+          {t}
+        </li>
+      ))}
+    </ul>
+    {home.foundingOffer?.title && (
+      <p class="mt-8 max-w-3xl rounded-2xl border border-accent/40 bg-surface p-5 text-muted">
+        <span class="font-semibold text-text">{home.foundingOffer.title}:</span> {home.foundingOffer.body}
+      </p>
+    )}
+  </Section>
+
+  <CtaBand />
+</BaseLayout>

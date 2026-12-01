@@ -1,0 +1,4 @@
+question: How will we know it's working?
+answer: We set a baseline in the health check for measures such as regression feedback time, pipeline duration, flaky test rate, critical journey coverage, escaped defects and test maintenance effort, using your own data where it exists. Pilots end with a before-and-after comparison, and retainers include a monthly report against the same measures.
+category: General
+order: 2

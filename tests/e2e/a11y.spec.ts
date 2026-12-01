@@ -7,6 +7,7 @@ const TEMPLATES = [
   '/services',
   '/services/automation-architecture',
   '/how-we-work',
+  '/pricing',
   '/about',
   '/case-studies',
 

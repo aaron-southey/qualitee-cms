@@ -7,16 +7,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import ContactForm from '../components/contact/ContactForm';
 import WhatsAppLink from '../components/contact/WhatsAppLink.astro';
-import { getOffers, getServices, getSettings } from '../lib/content';
+import { getEngagements, getOffers, getServices, getSettings } from '../lib/content';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 
-const [settings, services, allOffers] = await Promise.all([getSettings(), getServices(), getOffers()]);
+const [settings, services, allOffers, engagements] = await Promise.all([
+  getSettings(),
+  getServices(),
+  getOffers(),
+  getEngagements(),
+]);
+// Engagements that map naturally to a service pre-select it; the others leave the choice to the visitor.
+const ENGAGEMENT_SERVICE: Record<string, string> = {
+  'qa-health-check': 'quality-strategy',
+  'automation-pilot': 'automation-architecture',
+};
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Contact', path: '/contact' },
 ];
 const options = services.map((s) => ({ title: s.data.title, slug: s.id }));
-const offers = allOffers.map((o) => ({ title: o.data.title, slug: o.id, serviceSlug: o.data.service.id }));
+const offers = [
+  ...allOffers.map((o) => ({ title: o.data.title, slug: o.id, serviceSlug: o.data.service.id })),
+  ...engagements.map((e) => ({
+    title: e.data.title,
+    slug: e.id,
+    serviceSlug: ENGAGEMENT_SERVICE[e.id] ?? '',
+  })),
+];
 ---
 
 <BaseLayout

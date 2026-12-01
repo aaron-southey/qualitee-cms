@@ -1,0 +1,23 @@
+# Retainer days are priced at a small discount to the day rate in exchange for the initial term.
+title: Monthly retainer
+stage: Ongoing optimisation
+price: From £2,400 / month (4 days)
+duration: 3-month initial term, then rolling monthly
+effort: A fixed number of days each month
+summary: Continued delivery and leadership against an agreed roadmap. Typically a fractional Head of Quality, scaling and optimising automation after a pilot, or both.
+deliverables:
+  - Priorities agreed with you at the start of each month
+  - Delivery against the roadmap, with every AI-assisted change reviewed before merge
+  - Monthly outcome report against your baseline measures
+  - Quarterly roadmap and value review with leadership
+  - Support by email and chat within our response time
+assumptions:
+  - A three-month initial term, then rolling with 30 days notice
+  - Unused days carry over for one month only; extra days at the retainer rate, agreed in advance
+  - Invoiced monthly in advance
+exclusions:
+  - Out-of-hours or on-call support
+  - Work beyond the agreed days without your written approval
+nextStep: As your team grows, we shift from doing the work to coaching your engineers to own it.
+highlight: false
+order: 4

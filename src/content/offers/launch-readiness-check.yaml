@@ -10,5 +10,12 @@ includes:
   - Go or no-go report with prioritised fixes
 duration: 1–2 weeks
 price: Fixed price from £3,950
+assumptions:
+  - One product, with a production-like environment available for load testing
+  - Expected launch traffic and critical journeys agreed in the first two days
+exclusions:
+  - Fixing the issues found
+  - Full WCAG audit (see accessibility compliance sprint)
+  - Security or penetration testing
 service: quality-strategy
 order: 1

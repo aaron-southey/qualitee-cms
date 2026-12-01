@@ -1,0 +1,18 @@
+title: Discovery call
+stage: Discovery
+price: Free
+duration: 30 minutes
+effort: ''
+summary: A focused conversation with Aaron about your product, your release process and what is getting in the way. You leave with an honest view of where you are and whether we can help.
+deliverables:
+  - A senior quality engineer's view of your biggest testing and release risks
+  - A recommended next step, even if that is not working with us
+  - A short written follow-up within one working day
+assumptions:
+  - Video call with someone who knows how your team builds and releases software
+exclusions:
+  - Access to your code, pipelines or systems
+  - A written assessment or proposal (that is what the health check is for)
+nextStep: If there is a fit, most teams book a QA health check.
+highlight: false
+order: 1

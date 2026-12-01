@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 const PAGES = [
   { link: 'Services', path: '/services', heading: /quality engineering services/i },
   { link: 'How we work', path: '/how-we-work', heading: /clear process/i },
+  { link: 'Pricing', path: '/pricing', heading: /fixed prices/i },
   { link: 'Insights', path: '/insights', heading: /software quality/i },
   { link: 'About', path: '/about', heading: /expert judgement/i },
 ];
@@ -70,6 +71,26 @@ test('services index shows the fixed-price offers', async ({ page }) => {
   await page.goto('/services');
   await expect(page.locator('#offers article')).toHaveCount(5);
   await expect(page.locator('#offer-automation-rescue')).toContainText('Fixed price from');
+});
+
+test('pricing lists the engagement ladder with explicit scope', async ({ page }) => {
+  await page.goto('/pricing');
+  await expect(page.locator('[data-engagements] article')).toHaveCount(5);
+  const healthCheck = page.locator('#qa-health-check');
+  await expect(healthCheck).toContainText('Fixed price from');
+  await healthCheck.getByText('Scope, assumptions and exclusions').click();
+  await expect(healthCheck.getByText('Not included')).toBeVisible();
+  // The customer journey links each step to the engagement that delivers it.
+  await expect(page.locator('[data-journey] li')).toHaveCount(5);
+  await page.locator('[data-journey]').getByRole('link', { name: 'Automation pilot' }).click();
+  await expect(page).toHaveURL(/\/pricing#automation-pilot$/);
+});
+
+test('how we work explains each AI workflow and its control', async ({ page }) => {
+  await page.goto('/how-we-work');
+  const workflows = page.locator('[data-ai-workflows] > li');
+  expect(await workflows.count()).toBeGreaterThanOrEqual(3);
+  await expect(workflows.first()).toContainText('Control');
 });
 
 test('theme toggle switches and persists dark mode', async ({ page, isMobile }) => {

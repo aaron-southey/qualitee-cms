@@ -1,0 +1,28 @@
+# Price set Dec 2026, about 10 consultant days. AI-assisted delivery is what makes this scope work at this
+# price; keep the journey limit and access assumptions, they protect the margin.
+title: Automation pilot
+stage: Implementation
+price: Fixed price from £6,500
+duration: 3–4 weeks
+effort: About 10 consultant days
+summary: Proof that AI-led automation works on your product. We architect the framework, automate your most critical journeys at the right layers, and run them in your pipeline, with before-and-after measures.
+deliverables:
+  - Automation framework in your repository, following your conventions
+  - Up to five critical user journeys automated, with supporting API tests
+  - Tests running in your CI/CD pipeline on every change, with clear reporting
+  - AI-assisted workflow for generating and maintaining tests, with a review process your team can follow
+  - Before-and-after measures against the health check baseline
+  - Weekly demo, handover session, documentation and a scale-up plan
+assumptions:
+  - Scope agreed in writing first, usually from the health check roadmap
+  - One web application and its APIs, in one technology stack
+  - A stable test environment, test accounts and data, and CI/CD access from day one
+  - A named developer contact who can answer questions within a working day
+exclusions:
+  - Native mobile apps, performance testing and building test environments
+  - Repairing an existing suite (see automation rescue)
+  - Fixing defects found in your product
+  - Extra journeys, which we quote at the day rate or add to a retainer
+nextStep: Most teams scale the suite and keep improving it through a monthly retainer.
+highlight: false
+order: 3

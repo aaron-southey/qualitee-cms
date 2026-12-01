@@ -9,5 +9,11 @@ includes:
   - Accessibility statement draft
 duration: 2 weeks
 price: Fixed price from £3,950
+assumptions:
+  - Up to five key user journeys on one web product
+  - Fixes available for re-test within the two weeks
+exclusions:
+  - Native mobile apps
+  - Making the fixes, and re-testing beyond the critical issues
 service: performance-and-accessibility
 order: 5

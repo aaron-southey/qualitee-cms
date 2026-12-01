@@ -1,0 +1,44 @@
+---
+import Bot from '@lucide/astro/icons/bot';
+import UserCheck from '@lucide/astro/icons/user-check';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+
+interface Props {
+  workflows: { title: string; ai: string; engineer: string; control: string }[];
+  headingLevel?: 'h3' | 'h4';
+}
+const { workflows, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+
+<!-- Each workflow splits the work explicitly: what the AI does, what the engineer does, and the control. -->
+<ul class="grid gap-6 lg:grid-cols-2" data-ai-workflows>
+  {workflows.map((w) => (
+    <li class="rounded-2xl border border-border bg-surface p-5 md:p-6">
+      <H class="text-xl font-semibold">{w.title}</H>
+      <div class="mt-4 space-y-4 text-sm">
+        <div class="flex gap-3">
+          <Bot size={18} class="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+          <div>
+            <p class="font-semibold">AI agents</p>
+            <p class="mt-0.5 text-muted">{w.ai}</p>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <UserCheck size={18} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+          <div>
+            <p class="font-semibold">Engineer</p>
+            <p class="mt-0.5 text-muted">{w.engineer}</p>
+          </div>
+        </div>
+        <div class="flex gap-3 rounded-xl bg-primary-soft p-3">
+          <ShieldCheck size={18} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+          <div>
+            <p class="font-semibold">Control</p>
+            <p class="mt-0.5">{w.control}</p>
+          </div>
+        </div>
+      </div>
+    </li>
+  ))}
+</ul>
