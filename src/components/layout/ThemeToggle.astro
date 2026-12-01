@@ -1,0 +1,35 @@
+---
+import Sun from '@lucide/astro/icons/sun';
+import Moon from '@lucide/astro/icons/moon';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  class="no-print inline-flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-text"
+  aria-label="Use dark theme"
+  aria-pressed="false"
+>
+  <Moon size={20} class="dark:hidden" aria-hidden="true" />
+  <Sun size={20} class="hidden dark:block" aria-hidden="true" />
+</button>
+
+<script>
+  const sync = (btn: HTMLButtonElement) => {
+    const dark = document.documentElement.classList.contains('dark');
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme');
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    sync(btn);
+    btn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      } catch {
+        /* storage unavailable */
+      }
+      sync(btn);
+    });
+  });
+</script>

@@ -1,0 +1,227 @@
+import { collection, config, fields, singleton } from '@keystatic/core';
+import { ICON_NAMES } from './src/lib/icon-names';
+
+// TODO: set to your GitHub "owner/repo" before deploying.
+const GITHUB_REPO = 'aaron-southey/qualitee-cms' as const;
+
+const iconField = fields.select({
+  label: 'Icon',
+  options: ICON_NAMES.map((n) => ({ label: n, value: n })),
+  defaultValue: ICON_NAMES[0],
+});
+const multiline = (label: string, description?: string) =>
+  fields.text({ label, description, multiline: true, validation: { isRequired: true } });
+const required = (label: string, description?: string) =>
+  fields.text({ label, description, validation: { isRequired: true } });
+
+export default config({
+  storage: import.meta.env.PROD
+    ? { kind: 'github', repo: GITHUB_REPO }
+    : { kind: 'local' },
+  ui: {
+    brand: { name: 'Qualitee' },
+    navigation: {
+      Pages: ['home', 'about'],
+      Content: ['services', 'caseStudies', 'posts', 'testimonials', 'faqs'],
+      Site: ['settings'],
+    },
+  },
+  singletons: {
+    settings: singleton({
+      label: 'Site settings',
+      path: 'src/content/singletons/settings',
+      format: { data: 'yaml' },
+      schema: {
+        businessName: required('Business name'),
+        legalName: required('Registered company name'),
+        email: required('Email'),
+        phone: required('Phone (display format)'),
+        whatsappNumber: fields.text({
+          label: 'WhatsApp number',
+          description: 'E.164 format, e.g. +447700900000',
+          validation: { isRequired: true, pattern: { regex: /^\+[1-9]\d{6,14}$/, message: 'Use E.164 format, e.g. +447700900000' } },
+        }),
+        whatsappPrefill: required('WhatsApp prefill message'),
+        officeHours: required('Office hours'),
+        responseTime: required('Response-time promise'),
+        socials: fields.array(
+          fields.object({ platform: required('Platform'), url: fields.url({ label: 'URL', validation: { isRequired: true } }) }),
+          { label: 'Social links', itemLabel: (p) => p.fields.platform.value },
+        ),
+        companyRegNo: required('Company registration number'),
+        registeredAddress: required('Registered office address'),
+        icoNumber: required('ICO registration number'),
+        calUrl: fields.url({ label: 'Cal.com booking URL', description: 'Optional. Leave blank to hide "Book a call".' }),
+      },
+    }),
+    home: singleton({
+      label: 'Home page',
+      path: 'src/content/singletons/home',
+      format: { data: 'yaml' },
+      schema: {
+        hero: fields.object({
+          eyebrow: required('Eyebrow'),
+          headline: required('Headline'),
+          subheadline: multiline('Subheadline'),
+          primaryCta: required('Primary button'),
+          secondaryCta: required('Secondary button'),
+        }, { label: 'Hero' }),
+        proofPoints: fields.array(
+          fields.object({ value: required('Value'), label: required('Label') }),
+          { label: 'Proof points', itemLabel: (p) => `${p.fields.value.value} ${p.fields.label.value}` },
+        ),
+        valueProps: fields.array(
+          fields.object({ title: required('Title'), body: multiline('Body'), icon: iconField }),
+          { label: 'Value propositions', itemLabel: (p) => p.fields.title.value },
+        ),
+        howItWorks: fields.object({
+          title: required('Title'),
+          intro: multiline('Intro'),
+          steps: fields.array(
+            fields.object({
+              actor: fields.select({ label: 'Who', options: [{ label: 'AI agents', value: 'ai' }, { label: 'QA lead', value: 'human' }], defaultValue: 'ai' }),
+              title: required('Title'),
+              body: multiline('Body'),
+            }),
+            { label: 'Steps', itemLabel: (p) => p.fields.title.value },
+          ),
+        }, { label: 'How AI + expert oversight works' }),
+        process: fields.array(
+          fields.object({ title: required('Title'), body: multiline('Body') }),
+          { label: 'Process steps', itemLabel: (p) => p.fields.title.value },
+        ),
+        logos: fields.array(fields.object({ name: required('Client name') }), {
+          label: 'Client logos (text wordmarks)',
+          itemLabel: (p) => p.fields.name.value,
+        }),
+        featuredCaseStudy: fields.relationship({ label: 'Featured case study', collection: 'caseStudies' }),
+        cta: fields.object({ title: required('Title'), body: multiline('Body'), button: required('Button') }, { label: 'CTA band' }),
+      },
+    }),
+    about: singleton({
+      label: 'About page',
+      path: 'src/content/singletons/about',
+      format: { data: 'yaml' },
+      schema: {
+        founderName: required('Founder name'),
+        founderRole: required('Founder role'),
+        intro: multiline('Intro'),
+        story: multiline('Founder story', 'Separate paragraphs with a blank line.'),
+        photo: fields.image({
+          label: 'Founder photo',
+          directory: 'src/assets/images/about',
+          publicPath: '../../assets/images/about/',
+        }),
+        photoAlt: required('Photo alt text'),
+        credentials: fields.array(required('Credential'), { label: 'Credentials', itemLabel: (p) => p.value }),
+        principles: fields.array(
+          fields.object({ title: required('Title'), body: multiline('Body') }),
+          { label: 'Principles / values', itemLabel: (p) => p.fields.title.value },
+        ),
+      },
+    }),
+  },
+  collections: {
+    services: collection({
+      label: 'Services',
+      path: 'src/content/services/*',
+      slugField: 'title',
+      format: { data: 'yaml' },
+      columns: ['title', 'order'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        summary: multiline('Summary'),
+        icon: iconField,
+        problem: multiline('The problem'),
+        approach: multiline('Our approach'),
+        deliverables: fields.array(required('Deliverable'), { label: 'Deliverables', itemLabel: (p) => p.value }),
+        outcomes: fields.array(required('Outcome'), { label: 'Outcomes', itemLabel: (p) => p.value }),
+        faqs: fields.array(
+          fields.object({ question: required('Question'), answer: multiline('Answer') }),
+          { label: 'FAQs', itemLabel: (p) => p.fields.question.value },
+        ),
+        order: fields.integer({ label: 'Order', defaultValue: 100 }),
+      },
+    }),
+    caseStudies: collection({
+      label: 'Case studies',
+      path: 'src/content/case-studies/*',
+      slugField: 'title',
+      format: { data: 'yaml' },
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        client: required('Client', 'Can be anonymised, e.g. "Series B fintech"'),
+        sector: required('Sector'),
+        summary: multiline('Summary'),
+        challenge: multiline('Challenge'),
+        solution: multiline('Solution'),
+        results: fields.array(
+          fields.object({ metric: required('Metric'), label: required('Label') }),
+          { label: 'Results', itemLabel: (p) => `${p.fields.metric.value} ${p.fields.label.value}` },
+        ),
+        testimonial: fields.relationship({ label: 'Testimonial', collection: 'testimonials' }),
+        services: fields.array(fields.relationship({ label: 'Service', collection: 'services' }), {
+          label: 'Services used',
+          itemLabel: (p) => p.value ?? '',
+        }),
+        date: fields.date({ label: 'Date', validation: { isRequired: true } }),
+      },
+    }),
+    posts: collection({
+      label: 'Insights',
+      path: 'src/content/posts/*',
+      slugField: 'title',
+      format: { contentField: 'body' },
+      entryLayout: 'content',
+      columns: ['title', 'date'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        excerpt: multiline('Excerpt'),
+        cover: fields.image({
+          label: 'Cover image',
+          directory: 'src/assets/images/posts',
+          publicPath: '../../assets/images/posts/',
+        }),
+        coverAlt: fields.text({ label: 'Cover alt text' }),
+        author: required('Author'),
+        date: fields.date({ label: 'Date', validation: { isRequired: true } }),
+        tags: fields.array(required('Tag'), { label: 'Tags', itemLabel: (p) => p.value }),
+        draft: fields.checkbox({ label: 'Draft', defaultValue: false }),
+        body: fields.markdoc({ label: 'Body', extension: 'mdoc' }),
+      },
+    }),
+    testimonials: collection({
+      label: 'Testimonials',
+      path: 'src/content/testimonials/*',
+      slugField: 'name',
+      format: { data: 'yaml' },
+      schema: {
+        name: fields.slug({ name: { label: 'Name' } }),
+        quote: multiline('Quote'),
+        role: required('Role'),
+        company: required('Company'),
+        consent: fields.checkbox({
+          label: 'Client has consented to publication',
+          description: 'Testimonials are hidden on the site unless this is ticked.',
+          defaultValue: false,
+        }),
+      },
+    }),
+    faqs: collection({
+      label: 'FAQs',
+      path: 'src/content/faqs/*',
+      slugField: 'question',
+      format: { data: 'yaml' },
+      schema: {
+        question: fields.slug({ name: { label: 'Question' } }),
+        answer: multiline('Answer'),
+        category: fields.select({
+          label: 'Category',
+          options: ['General', 'Services', 'AI and data', 'Commercial'].map((c) => ({ label: c, value: c })),
+          defaultValue: 'General',
+        }),
+        order: fields.integer({ label: 'Order', defaultValue: 100 }),
+      },
+    }),
+  },
+});

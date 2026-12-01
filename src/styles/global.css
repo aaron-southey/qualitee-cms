@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Every text/background pair below meets WCAG AA (4.5:1). */
+:root {
+  color-scheme: light;
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --surface-2: #eef3f2;
+  --text: #0f2a33;
+  --text-muted: #4a5d63;
+  --border: #d5dedd;
+  --primary: #1a5f66;
+  --primary-strong: #0f3f45;
+  --primary-contrast: #ffffff;
+  --primary-soft: #e1efed;
+  --accent: #b93c0c;
+  --accent-hover: #93300a;
+  --accent-contrast: #ffffff;
+  --focus: #b93c0c;
+  --success: #166534;
+  --danger: #b42318;
+  --ink: #0f2a33;
+  --on-ink: #f3f7f6;
+  --on-ink-muted: #b9cbcc;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0b1a1f;
+  --surface: #10252c;
+  --surface-2: #163139;
+  --text: #e8efee;
+  --text-muted: #a9babc;
+  --border: #29464f;
+  --primary: #6cc9c6;
+  --primary-strong: #9fe0dc;
+  --primary-contrast: #0b1a1f;
+  --primary-soft: #143a40;
+  --accent: #f4a066;
+  --accent-hover: #f8bb8f;
+  --accent-contrast: #1c0d04;
+  --focus: #f4a066;
+  --success: #7ad69a;
+  --danger: #ff9b8f;
+  --ink: #071317;
+  --on-ink: #f3f7f6;
+  --on-ink-muted: #b9cbcc;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-muted: var(--on-ink-muted);
+  --font-heading: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    line-height: 1.15;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--text);
+  }
+}
+
+/* Subtle reveal motion, disabled when users prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal 0.6s ease-out both;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

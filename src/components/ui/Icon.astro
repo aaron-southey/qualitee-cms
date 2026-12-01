@@ -1,0 +1,39 @@
+---
+import Bot from '@lucide/astro/icons/bot';
+import BrainCircuit from '@lucide/astro/icons/brain-circuit';
+import ClipboardCheck from '@lucide/astro/icons/clipboard-check';
+import GitBranch from '@lucide/astro/icons/git-branch';
+import Gauge from '@lucide/astro/icons/gauge';
+import Eye from '@lucide/astro/icons/eye';
+import UserCheck from '@lucide/astro/icons/user-check';
+import GraduationCap from '@lucide/astro/icons/graduation-cap';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Workflow from '@lucide/astro/icons/workflow';
+import SearchCheck from '@lucide/astro/icons/search-check';
+import Sparkles from '@lucide/astro/icons/sparkles';
+import type { IconName } from '../../lib/icon-names';
+
+interface Props {
+  name: IconName | string;
+  size?: number;
+  class?: string;
+}
+const { name, size = 24, class: className } = Astro.props;
+const map = {
+  bot: Bot,
+  'brain-circuit': BrainCircuit,
+  'clipboard-check': ClipboardCheck,
+  'git-branch': GitBranch,
+  gauge: Gauge,
+  eye: Eye,
+  'user-check': UserCheck,
+  'graduation-cap': GraduationCap,
+  'shield-check': ShieldCheck,
+  workflow: Workflow,
+  'search-check': SearchCheck,
+  sparkles: Sparkles,
+} as const;
+const Component = map[name as IconName] ?? Sparkles;
+---
+
+<Component size={size} class={className} aria-hidden="true" stroke-width={1.75} />

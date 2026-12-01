@@ -1,0 +1,151 @@
+import { defineCollection, reference } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { ICON_NAMES } from './lib/icon-names';
+import { E164_REGEX } from './lib/whatsapp';
+
+const singleton = (name: string) =>
+  glob({ pattern: `${name}.yaml`, base: './src/content/singletons' });
+const yamlDir = (dir: string) => glob({ pattern: '*.yaml', base: `./src/content/${dir}` });
+
+const optionalUrl = z.union([z.url(), z.literal('')]).nullish();
+
+const settings = defineCollection({
+  loader: singleton('settings'),
+  schema: z.object({
+    businessName: z.string(),
+    legalName: z.string(),
+    email: z.email(),
+    phone: z.string(),
+    whatsappNumber: z.string().regex(E164_REGEX, 'WhatsApp number must be E.164, e.g. +447700900000'),
+    whatsappPrefill: z.string(),
+    officeHours: z.string(),
+    responseTime: z.string(),
+    socials: z.array(z.object({ platform: z.string(), url: z.url() })).default([]),
+    companyRegNo: z.string(),
+    registeredAddress: z.string(),
+    icoNumber: z.string(),
+    calUrl: optionalUrl,
+  }),
+});
+
+const home = defineCollection({
+  loader: singleton('home'),
+  schema: z.object({
+    hero: z.object({
+      eyebrow: z.string(),
+      headline: z.string(),
+      subheadline: z.string(),
+      primaryCta: z.string(),
+      secondaryCta: z.string(),
+    }),
+    proofPoints: z.array(z.object({ value: z.string(), label: z.string() })),
+    valueProps: z.array(
+      z.object({ title: z.string(), body: z.string(), icon: z.enum(ICON_NAMES) }),
+    ),
+    howItWorks: z.object({
+      title: z.string(),
+      intro: z.string(),
+      steps: z.array(
+        z.object({ actor: z.enum(['ai', 'human']), title: z.string(), body: z.string() }),
+      ),
+    }),
+    process: z.array(z.object({ title: z.string(), body: z.string() })),
+    logos: z.array(z.object({ name: z.string() })).default([]),
+    featuredCaseStudy: reference('caseStudies').nullish(),
+    cta: z.object({ title: z.string(), body: z.string(), button: z.string() }),
+  }),
+});
+
+const about = defineCollection({
+  loader: singleton('about'),
+  schema: ({ image }) =>
+    z.object({
+      founderName: z.string(),
+      founderRole: z.string(),
+      intro: z.string(),
+      story: z.string(),
+      photo: image().nullish(),
+      photoAlt: z.string(),
+      credentials: z.array(z.string()),
+      principles: z.array(z.object({ title: z.string(), body: z.string() })),
+    }),
+});
+
+const services = defineCollection({
+  loader: yamlDir('services'),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    icon: z.enum(ICON_NAMES),
+    problem: z.string(),
+    approach: z.string(),
+    deliverables: z.array(z.string()),
+    outcomes: z.array(z.string()),
+    faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
+    order: z.number().int().default(100),
+  }),
+});
+
+const testimonials = defineCollection({
+  loader: yamlDir('testimonials'),
+  schema: z.object({
+    name: z.string(),
+    quote: z.string(),
+    role: z.string(),
+    company: z.string(),
+    consent: z.boolean().default(false),
+  }),
+});
+
+const caseStudies = defineCollection({
+  loader: yamlDir('case-studies'),
+  schema: z.object({
+    title: z.string(),
+    client: z.string(),
+    sector: z.string(),
+    summary: z.string(),
+    challenge: z.string(),
+    solution: z.string(),
+    results: z.array(z.object({ metric: z.string(), label: z.string() })),
+    testimonial: reference('testimonials').nullish(),
+    services: z.array(reference('services')).default([]),
+    date: z.coerce.date(),
+  }),
+});
+
+const posts = defineCollection({
+  loader: glob({ pattern: '*.mdoc', base: './src/content/posts' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      excerpt: z.string(),
+      cover: image().nullish(),
+      coverAlt: z.string().default(''),
+      author: z.string(),
+      date: z.coerce.date(),
+      tags: z.array(z.string()).default([]),
+      draft: z.boolean().default(false),
+    }),
+});
+
+const faqs = defineCollection({
+  loader: yamlDir('faqs'),
+  schema: z.object({
+    question: z.string(),
+    answer: z.string(),
+    category: z.enum(['General', 'Services', 'AI and data', 'Commercial']),
+    order: z.number().int().default(100),
+  }),
+});
+
+export const collections = {
+  settings,
+  home,
+  about,
+  services,
+  testimonials,
+  caseStudies,
+  posts,
+  faqs,
+};

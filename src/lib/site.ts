@@ -1,0 +1,36 @@
+export const SITE = {
+  name: 'Qualitee',
+  url: 'https://www.qualitee.co.uk', // TODO: confirm production domain
+  tagline: 'AI speed. Expert judgement.',
+  description:
+    'UK software testing consultancy. AI agents speed up the testing work; an experienced QA lead reviews and signs off everything they produce.',
+  locale: 'en_GB',
+} as const;
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export const MAIN_NAV: NavItem[] = [
+  { label: 'Services', href: '/services' },
+  { label: 'How we work', href: '/how-we-work' },
+  { label: 'Case studies', href: '/case-studies' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'About', href: '/about' },
+];
+
+export const FOOTER_NAV: NavItem[] = [
+  ...MAIN_NAV,
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
+];
+
+export const LEGAL_NAV: NavItem[] = [
+  { label: 'Privacy', href: '/legal/privacy' },
+  { label: 'Cookies', href: '/legal/cookies' },
+  { label: 'Terms', href: '/legal/terms' },
+  { label: 'AI use statement', href: '/legal/ai-use' },
+];
+
+export const PRIMARY_CTA: NavItem = { label: 'Book a free consultation', href: '/contact' };
