@@ -4,7 +4,7 @@ async function fillValid(page: Page) {
   await page.getByLabel('Name').fill('Ada Lovelace');
   await page.getByLabel('Work email').fill('ada@example.com');
   await page.getByLabel('Company').fill('Analytical Engines');
-  await page.getByLabel('Service of interest').selectOption('Team training');
+  await page.getByLabel('Service of interest').selectOption('QA health check');
   await page.getByLabel('How can we help?').fill('We would like a workshop on Playwright for our team.');
   await page.getByLabel(/I agree/).check();
 }

@@ -25,6 +25,11 @@ export async function getCaseStudies() {
   return items.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+/** Case studies are hidden from navigation until at least one exists. */
+export async function hasCaseStudies() {
+  return (await getCollection('caseStudies')).length > 0;
+}
+
 export async function getFaqs() {
   const items = await getCollection('faqs');
   return items.sort((a, b) => a.data.order - b.data.order);

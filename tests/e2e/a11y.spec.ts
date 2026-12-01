@@ -9,7 +9,7 @@ const TEMPLATES = [
   '/how-we-work',
   '/about',
   '/case-studies',
-  '/case-studies/fintech-regression-from-days-to-minutes',
+
   '/insights',
   '/insights/reviewing-ai-generated-tests',
   '/insights/tags/accessibility',

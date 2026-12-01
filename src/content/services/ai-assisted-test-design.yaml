@@ -18,4 +18,4 @@ outcomes:
 faqs:
   - question: Do you put our code or data into public AI models?
     answer: No. We use enterprise AI services that contractually exclude customer data from model training, and we agree what can be shared before we start. See our AI use statement.
-order: 2
+order: 3

@@ -1,18 +1,17 @@
-# TODO: replace every placeholder value in this file with real business details.
+# TODO: review placeholder values (email, WhatsApp number, office hours).
 businessName: Qualitee
-legalName: 'TODO: Qualitee Ltd'
+ownerName: Aaron Southey
+legalName: ''
 email: hello@qualitee.co.uk # TODO: confirm address
-phone: '+44 20 7946 0000' # TODO: real phone number (this is an Ofcom drama number)
+phone: ''
 whatsappNumber: '+447700900000' # TODO: real WhatsApp number, E.164 format
 whatsappPrefill: "Hi Qualitee, I'd like to talk about testing for our product."
 officeHours: 'Mon–Fri, 9am–5:30pm UK time'
 responseTime: 'We reply within 1 working day'
 socials:
   - platform: LinkedIn
-    url: https://www.linkedin.com/company/todo-qualitee # TODO
-  - platform: GitHub
-    url: https://github.com/todo-qualitee # TODO
-companyRegNo: 'TODO: 00000000'
-registeredAddress: 'TODO: Registered office address, City, POSTCODE'
-icoNumber: 'TODO: ZA000000'
+    url: https://www.linkedin.com/company/qualiteeuk
+companyRegNo: ''
+registeredAddress: ''
+icoNumber: '' # TODO: pay the ICO data protection fee and add the number
 calUrl: '' # TODO: optional Cal.com booking link, e.g. https://cal.com/qualitee/intro

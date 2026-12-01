@@ -13,4 +13,4 @@ deliverables:
 outcomes:
   - Problems caught on the pull request, not in production
   - Faster, more predictable releases
-order: 4
+order: 5

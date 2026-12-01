@@ -2,12 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 import Section from '../../components/ui/Section.astro';
+import Button from '../../components/ui/Button.astro';
 import CaseStudyCard from '../../components/cards/CaseStudyCard.astro';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import { getCaseStudies } from '../../lib/content';
 import { breadcrumbJsonLd } from '../../lib/jsonld';
 
 const studies = await getCaseStudies();
+const empty = studies.length === 0;
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Case studies', path: '/case-studies' },
@@ -18,21 +20,41 @@ const crumbs = [
   title="Case studies"
   description="How startups and scale-ups ship faster with AI-assisted, expert-reviewed software testing."
   jsonLd={[breadcrumbJsonLd(crumbs)]}
+  noindex={empty}
 >
   <PageHeader
     eyebrow="Case studies"
-    title="Results from real engagements"
-    intro="Some clients are anonymised at their request. The numbers are real."
+    title={empty ? 'Case studies are on the way' : 'Results from real engagements'}
+    intro={
+      empty
+        ? 'We are working with our first founding clients now and will publish results here, with their permission.'
+        : 'Some clients are anonymised at their request.'
+    }
     crumbs={crumbs}
   />
   <Section>
-    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {studies.map((s) => (
-        <li>
-          <CaseStudyCard study={s} headingLevel="h2" />
-        </li>
-      ))}
-    </ul>
+    {empty ? (
+      <div class="max-w-2xl">
+        <p class="text-lg text-muted">
+          In the meantime, the best way to judge the work is to see it. A fixed-price QA health check gives
+          you a clear, prioritised plan within two weeks, with no commitment to anything further.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href="/services/qa-health-check">About the health check</Button>
+          <Button href="/how-we-work" variant="secondary">
+            How we work
+          </Button>
+        </div>
+      </div>
+    ) : (
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {studies.map((s) => (
+          <li>
+            <CaseStudyCard study={s} headingLevel="h2" />
+          </li>
+        ))}
+      </ul>
+    )}
   </Section>
   <CtaBand />
 </BaseLayout>

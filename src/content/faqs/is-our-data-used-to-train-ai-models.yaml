@@ -1,4 +1,3 @@
-# TODO: review placeholder answer with your actual tool providers.
 question: Is our code or data used to train AI models?
 answer: No. We only use AI services whose terms exclude customer data from model training, we agree with you up front what can be shared, and we never use production personal data in prompts. Our AI use statement has the details.
 category: AI and data

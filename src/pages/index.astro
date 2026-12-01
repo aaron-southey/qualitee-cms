@@ -129,23 +129,45 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
     </p>
   </Section>
 
-  <!-- Proof -->
-  <Section id="proof" eyebrow="Proof" title="Trusted by product teams">
-    {home.logos.length > 0 && (
-      <ul class="mb-12 flex flex-wrap items-center gap-x-10 gap-y-4" aria-label="Selected clients">
-        {home.logos.map((l) => (
-          <li class="font-heading text-lg font-semibold text-muted">{l.name}</li>
+  <!-- Founding client offer (shown while building a track record) -->
+  {home.foundingOffer?.title && (
+    <section aria-labelledby="founding-title" class="py-16 md:py-20">
+      <div class="container-site">
+        <div class="flex flex-col gap-6 rounded-3xl border border-accent/40 bg-surface p-8 md:flex-row md:items-center md:justify-between md:p-12">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Now booking</p>
+            <h2 id="founding-title" class="mt-3 text-3xl font-semibold">
+              {home.foundingOffer.title}
+            </h2>
+            <p class="mt-4 text-lg text-muted">{home.foundingOffer.body}</p>
+          </div>
+          <Button href={`${PRIMARY_CTA.href}`} size="lg" class="shrink-0">
+            {home.foundingOffer.button}
+          </Button>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Proof: only rendered once real, consented testimonials or client logos exist -->
+  {(testimonials.length > 0 || home.logos.length > 0) && (
+    <Section id="proof" eyebrow="Proof" title="What clients say">
+      {home.logos.length > 0 && (
+        <ul class="mb-12 flex flex-wrap items-center gap-x-10 gap-y-4" aria-label="Selected clients">
+          {home.logos.map((l) => (
+            <li class="font-heading text-lg font-semibold text-muted">{l.name}</li>
+          ))}
+        </ul>
+      )}
+      <ul class="grid gap-6 md:grid-cols-3">
+        {testimonials.slice(0, 3).map((t) => (
+          <li>
+            <TestimonialCard testimonial={t} />
+          </li>
         ))}
       </ul>
-    )}
-    <ul class="grid gap-6 md:grid-cols-3">
-      {testimonials.slice(0, 3).map((t) => (
-        <li>
-          <TestimonialCard testimonial={t} />
-        </li>
-      ))}
-    </ul>
-  </Section>
+    </Section>
+  )}
 
   {featured && (
     <Section id="featured-case-study" tone="muted" eyebrow="Featured case study" title={featured.data.title}>

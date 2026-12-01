@@ -21,4 +21,4 @@ faqs:
     answer: Whatever fits your stack. We most often use Playwright for web, Appium or Detox for mobile, and Playwright or REST-assured for APIs. We avoid proprietary tooling that locks you in.
   - question: Who owns the code?
     answer: You do. Everything lives in your repository from day one.
-order: 1
+order: 2

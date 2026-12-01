@@ -31,9 +31,19 @@ export default config({
       format: { data: 'yaml' },
       schema: {
         businessName: required('Business name'),
-        legalName: required('Registered company name'),
+        ownerName: required(
+          'Owner name',
+          'Shown as "Qualitee is a trading name of …" until a company is registered.',
+        ),
+        legalName: fields.text({
+          label: 'Registered company name',
+          description: 'Leave blank until the company is incorporated.',
+        }),
         email: required('Email'),
-        phone: required('Phone (display format)'),
+        phone: fields.text({
+          label: 'Phone (display format)',
+          description: 'Optional. Leave blank to hide.',
+        }),
         whatsappNumber: fields.text({
           label: 'WhatsApp number',
           description: 'E.164 format, e.g. +447700900000',
@@ -52,9 +62,15 @@ export default config({
           }),
           { label: 'Social links', itemLabel: (p) => p.fields.platform.value },
         ),
-        companyRegNo: required('Company registration number'),
-        registeredAddress: required('Registered office address'),
-        icoNumber: required('ICO registration number'),
+        companyRegNo: fields.text({
+          label: 'Company registration number',
+          description: 'Optional. Leave blank until incorporated.',
+        }),
+        registeredAddress: fields.text({
+          label: 'Registered office or business address',
+          description: 'Optional. Shown in the footer and legal pages when set.',
+        }),
+        icoNumber: fields.text({ label: 'ICO registration number', description: 'Optional.' }),
         calUrl: fields.url({
           label: 'Cal.com booking URL',
           description: 'Optional. Leave blank to hide "Book a call".',
@@ -106,12 +122,20 @@ export default config({
           },
           { label: 'How AI + expert oversight works' },
         ),
+        foundingOffer: fields.object(
+          {
+            title: fields.text({ label: 'Title' }),
+            body: fields.text({ label: 'Body', multiline: true }),
+            button: fields.text({ label: 'Button' }),
+          },
+          { label: 'Founding client offer', description: 'Leave the title blank to hide this section.' },
+        ),
         process: fields.array(fields.object({ title: required('Title'), body: multiline('Body') }), {
           label: 'Process steps',
           itemLabel: (p) => p.fields.title.value,
         }),
         logos: fields.array(fields.object({ name: required('Client name') }), {
-          label: 'Client logos (text wordmarks)',
+          label: 'Client logos (text wordmarks, only with permission)',
           itemLabel: (p) => p.fields.name.value,
         }),
         featuredCaseStudy: fields.relationship({ label: 'Featured case study', collection: 'caseStudies' }),

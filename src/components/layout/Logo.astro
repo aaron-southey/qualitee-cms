@@ -1,20 +1,18 @@
 ---
+import LogoMark from './LogoMark.astro';
 interface Props {
   class?: string;
+  tagline?: boolean;
 }
+const { class: className, tagline = false } = Astro.props;
 ---
 
-<span class:list={['inline-flex items-center gap-2', Astro.props.class]}>
-  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-    <rect width="32" height="32" rx="8" class="fill-primary"></rect>
-    <path
-      d="M9 16.5l4.5 4.5L23 11.5"
-      fill="none"
-      stroke-width="3"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="stroke-primary-contrast"
-    ></path>
-  </svg>
-  <span class="font-heading text-xl font-semibold tracking-tight">Qualitee</span>
+<span class:list={['inline-flex items-center gap-2.5', className]}>
+  <LogoMark />
+  <span class="flex flex-col leading-none">
+    <span class="font-heading text-lg font-medium tracking-[0.22em] uppercase">Qualitee</span>
+    {tagline && (
+      <span class="mt-1 font-heading text-[0.7rem] tracking-wide text-muted">Software testing solutions</span>
+    )}
+  </span>
 </span>

@@ -1,16 +1,17 @@
-# TODO: review and replace placeholder copy.
-title: Fractional QA lead
-summary: Senior QA leadership a few days a month, without the cost of a full-time hire.
+# TODO: review copy.
+title: Fractional QA lead and team coaching
+summary: Expert QA leadership a few days a month, plus hands-on coaching for your engineers, without the cost of a full-time hire.
 icon: user-check
 problem: |-
-  You are too early or too lean for a full-time head of QA, but quality decisions are being made by default rather than design.
+  You are too early or too lean for a full-time head of QA, but quality decisions are being made by default rather than design, and your engineers want to write better tests.
 approach: |-
-  An experienced QA lead joins your team on a regular cadence: setting strategy, coaching engineers, reviewing test approaches, and owning release readiness. AI agents handle much of the routine analysis and test upkeep between visits.
+  A QA lead joins your team on a regular cadence: setting strategy, reviewing test approaches, owning release readiness and coaching engineers through code-first workshops on your own codebase. AI agents handle much of the routine analysis and test upkeep between sessions.
 deliverables:
   - Quality strategy and ownership model
   - Regular release-readiness reviews
+  - Hands-on workshops (Playwright, API testing, reviewing AI-generated tests)
   - Hiring support for your first QA roles
 outcomes:
-  - Consistent quality leadership
-  - A team that owns quality, not a bottleneck
+  - Consistent quality leadership at a fraction of the cost
+  - A team that owns quality, rather than a bottleneck
 order: 7

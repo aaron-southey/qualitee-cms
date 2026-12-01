@@ -1,20 +1,24 @@
-# TODO: replace founder details, story, credentials and photo with real information.
-founderName: 'TODO: Founder Name'
-founderRole: Founder and Principal QA Lead
-intro: Qualitee was founded on a simple belief. AI can make testing dramatically faster, but only an experienced human can decide whether the testing is any good.
+# TODO: confirm the expertise list, add a real photo, and add one or two concrete examples to the story.
+founderName: Aaron Southey
+founderRole: Founder and Principal QA Consultant
+intro: Qualitee was founded by Aaron Southey, a test automation specialist who builds quality into fast-moving product teams. The idea is simple. AI can make testing dramatically faster, but someone who knows what good looks like has to be accountable for the result.
 story: |-
-  TODO: I have spent more than fifteen years building test automation and leading QA teams, from early-stage startups to regulated enterprises. I have seen automation projects deliver huge value, and I have seen thousands of tests that checked nothing useful.
+  I work where test automation, delivery pipelines and product risk meet. My focus is testing that earns its keep: suites that catch real defects, run fast enough that developers rely on them, and are clear enough that a team can own them.
 
-  When AI coding agents arrived, I saw both sides again. They can produce in an afternoon what used to take a sprint. They also produce confident nonsense. The answer is not to avoid AI, or to trust it blindly, but to pair it with someone who knows what good looks like.
+  I design automation frameworks from the ground up, rescue flaky suites that nobody trusts, build quality gates into CI/CD, and work alongside developers, product owners and leadership to decide what is worth testing and what is not. TODO: add one or two concrete examples here (sector, scale, outcome), without naming employers or clients unless you have permission.
 
-  That is what Qualitee does. Our agents handle the volume. I review and sign off everything they produce, so you get speed and judgement together.
+  When AI coding agents arrived, I put them to work in my own testing and saw both sides. They can produce in an afternoon what used to take a sprint. They also produce confident nonsense: tests that pass whatever the application does. The answer is not to avoid AI or to trust it blindly. It is to pair it with rigorous expert review.
+
+  That is Qualitee. AI agents handle the volume. I review and sign off everything they produce, so you get the speed without the risk.
 photo: ../../assets/images/about/photo.jpg
-photoAlt: 'TODO: Portrait of the founder'
+photoAlt: Portrait of Aaron Southey
 credentials:
-  - 'TODO: ISTQB Advanced Level Test Automation Engineer'
-  - 'TODO: 15+ years in QA and test automation'
-  - 'TODO: Former Head of QA at a UK fintech'
-  - 'TODO: Speaker at TestBash / Ministry of Testing'
+  - Test automation architecture for web, API and mobile (Playwright, Cypress, REST and GraphQL tooling)
+  - CI/CD quality gates that keep pipelines fast and trusted
+  - Risk-based test strategy for fast-moving product teams
+  - AI-assisted testing workflows with human review built in
+  - Accessibility testing against WCAG 2.2 AA
+  - 'TODO: add any certifications you hold, e.g. ISTQB'
 principles:
   - title: Judgement over volume
     body: A hundred tests that check nothing are worse than ten that matter. We optimise for value, not counts.
@@ -22,5 +26,5 @@ principles:
     body: We tell you which tools we use, what they see and how their output is checked.
   - title: Leave you stronger
     body: Your repo, your stack, your team. We build things you can own after we leave.
-  - title: Plain English
-    body: Clear reports and honest advice, without jargon or hype.
+  - title: Start small, earn trust
+    body: Fixed-price health checks and pilots let you judge the work before committing to more.

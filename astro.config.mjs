@@ -6,9 +6,11 @@ import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 import markdoc from '@astrojs/markdoc';
 import keystatic from '@keystatic/astro';
+import { readdirSync } from 'node:fs';
 
 // TODO: replace with the production domain once it is live.
 const SITE_URL = 'https://www.qualitee.co.uk';
+const hasCaseStudies = readdirSync('./src/content/case-studies').some((f) => f.endsWith('.yaml'));
 
 export default defineConfig({
   site: SITE_URL,
@@ -28,7 +30,11 @@ export default defineConfig({
     markdoc(),
     keystatic(),
     sitemap({
-      filter: (page) => !/\/(keystatic|api|og)\b/.test(page) && !page.includes('/404'),
+      // Case study pages are left out of the sitemap until at least one case study exists.
+      filter: (page) =>
+        !/\/(keystatic|api|og)\b/.test(page) &&
+        !page.includes('/404') &&
+        (hasCaseStudies || !page.includes('/case-studies')),
     }),
   ],
   adapter: vercel({ imageService: false }),

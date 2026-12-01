@@ -3,7 +3,7 @@ export const SITE = {
   url: 'https://www.qualitee.co.uk', // TODO: confirm production domain
   tagline: 'AI speed. Expert judgement.',
   description:
-    'UK software testing consultancy. AI agents speed up the testing work; an experienced QA lead reviews and signs off everything they produce.',
+    'UK software testing consultancy. AI agents speed up the testing work; a specialist QA lead reviews and signs off everything they produce.',
   locale: 'en_GB',
 } as const;
 

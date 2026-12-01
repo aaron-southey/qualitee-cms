@@ -16,10 +16,11 @@
   --primary-strong: #0f3f45;
   --primary-contrast: #ffffff;
   --primary-soft: #e1efed;
-  --accent: #b93c0c;
-  --accent-hover: #93300a;
+  --accent: #b2363c;
+  --accent-hover: #8e2a30;
   --accent-contrast: #ffffff;
-  --focus: #b93c0c;
+  --focus: #b2363c;
+  --mark: #d8665f;
   --success: #166534;
   --danger: #b42318;
   --ink: #0f2a33;
@@ -39,10 +40,11 @@
   --primary-strong: #9fe0dc;
   --primary-contrast: #0b1a1f;
   --primary-soft: #143a40;
-  --accent: #f4a066;
-  --accent-hover: #f8bb8f;
-  --accent-contrast: #1c0d04;
-  --focus: #f4a066;
+  --accent: #f2918b;
+  --accent-hover: #f6b0ab;
+  --accent-contrast: #2a0b0d;
+  --focus: #f2918b;
+  --mark: #f2918b;
   --success: #7ad69a;
   --danger: #ff9b8f;
   --ink: #071317;
@@ -64,6 +66,7 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-contrast: var(--accent-contrast);
+  --color-mark: var(--mark);
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-ink: var(--ink);

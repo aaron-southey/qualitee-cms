@@ -64,18 +64,20 @@ const options = services.map((s) => ({ title: s.data.title, slug: s.id }));
               </a>
             </div>
           </li>
-          <li class="flex gap-3">
-            <Phone size={20} class="mt-1 shrink-0 text-primary" aria-hidden="true" />
-            <div>
-              <span class="block text-sm text-muted">Phone</span>
-              <a
-                href={`tel:${settings.phone.replace(/\s/g, '')}`}
-                class="font-semibold underline-offset-4 hover:underline"
-              >
-                {settings.phone}
-              </a>
-            </div>
-          </li>
+          {settings.phone && (
+            <li class="flex gap-3">
+              <Phone size={20} class="mt-1 shrink-0 text-primary" aria-hidden="true" />
+              <div>
+                <span class="block text-sm text-muted">Phone</span>
+                <a
+                  href={`tel:${settings.phone.replace(/\s/g, '')}`}
+                  class="font-semibold underline-offset-4 hover:underline"
+                >
+                  {settings.phone}
+                </a>
+              </div>
+            </li>
+          )}
           {settings.calUrl && (
             <li class="flex gap-3">
               <CalendarDays size={20} class="mt-1 shrink-0 text-primary" aria-hidden="true" />

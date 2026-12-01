@@ -17,7 +17,7 @@ const crumbs = [
 const governance = [
   {
     title: 'Human review of everything',
-    body: 'Every AI-generated test, script, report and recommendation is reviewed by an experienced QA lead before it reaches your codebase or your team. Output that does not meet the bar is corrected or rejected.',
+    body: 'Every AI-generated test, script, report and recommendation is reviewed by a specialist QA lead before it reaches your codebase or your team. Output that does not meet the bar is corrected or rejected.',
   },
   {
     title: 'Data handling agreed up front',
@@ -41,31 +41,42 @@ const governance = [
   },
 ];
 
+// TODO: confirm prices. Suggested starting points for the UK startup/scale-up market (late 2026).
 const models = [
   {
-    name: 'Fixed scope',
-    fit: 'Best for audits, accessibility reviews and well-defined projects.',
-    detail: 'Agreed deliverables, timeline and price before we start. No surprises.',
-    price: 'TODO: from £X,XXX',
+    name: 'QA health check',
+    fit: 'Best first step. A one to two week review with a prioritised 90-day plan.',
+    detail: 'Fixed price, fixed deliverables. The plan is yours to keep, whoever delivers it.',
+    price: 'Fixed price from £1,950',
+    highlight: true,
+  },
+  {
+    name: 'Automation pilot',
+    fit: 'Best for proving value fast. Your most critical journeys automated and running in CI in three to four weeks.',
+    detail: 'Agreed scope, timeline and price before we start, with a demo at the end of each week.',
+    price: 'Fixed price from £4,950',
+    highlight: false,
   },
   {
     name: 'Monthly retainer',
-    fit: 'Best for ongoing automation, fractional QA leadership and continuous improvement.',
-    detail: 'A set number of days each month, with priorities agreed together. Cancel with 30 days notice.',
-    price: 'TODO: from £X,XXX / month',
+    fit: 'Best for ongoing automation, fractional QA leadership and coaching.',
+    detail: 'A set number of days each month, priorities agreed together. Rolling monthly, 30 days notice.',
+    price: 'From £1,950 / month',
+    highlight: false,
   },
   {
     name: 'Day rate',
-    fit: 'Best for flexible support, training and short pieces of work.',
-    detail: 'Billed per day in half-day increments, with a weekly summary of time used.',
-    price: 'TODO: £XXX / day',
+    fit: 'Best for flexible support, workshops and short pieces of work.',
+    detail: 'Billed in half-day increments, with a weekly summary of time used.',
+    price: 'From £495 / day',
+    highlight: false,
   },
 ];
 ---
 
 <BaseLayout
   title="How we work"
-  description="Our engagement process, AI governance model and pricing options: fixed scope, monthly retainer or day rate."
+  description="Our engagement process, AI governance model and pricing: fixed-price health checks and pilots, monthly retainers or a day rate."
   jsonLd={[breadcrumbJsonLd(crumbs)]}
 >
   <PageHeader
@@ -109,12 +120,18 @@ const models = [
   <Section
     id="pricing"
     eyebrow="Engagement models"
-    title="Clear pricing, three ways to work"
-    intro="We will recommend the model that suits the work and confirm the cost in writing before anything starts."
+    title="Start small, scale when it's working"
+    intro="Most clients start with a fixed-price health check or pilot. Every price is confirmed in writing before anything starts."
   >
-    <ul class="grid gap-6 md:grid-cols-3">
+    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
       {models.map((m) => (
-        <li class="flex flex-col rounded-2xl border border-border bg-surface p-6">
+        <li
+          class:list={[
+            'flex flex-col rounded-2xl border bg-surface p-6',
+            m.highlight ? 'border-accent/60' : 'border-border',
+          ]}
+        >
+          {m.highlight && <p class="eyebrow mb-2">Best place to start</p>}
           <h3 class="text-2xl font-semibold">{m.name}</h3>
           <p class="mt-2 font-semibold text-primary">{m.price}</p>
           <p class="mt-4 text-muted">{m.fit}</p>
@@ -122,7 +139,9 @@ const models = [
         </li>
       ))}
     </ul>
-    <p class="mt-6 text-sm text-muted">Prices exclude VAT. TODO: confirm VAT registration.</p>
+    <p class="mt-6 text-sm text-muted">
+      Founding clients get 20% off their first engagement. Prices exclude VAT where applicable.
+    </p>
   </Section>
 
   <CtaBand />

@@ -14,7 +14,7 @@ export const getStaticPaths = (async () => {
       title: 'A clear process, with a human accountable at every step',
       eyebrow: 'How we work',
     },
-    { slug: 'about', title: 'Experienced judgement, accelerated by AI', eyebrow: 'About' },
+    { slug: 'about', title: 'Expert judgement, accelerated by AI', eyebrow: 'About' },
     { slug: 'case-studies', title: 'Results from real engagements', eyebrow: 'Case studies' },
     { slug: 'insights', title: 'Practical thinking on software quality', eyebrow: 'Insights' },
     { slug: 'faq', title: 'Frequently asked questions', eyebrow: 'FAQ' },

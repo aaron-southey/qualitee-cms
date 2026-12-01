@@ -38,7 +38,8 @@ the spam check is skipped.
 | `npx lhci autorun` | Lighthouse CI against the build (asserts 95+)                     |
 | `npm run ci`       | check, lint, unit tests and build in one go                       |
 
-Astro 7 runs one dev server per project, so stop `npm run dev` before `npm run test:e2e`.
+Astro 7 runs one dev server per project. Either stop `npm run dev` before `npm run test:e2e`, or test against the
+server you already have running with `$env:E2E_BASE_URL="http://localhost:4321"; npm run test:e2e` (PowerShell).
 
 ## Project structure
 
@@ -62,10 +63,15 @@ vercel.json                Security headers
 - **In production:** open `https://<your-domain>/keystatic` and sign in with GitHub. Each save is a commit to the
   repository, which triggers a Vercel redeploy (about a minute).
 - **Placeholders:** every seeded placeholder is marked `TODO:`. Find them all with `git grep -n "TODO"`.
-- **Testimonials** only appear on the site when "Client has consented to publication" is ticked.
-- **Site settings** (email, phone, WhatsApp number in E.164 format such as `+447700900000`, office hours, company
-  number, registered office, ICO number, optional Cal.com link) drive the footer, contact page, WhatsApp button, legal
-  pages and structured data.
+- **Proof appears automatically.** The home "What clients say" section appears once a testimonial has "Client has
+  consented to publication" ticked (or a client logo is added). Case studies stay out of the navigation and sitemap,
+  and their index page is `noindex`, until the first case study is added. The founding-client offer on the home page
+  hides when its title is blank.
+- **Site settings** (email, optional phone, WhatsApp number in E.164 format such as `+447700900000`, office hours,
+  LinkedIn, optional Cal.com link) drive the footer, contact page, WhatsApp button, legal pages and structured data.
+- **Business identity:** while you trade as a sole trader, leave the company fields blank and the footer and legal
+  pages say "Qualitee is a trading name of Aaron Southey". Once incorporated, fill in the registered company name,
+  company number and registered office, and the site switches to the company disclosure automatically.
 - Engagement-model prices and the AI tools list live in `src/pages/how-we-work.astro` and `src/pages/legal/ai-use.astro`.
 
 ## Keystatic GitHub App setup
@@ -142,9 +148,9 @@ memory, so it resets when a serverless instance is recycled; it is a speed bump,
 
 ## Launch checklist
 
-- [ ] Replace every `TODO:` (`git grep -n "TODO"`), including company number, registered office, ICO number, phone,
-      WhatsApp number, socials, founder bio, photo and credentials, logos, testimonials, case studies, prices and AI tools
-- [ ] Testimonials: written consent on file for each one shown
+- [ ] Replace every `TODO:` (`git grep -n "TODO"`): WhatsApp number, founder photo, concrete examples in the founder
+      story, certifications, prices and AI tools
+- [ ] Testimonials, client logos and case studies: only add them with the client's written permission
 - [ ] Privacy policy, terms and AI use statement reviewed by a qualified adviser
 - [ ] Production domain set in `astro.config.mjs` and `src/lib/site.ts`; `GITHUB_REPO` set in `keystatic.config.ts`
 - [ ] Resend domain verified (SPF, DKIM, DMARC) and all env vars set in Vercel
@@ -158,4 +164,5 @@ memory, so it resets when a serverless instance is recycled; it is a speed bump,
 - [ ] Share a page on LinkedIn (Post Inspector) to check the OG image
 - [ ] Run Lighthouse on the live site and keep 95+ in every category
 - [ ] Enable branch protection on `main` requiring the CI checks to pass
-- [ ] Register with the ICO (data protection fee) if not already done
+- [ ] Pay the ICO data protection fee (sole traders handling enquiry data usually need to) and add the number in
+      Site settings

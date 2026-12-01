@@ -55,39 +55,31 @@ export async function renderOgImage({
       fontFamily: 'Inter',
     },
     [
-      h('div', { display: 'flex', alignItems: 'center', gap: 16 }, [
-        h(
-          'div',
-          {
-            width: 48,
-            height: 48,
-            borderRadius: 12,
-            background: '#6cc9c6',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          },
-          {
-            type: 'svg',
-            props: {
-              width: 28,
-              height: 28,
-              viewBox: '0 0 24 24',
-              children: {
+      h('div', { display: 'flex', alignItems: 'center', gap: 18 }, [
+        {
+          type: 'svg',
+          props: {
+            width: 52,
+            height: 52,
+            viewBox: '0 0 32 32',
+            fill: 'none',
+            stroke: '#f2918b',
+            strokeWidth: 1.8,
+            strokeLinejoin: 'round',
+            strokeLinecap: 'round',
+            children: [
+              { type: 'path', props: { d: 'M16 2 28.1 9v14L16 30 3.9 23V9z' } },
+              { type: 'path', props: { d: 'M9.9 12.5h12.2L16 23z' } },
+              {
                 type: 'path',
                 props: {
-                  d: 'M5 12.5l4.5 4.5L19 7.5',
-                  fill: 'none',
-                  stroke: '#0f2a33',
-                  strokeWidth: 3,
-                  strokeLinecap: 'round',
-                  strokeLinejoin: 'round',
+                  d: 'M16 2 9.9 12.5 3.9 9M9.9 12.5 3.9 23M16 2l6.1 10.5L28.1 9M22.1 12.5 28.1 23M16 23v7M16 23H3.9M16 23h12.1',
                 },
               },
-            },
+            ],
           },
-        ),
-        h('div', { fontFamily: 'Fraunces', fontSize: 36, fontWeight: 600 }, 'Qualitee'),
+        },
+        h('div', { fontFamily: 'Fraunces', fontSize: 34, fontWeight: 600, letterSpacing: 8 }, 'QUALITEE'),
       ]),
       h('div', { display: 'flex', flexDirection: 'column', gap: 20 }, [
         ...(eyebrow

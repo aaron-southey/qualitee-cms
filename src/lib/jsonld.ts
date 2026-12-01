@@ -4,10 +4,11 @@ type JsonLd = Record<string, unknown>;
 
 export interface OrgSettings {
   businessName: string;
-  legalName: string;
+  ownerName: string;
+  legalName?: string | null;
   email: string;
-  phone: string;
-  registeredAddress: string;
+  phone?: string | null;
+  registeredAddress?: string | null;
   socials: { platform: string; url: string }[];
 }
 
@@ -20,15 +21,20 @@ export function organizationJsonLd(s: OrgSettings): JsonLd {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: s.businessName,
-    legalName: s.legalName,
+    ...(s.legalName ? { legalName: s.legalName } : {}),
     url: SITE.url,
     logo: abs('/favicon.svg'),
     image: abs('/og/home.png'),
     description: SITE.description,
     slogan: SITE.tagline,
     email: s.email,
-    telephone: s.phone,
-    address: { '@type': 'PostalAddress', streetAddress: s.registeredAddress, addressCountry: 'GB' },
+    ...(s.phone ? { telephone: s.phone } : {}),
+    founder: { '@type': 'Person', name: s.ownerName },
+    address: {
+      '@type': 'PostalAddress',
+      ...(s.registeredAddress ? { streetAddress: s.registeredAddress } : {}),
+      addressCountry: 'GB',
+    },
     areaServed: { '@type': 'Country', name: 'United Kingdom' },
     sameAs: s.socials.map((x) => x.url),
   };

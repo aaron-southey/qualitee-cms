@@ -3,7 +3,6 @@ import { expect, test } from '@playwright/test';
 const PAGES = [
   { link: 'Services', path: '/services', heading: /software testing services/i },
   { link: 'How we work', path: '/how-we-work', heading: /clear process/i },
-  { link: 'Case studies', path: '/case-studies', heading: /results/i },
   { link: 'Insights', path: '/insights', heading: /software quality/i },
   { link: 'About', path: '/about', heading: /experienced judgement/i },
 ];
@@ -82,4 +81,13 @@ test('RSS, sitemap and robots are served', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('Sitemap:');
   expect(robots).toContain('Disallow: /keystatic');
+});
+
+test('case studies stay out of navigation until one exists', async ({ page }) => {
+  await page.goto('/');
+  await expect(
+    page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Case studies' }),
+  ).toHaveCount(0);
+  await page.goto('/case-studies');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 });
