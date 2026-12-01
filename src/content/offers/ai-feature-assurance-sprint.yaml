@@ -9,5 +9,11 @@ includes:
   - Baseline report and release thresholds
 duration: 2–3 weeks
 price: Fixed price from £5,950
+assumptions:
+  - One AI-powered feature, with access to its prompts, model configuration and example data
+  - Your team can supply or confirm expected answers for evaluation cases
+exclusions:
+  - Model training or fine-tuning
+  - Ongoing evaluation runs after handover, which can move to a retainer
 service: ai-product-assurance
 order: 4

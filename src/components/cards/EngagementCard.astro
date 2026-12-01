@@ -1,0 +1,72 @@
+---
+import Check from '@lucide/astro/icons/check';
+import Clock from '@lucide/astro/icons/clock';
+import type { CollectionEntry } from 'astro:content';
+import Button from '../ui/Button.astro';
+import ScopeDetails from '../ui/ScopeDetails.astro';
+import { PRIMARY_CTA } from '../../lib/site';
+
+interface Props {
+  engagement: CollectionEntry<'engagements'>;
+}
+const { engagement } = Astro.props;
+const {
+  title,
+  stage,
+  price,
+  duration,
+  effort,
+  summary,
+  deliverables,
+  assumptions,
+  exclusions,
+  nextStep,
+  highlight,
+} = engagement.data;
+---
+
+<article
+  id={engagement.id}
+  class:list={[
+    'flex h-full scroll-mt-24 flex-col rounded-2xl border bg-surface p-6',
+    highlight ? 'border-accent/60' : 'border-border',
+  ]}
+>
+  <p class="eyebrow">{highlight ? `${stage} · Best place to start` : stage}</p>
+  <h3 class="mt-2 text-2xl font-semibold">{title}</h3>
+  <p class="mt-2 text-lg font-semibold text-primary">{price}</p>
+  <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+    <span class="inline-flex items-center gap-1">
+      <Clock size={14} aria-hidden="true" />
+      {duration}
+    </span>
+    {effort && <span>{effort}</span>}
+  </p>
+  <p class="mt-4 text-muted">{summary}</p>
+  {deliverables.length > 0 && (
+    <>
+      <p class="mt-5 text-sm font-semibold">What you get</p>
+      <ul class="mt-2 space-y-2 text-sm">
+        {deliverables.map((d) => (
+          <li class="flex gap-2">
+            <Check size={16} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+            {d}
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+  <ScopeDetails assumptions={assumptions} exclusions={exclusions} />
+  <div class="mt-auto pt-6">
+    {nextStep && <p class="border-t border-border pt-4 text-sm text-muted">{nextStep}</p>}
+    <div class="mt-4">
+      {engagement.id === 'discovery-call' ? (
+        <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
+      ) : (
+        <Button href={`/contact?engagement=${engagement.id}`} variant={highlight ? 'primary' : 'secondary'}>
+          Ask about this<span class="sr-only"> engagement: {title}</span>
+        </Button>
+      )}
+    </div>
+  </div>
+</article>

@@ -75,7 +75,17 @@ vercel.json                Security headers
   switch to the company automatically.
 - **Hiring:** the About page has a "Join the team" section (linked from the footer) that opens an email to the
   contact address.
-- Engagement-model prices live in `src/pages/how-we-work.astro`.
+- **Pricing and scope** are all editable in Keystatic: **Engagements and pricing** (discovery call, health
+  check, pilot, retainer, day rate, each with deliverables, assumptions and exclusions), **Fixed-price offers**
+  (packaged specialist engagements, also with assumptions and exclusions) and the **Pricing page** singleton
+  (intro and commercial terms). The `/pricing` page, the customer-journey steps and How we work all read from
+  these, so a price is only ever edited in one place. Customer-journey steps (Home page → Customer journey
+  steps) can link to an engagement to show its price.
+- **AI approach** (Keystatic → AI approach) holds the AI-assisted workflows, the testing-lifecycle coverage and
+  the outcome measures shown on Home, How we work and Pricing. Describe measures there; put real, client-approved
+  results in case studies only.
+- The commercial reasoning behind the current positioning, packages and prices is in
+  `docs/commercial-review.md`.
 
 ## Keystatic GitHub App setup
 

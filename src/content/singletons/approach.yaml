@@ -1,0 +1,79 @@
+# TODO: add the specific tools and frameworks you use (e.g. test frameworks, CI platforms, load tools, AI
+# services) to the lifecycle items once you're happy to name them. Named tools help both credibility and SEO.
+workflows:
+  - title: Requirements to test scenarios
+    ai: Reads user stories, acceptance criteria and specifications, and drafts scenarios, including edge cases and negative paths.
+    engineer: Removes low-value cases, adds the domain risks the AI cannot know, and decides which layer each check belongs at, from unit to UI.
+    control: Every scenario is traced to a requirement or risk, and nothing is automated until the list is agreed.
+  - title: API tests from your contracts
+    ai: Generates API clients, schema checks and boundary data from your OpenAPI or GraphQL definitions.
+    engineer: Designs the test data strategy and adds assertions on business rules, not just response shapes.
+    control: Each new test is proven to fail against a deliberately broken response before it is merged.
+  - title: UI journeys in your conventions
+    ai: Explores the application through a browser and drafts page objects and journey tests that follow your framework's patterns.
+    engineer: Reviews selectors, waits, isolation and data set-up, and refactors anything brittle.
+    control: New tests run repeatedly in CI to catch flakiness before merge, and every change goes through a pull request.
+  - title: Failure triage
+    ai: Groups failing tests by likely cause using logs, traces and screenshots, and suggests whether each is a product defect, a test defect or an environment problem.
+    engineer: Confirms the cause and raises defects with the evidence attached.
+    control: AI never marks a failure as passed or quarantines a test. A person makes that call.
+  - title: Maintenance as reviewed pull requests
+    ai: When the product changes and tests break, proposes fixes such as updated selectors, data or steps, as a pull request.
+    engineer: Decides whether the test should change or the product has regressed, then approves, edits or rejects the fix.
+    control: No silent self-healing at run time. Every change is a visible, reviewed diff, so regressions are never hidden.
+  - title: Coverage gaps on every change
+    ai: Compares each pull request with the existing tests and flags changed behaviour that nothing checks.
+    engineer: Decides which gaps are worth closing, and at which layer.
+    control: Advisory only. It informs the review and never blocks a release on its own.
+  - title: Realistic synthetic test data
+    ai: Generates varied, realistic data sets, including awkward edge cases, to your schema.
+    engineer: Checks the data covers the risks and stays consistent across systems.
+    control: No production personal data ever goes into prompts or test environments.
+  - title: Legacy suite migration
+    ai: Converts tests from an old framework or pattern to the new architecture at speed.
+    engineer: Checks intent survives the move and removes duplicate or valueless tests on the way.
+    control: Old and new suites run side by side until their results match.
+lifecycle:
+  - title: Unit testing
+    body: Standards, coaching and review so developers write fast, meaningful unit tests, and the suite stays balanced.
+    icon: code
+  - title: API testing
+    body: Functional, contract and negative tests at the service layer, where checks are fastest and most stable.
+    icon: plug
+  - title: Integration testing
+    body: Tests across services, databases, queues and third parties, with stubs and contracts where real systems get in the way.
+    icon: layers
+  - title: UI automation
+    body: Maintainable browser and mobile automation, kept to the behaviour only the user interface can prove.
+    icon: monitor-check
+  - title: End-to-end testing
+    body: A small set of business-critical journeys tested across the whole system before every release.
+    icon: route
+  - title: Performance and load testing
+    body: Realistic load, stress and soak tests, bottleneck analysis, and performance budgets that run in the pipeline.
+    icon: gauge
+  - title: CI/CD integration
+    body: Quality gates, parallel runs and reporting built into your pipeline, so every change gets fast feedback.
+    icon: git-branch
+  - title: Automation architecture
+    body: Frameworks, patterns, test data and environments designed to scale with your product and your team.
+    icon: workflow
+  - title: AI-assisted generation and maintenance
+    body: Agents that draft, triage and maintain tests inside a reviewed, governed workflow.
+    icon: sparkles
+  - title: Quality engineering strategy
+    body: Risk-based strategy, standards and roadmaps that connect testing effort to delivery speed and business risk.
+    icon: clipboard-check
+measures:
+  - title: Regression feedback time
+    body: How long it takes to know whether a change is safe to release.
+  - title: Pipeline duration
+    body: Time from commit to a trustworthy test result in CI.
+  - title: Flaky test rate
+    body: The share of failures that are not real defects, and so erode trust in the suite.
+  - title: Critical journey coverage
+    body: How many of the journeys that matter most to users and revenue are checked automatically.
+  - title: Escaped defects
+    body: Defects found in production that testing should have caught, by severity.
+  - title: Test maintenance effort
+    body: Engineering time spent keeping tests working rather than adding value.

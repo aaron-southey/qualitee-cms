@@ -49,6 +49,17 @@ test('an offer link pre-fills the service and message', async ({ page }) => {
   await expect(page.getByLabel('How can we help?')).toHaveValue(/Automation rescue/);
 });
 
+test('an engagement link pre-fills the service and message', async ({ page }) => {
+  await page.goto('/pricing');
+  await page.getByRole('link', { name: 'Ask about this engagement: Automation pilot' }).click();
+  await expect(page).toHaveURL(/\/contact\?engagement=automation-pilot$/);
+  await expect(page.locator('form[data-hydrated]')).toBeVisible();
+  await expect(page.getByLabel('Service of interest')).toHaveValue(
+    'Automation architecture and implementation',
+  );
+  await expect(page.getByLabel('How can we help?')).toHaveValue(/Automation pilot/);
+});
+
 test('keeps what was typed after a reload', async ({ page }) => {
   await page.getByLabel('Name').fill('Ada Lovelace');
   await page.getByLabel('How can we help?').fill('Draft message that must survive a reload.');

@@ -9,5 +9,11 @@ includes:
   - Handover with a plan for what to fix next
 duration: 2–3 weeks
 price: Fixed price from £5,500
+assumptions:
+  - One existing suite in one repository, with CI/CD access from day one
+  - A developer contact who can answer questions about the application
+exclusions:
+  - Rewriting the suite from scratch, which we would quote as a pilot
+  - New test coverage beyond stabilising what exists
 service: automation-architecture
 order: 2

@@ -1,17 +1,20 @@
 title: Fractional Head of Quality
-summary: Senior quality leadership a few days a month, owning strategy, standards and release confidence, without the cost of a full-time hire.
+summary: Senior quality leadership a few days a month, owning strategy, standards, automation and release confidence, without the cost of a full-time hire.
 icon: user-check
 problem: |-
-  You are too early or too lean for a full-time Head of Quality, but quality decisions are being made by default rather than design, and nobody owns release readiness.
+  You are too early or too lean for a full-time Head of Quality, but quality decisions are being made by default rather than design, automation has no owner, and nobody owns release readiness.
 approach: |-
-  A quality engineering leader joins your organisation on a regular cadence. We own the quality strategy and roadmap, set engineering standards, oversee automation, run release-readiness reviews and report to leadership on quality and return on investment. When you are ready to hire, we help you build the in-house team and hand over cleanly. AI agents handle much of the routine analysis between sessions.
+  A senior quality engineering leader joins your organisation on a regular monthly retainer. We own the quality strategy and roadmap, set engineering standards, direct automation and AI-assisted testing, run release-readiness reviews and report to leadership against agreed measures.
+
+  Because we are hands-on engineers as well as leaders, the role is not limited to advice: we can review pull requests, unblock the framework and pair with your engineers. When you are ready to hire, we help you build the in-house team and hand over cleanly.
 deliverables:
   - Quality strategy, roadmap and engineering standards
   - Release-readiness ownership and regular reviews
-  - Leadership reporting on quality, risk and automation return on investment
+  - Direction and review of automation and AI-assisted testing
+  - Monthly leadership reporting on quality, risk and return on investment
   - Oversight of contractors and automation delivery
   - Hiring support for your first quality roles
 outcomes:
-  - Consistent quality leadership at a fraction of the cost
+  - Consistent quality leadership at a fraction of the cost of a hire
   - Confident, predictable releases
-order: 2
+order: 4

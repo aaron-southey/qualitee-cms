@@ -3,7 +3,7 @@ export const SITE = {
   url: 'https://qualitee.co',
   tagline: 'AI speed. Quality to a tee.',
   description:
-    'AI-enabled quality engineering consultancy in the UK. We help product teams build, scale and optimise their software quality capability, with AI speed and expert judgement.',
+    'AI-led quality engineering and test automation consultancy in the UK. We design, build and run automation across API, UI, integration and performance testing, with governed AI workflows and senior engineering oversight.',
   locale: 'en_GB',
 } as const;
 
@@ -15,6 +15,7 @@ export interface NavItem {
 export const MAIN_NAV: NavItem[] = [
   { label: 'Services', href: '/services' },
   { label: 'How we work', href: '/how-we-work' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Case studies', href: '/case-studies' },
   { label: 'Insights', href: '/insights' },
   { label: 'About', href: '/about' },

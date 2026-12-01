@@ -19,8 +19,8 @@ export default config({
   ui: {
     brand: { name: 'QUALITEE' },
     navigation: {
-      Pages: ['home', 'about'],
-      Content: ['services', 'offers', 'caseStudies', 'posts', 'testimonials', 'faqs'],
+      Pages: ['home', 'about', 'approach', 'pricing'],
+      Content: ['services', 'engagements', 'offers', 'caseStudies', 'posts', 'testimonials', 'faqs'],
       Site: ['settings'],
     },
   },
@@ -130,10 +130,22 @@ export default config({
           },
           { label: 'Founding client offer', description: 'Leave the title blank to hide this section.' },
         ),
-        process: fields.array(fields.object({ title: required('Title'), body: multiline('Body') }), {
-          label: 'Process steps',
-          itemLabel: (p) => p.fields.title.value,
-        }),
+        process: fields.array(
+          fields.object({
+            title: required('Title'),
+            body: multiline('Body'),
+            engagement: fields.relationship({
+              label: 'Engagement',
+              description: 'Optional. Shows the engagement and its price under this step.',
+              collection: 'engagements',
+            }),
+          }),
+          {
+            label: 'Customer journey steps',
+            description: 'Shown on the home page, How we work and Pricing.',
+            itemLabel: (p) => p.fields.title.value,
+          },
+        ),
         logos: fields.array(fields.object({ name: required('Client name') }), {
           label: 'Client logos (text wordmarks, only with permission)',
           itemLabel: (p) => p.fields.name.value,
@@ -183,8 +195,78 @@ export default config({
         }),
       },
     }),
+    approach: singleton({
+      label: 'AI approach',
+      path: 'src/content/singletons/approach',
+      format: { data: 'yaml' },
+      schema: {
+        workflows: fields.array(
+          fields.object({
+            title: required('Workflow'),
+            ai: multiline('What AI does'),
+            engineer: multiline('What the engineer does'),
+            control: multiline('Control', 'The safeguard that stops bad output reaching the client.'),
+          }),
+          {
+            label: 'AI-assisted workflows',
+            description: 'Concrete examples. The first four also appear on the home page.',
+            itemLabel: (p) => p.fields.title.value,
+          },
+        ),
+        lifecycle: fields.array(
+          fields.object({ title: required('Title'), body: multiline('Body'), icon: iconField }),
+          { label: 'Testing lifecycle coverage', itemLabel: (p) => p.fields.title.value },
+        ),
+        measures: fields.array(fields.object({ title: required('Measure'), body: multiline('Body') }), {
+          label: 'Outcome measures',
+          description: 'What we baseline and track. Describe measures, never claim results here.',
+          itemLabel: (p) => p.fields.title.value,
+        }),
+      },
+    }),
+    pricing: singleton({
+      label: 'Pricing page',
+      path: 'src/content/singletons/pricing',
+      format: { data: 'yaml' },
+      schema: {
+        intro: multiline('Intro'),
+        terms: fields.array(required('Term'), { label: 'Commercial terms', itemLabel: (p) => p.value }),
+      },
+    }),
   },
   collections: {
+    engagements: collection({
+      label: 'Engagements and pricing',
+      path: 'src/content/engagements/*',
+      slugField: 'title',
+      format: { data: 'yaml' },
+      columns: ['title', 'price', 'order'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        stage: required('Journey stage', 'e.g. "Discovery", "Assessment and roadmap", "Implementation"'),
+        price: required('Price', 'e.g. "Fixed price from £2,950"'),
+        duration: required('Duration', 'Elapsed time, e.g. "2 weeks"'),
+        effort: fields.text({
+          label: 'Effort',
+          description: 'Optional. Consultant time the price is built on, e.g. "About 5 consultant days".',
+        }),
+        summary: multiline('Summary'),
+        deliverables: fields.array(required('Item'), { label: 'Deliverables', itemLabel: (p) => p.value }),
+        assumptions: fields.array(required('Item'), {
+          label: 'Assumptions',
+          description: 'What the price assumes about scope, access and client responsibilities.',
+          itemLabel: (p) => p.value,
+        }),
+        exclusions: fields.array(required('Item'), {
+          label: 'Not included',
+          description: 'Work that is quoted separately.',
+          itemLabel: (p) => p.value,
+        }),
+        nextStep: fields.text({ label: 'What usually happens next', multiline: true }),
+        highlight: fields.checkbox({ label: 'Highlight as the best place to start', defaultValue: false }),
+        order: fields.integer({ label: 'Order', defaultValue: 100 }),
+      },
+    }),
     services: collection({
       label: 'Services',
       path: 'src/content/services/*',
@@ -287,6 +369,16 @@ export default config({
         ),
         summary: multiline('Summary'),
         includes: fields.array(required('Item'), { label: "What's included", itemLabel: (p) => p.value }),
+        assumptions: fields.array(required('Item'), {
+          label: 'Assumptions',
+          description: 'What the fixed price assumes, e.g. one web application, access in week one.',
+          itemLabel: (p) => p.value,
+        }),
+        exclusions: fields.array(required('Item'), {
+          label: 'Not included',
+          description: 'Work that is quoted separately. Protects the fixed price from scope creep.',
+          itemLabel: (p) => p.value,
+        }),
         duration: required('Duration', 'e.g. "1–2 weeks"'),
         price: required('Price', 'e.g. "Fixed price from £3,950"'),
         service: fields.relationship({

@@ -1,0 +1,26 @@
+# Price set Dec 2026, about 5 consultant days at a discount to the day rate, as the low-risk entry point.
+# Review alongside the day rate every six months.
+title: QA health check
+stage: Assessment and roadmap
+price: Fixed price from £2,950
+duration: 2 weeks
+effort: About 5 consultant days
+summary: An evidence-based review of how your team builds quality in, from strategy and automation to pipelines and skills, with baseline measures and a prioritised, costed 90-day roadmap.
+deliverables:
+  - Quality maturity assessment across strategy, process, automation, pipelines, environments and skills
+  - Baseline of your outcome measures, such as regression time, pipeline duration and flaky test rate
+  - Risk register for your product and release process
+  - Prioritised, costed 90-day roadmap
+  - Scoped proposal for an automation pilot, if one is the right next step
+  - 60-minute readout with your engineering and product leadership
+assumptions:
+  - One product or platform, up to two code repositories and one CI/CD pipeline
+  - Up to six stakeholder interviews, remote
+  - Read-only access to code, CI/CD and your defect tracker in the first two working days
+exclusions:
+  - Writing or fixing automation
+  - Performance, accessibility or security testing
+  - Additional products or repositories, which we quote before starting
+nextStep: Most teams use the roadmap to scope an automation pilot. The roadmap is yours to keep, whoever delivers it.
+highlight: true
+order: 2

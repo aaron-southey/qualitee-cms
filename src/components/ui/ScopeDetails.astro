@@ -1,0 +1,51 @@
+---
+import Info from '@lucide/astro/icons/info';
+import Minus from '@lucide/astro/icons/minus';
+
+interface Props {
+  assumptions: string[];
+  exclusions: string[];
+  /** Start expanded, e.g. on the pricing page where the boundaries are the point. */
+  open?: boolean;
+}
+const { assumptions, exclusions, open = false } = Astro.props;
+---
+
+{(assumptions.length > 0 || exclusions.length > 0) && (
+  <details class="group mt-4 rounded-xl border border-border text-sm" open={open}>
+    <summary class="cursor-pointer list-none rounded-xl px-4 py-3 font-semibold marker:hidden hover:bg-surface-2">
+      <span class="inline-block transition-transform group-open:rotate-90" aria-hidden="true">
+        ›
+      </span>
+      Scope, assumptions and exclusions
+    </summary>
+    <div class="space-y-4 px-4 pb-4">
+      {assumptions.length > 0 && (
+        <div>
+          <p class="font-semibold">Assumes</p>
+          <ul class="mt-2 space-y-1.5">
+            {assumptions.map((a) => (
+              <li class="flex gap-2 text-muted">
+                <Info size={14} class="mt-1 shrink-0" aria-hidden="true" />
+                {a}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {exclusions.length > 0 && (
+        <div>
+          <p class="font-semibold">Not included</p>
+          <ul class="mt-2 space-y-1.5">
+            {exclusions.map((e) => (
+              <li class="flex gap-2 text-muted">
+                <Minus size={14} class="mt-1 shrink-0" aria-hidden="true" />
+                {e}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </details>
+)}

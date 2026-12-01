@@ -9,5 +9,11 @@ includes:
   - Remediation plan for any red flags
 duration: 1 week
 price: Fixed price from £3,500
+assumptions:
+  - Access to code, pipelines, defect history and up to four interviews in the first two days
+  - One product or platform
+exclusions:
+  - Security, legal or financial due diligence
+  - Carrying out the remediation, which we can quote separately
 service: quality-strategy
 order: 3

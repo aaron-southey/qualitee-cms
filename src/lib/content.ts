@@ -1,6 +1,6 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 
-async function single<C extends 'settings' | 'home' | 'about'>(name: C) {
+async function single<C extends 'settings' | 'home' | 'about' | 'approach' | 'pricing'>(name: C) {
   const entry = await getEntry(name, name);
   if (!entry) throw new Error(`Missing singleton: src/content/singletons/${name}.yaml`);
   return entry.data as CollectionEntry<C>['data'];
@@ -9,6 +9,8 @@ async function single<C extends 'settings' | 'home' | 'about'>(name: C) {
 export const getSettings = () => single('settings');
 export const getHome = () => single('home');
 export const getAbout = () => single('about');
+export const getApproach = () => single('approach');
+export const getPricing = () => single('pricing');
 
 export async function getServices() {
   const items = await getCollection('services');
@@ -55,4 +57,22 @@ export function formatDate(date: Date): string {
 export async function getOffers() {
   const items = await getCollection('offers');
   return items.sort((a, b) => a.data.order - b.data.order);
+}
+
+export async function getEngagements() {
+  const items = await getCollection('engagements');
+  return items.sort((a, b) => a.data.order - b.data.order);
+}
+
+/** Process steps with their linked engagement resolved, for the customer-journey component. */
+export async function getJourney() {
+  const [home, engagements] = await Promise.all([getHome(), getEngagements()]);
+  return home.process.map((step) => {
+    const e = step.engagement ? engagements.find((x) => x.id === step.engagement!.id) : undefined;
+    return {
+      title: step.title,
+      body: step.body,
+      engagement: e ? { id: e.id, title: e.data.title, price: e.data.price } : undefined,
+    };
+  });
 }

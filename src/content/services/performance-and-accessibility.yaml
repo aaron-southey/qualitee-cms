@@ -1,17 +1,20 @@
 title: Performance and accessibility assurance
-summary: Confidence that your product is fast under real-world load and usable by everyone, including WCAG 2.2 AA and the European Accessibility Act.
+summary: Confidence that your product is fast under real-world load and usable by everyone, with performance budgets and accessibility checks built into your pipeline.
 icon: gauge
 problem: |-
-  You are heading into a launch or a big client onboarding with no reliable idea how the platform will cope, and you need to demonstrate accessibility for customers, procurement or the law.
+  You are heading into a launch, a peak trading period or a big client onboarding with no reliable idea how the platform will cope, and you need to demonstrate accessibility for customers, procurement or the law, including WCAG 2.2 AA and the European Accessibility Act.
 approach: |-
-  For performance, we agree goals and risks, model realistic traffic, and run load, stress and soak tests against a production-like environment, turning the results into prioritised engineering fixes. For accessibility, automated checks find the obvious issues quickly, then a specialist tests keyboard use, screen readers, zoom and reflow across your key journeys. Both can be built into your pipeline so regressions are caught early.
+  For performance, we agree goals and risks, model realistic traffic from your analytics, and run load, stress, spike and soak tests against a production-like environment. We trace bottlenecks through your application, database and infrastructure metrics and turn the results into prioritised engineering fixes, then add performance budgets to your pipeline so regressions are caught before release.
+
+  For accessibility, automated checks find the obvious issues quickly, then a specialist tests keyboard use, screen readers, zoom and reflow across your key journeys. AI helps draft scripts and analyse results; an engineer designs every test and signs off every finding.
 deliverables:
-  - Performance test strategy, scripts and results
+  - Performance test strategy, workload model, scripts and results
   - Bottleneck analysis with recommended fixes
+  - Performance budgets in CI
   - WCAG 2.2 AA audit with developer-ready remediation guidance
-  - Performance budgets and accessibility checks in CI
+  - Automated accessibility checks in CI
   - Optional accessibility statement draft
 outcomes:
-  - Confidence going into peak events
+  - Confidence going into launches and peak events
   - A clear path to accessibility conformance, and fewer regressions
-order: 7
+order: 5

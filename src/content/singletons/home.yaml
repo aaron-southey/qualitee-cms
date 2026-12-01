@@ -1,63 +1,67 @@
-# TODO: review home page copy and the founding-client offer terms.
 hero:
-  eyebrow: AI-enabled quality engineering, UK
-  headline: Build quality in. Ship with confidence.
-  subheadline: We help product teams build, scale and optimise their software quality, from strategy and automation to AI assurance and the teams that run it. AI does the heavy lifting; specialists review and sign off everything.
+  eyebrow: AI-led quality engineering and test automation, UK
+  headline: AI-led test automation. Engineered to last.
+  subheadline: We design, build and run the quality engineering behind fast, confident releases, from automation architecture and CI/CD to API, UI and performance testing. AI agents do the volume. A senior engineer is accountable for every line.
   primaryCta: Book a free consultation
-  secondaryCta: See how it works
+  secondaryCta: See exactly how we use AI
 proofPoints:
   - value: 100%
-    label: of AI output reviewed by a QA specialist
+    label: of AI-generated work reviewed before merge
   - value: '0'
     label: client data used to train AI models
   - value: Fixed
-    label: price agreed before any work starts
+    label: price, scope and exclusions agreed up front
   - value: 1 day
     label: response time, every working day
 valueProps:
-  - title: AI speed
-    body: Agents draft tests, data and analysis in hours rather than weeks, so coverage keeps pace with delivery.
+  - title: AI speed, governed
+    body: Agents draft scenarios, API and UI tests, test data and failure triage in hours, inside a reviewed and auditable workflow.
     icon: sparkles
-  - title: Expert judgement
-    body: A quality engineering specialist checks every test for value, accuracy and risk before it reaches your codebase.
-    icon: shield-check
-  - title: Capability that lasts
-    body: We build quality into your people, process and pipelines, so it keeps improving long after we step back.
-    icon: workflow
+  - title: One accountable engineer
+    body: Senior ownership from strategy and architecture to the pipeline. Not a bench of script writers.
+    icon: user-check
+  - title: Outcomes you can measure
+    body: We baseline regression time, pipeline speed, flakiness and escaped defects, then report against them.
+    icon: chart-line
 howItWorks:
-  title: How AI and expert oversight work together
-  intro: AI is fast but fallible. Our process puts a specialist between every AI output and your product.
+  title: Where AI does the work, and where an engineer decides
+  intro: AI is fast but fallible. Every workflow we run has a specialist deciding what to test, reviewing what the AI produces and owning the result.
   steps:
     - actor: human
-      title: We set the direction
-      body: A specialist agrees the risks, priorities and boundaries, including what data the AI may see.
+      title: An engineer sets the boundaries
+      body: Risks, priorities, which layers to test at, and exactly what data the AI may see.
     - actor: ai
       title: Agents do the volume
-      body: AI drafts test scenarios, automation code, test data and result analysis at speed.
+      body: Scenarios, API clients, UI journeys, test data, failure triage and maintenance fixes, drafted at speed.
     - actor: human
-      title: An expert reviews everything
-      body: Each output is checked, corrected or rejected. Nothing is merged without sign-off.
+      title: Everything is reviewed before merge
+      body: Each output is checked, corrected or rejected in a pull request. New tests must prove they can fail.
     - actor: human
-      title: You get evidence, not noise
-      body: Clear reports on what is tested, what was found and what we recommend next.
+      title: Results are measured
+      body: Regression time, pipeline speed, flakiness and coverage, tracked against the baseline we set together.
 foundingOffer:
-  title: Founding client offer
-  body: We are working with a small number of founding clients. You get 20% off your first engagement and direct access to the founder. In return, if you are happy with the results, we ask for permission to share them as an anonymised case study.
+  title: Founding client programme
+  body: We are taking on a small number of founding clients. You get 20% off a QA health check or automation pilot and direct access to the founder. In return, if you are happy with the measured results, we ask to publish them as an anonymised case study.
   button: Ask about founding client places
 process:
   - title: Discovery
-    body: A free 30-minute call to understand your product, team and goals.
-  - title: Health check
-    body: A fixed-price review of your testing, pipelines and risks.
-  - title: Plan
-    body: A prioritised plan with clear scope and cost.
-  - title: Deliver
-    body: AI-accelerated work, expert-reviewed, in short visible cycles.
-  - title: Handover
-    body: Documentation, coaching and a team ready to own it.
+    body: A free 30-minute call to understand your product, your releases and what is slowing you down.
+    engagement: discovery-call
+  - title: Assessment
+    body: A fixed-price health check of your testing, automation and pipelines, with baseline measures.
+    engagement: qa-health-check
+  - title: Roadmap
+    body: A prioritised, costed 90-day plan and a scoped pilot proposal, included in the health check.
+    engagement: qa-health-check
+  - title: Implementation
+    body: A fixed-price automation pilot proves the approach on your critical journeys, then we scale it.
+    engagement: automation-pilot
+  - title: Ongoing optimisation
+    body: A monthly retainer to extend coverage, cut maintenance, lead quality and grow your team's ownership.
+    engagement: monthly-retainer
 logos: []
 featuredCaseStudy: null
 cta:
-  title: Let's talk about your testing
-  body: Book a free 30-minute consultation. No hard sell, just an honest view of where you are and what would help.
+  title: Find out where your testing really stands
+  body: Book a free 30-minute call with Aaron. No hard sell, just an honest view of your biggest risks and the most valuable next step.
   button: Book a free consultation

@@ -1,5 +1,4 @@
-# TODO: review placeholder answer.
 question: How do you actually use AI?
-answer: AI agents do the repetitive, high-volume work, such as drafting test cases, generating test code and data, and analysing results. An experienced quality engineering specialist reviews and signs off everything before it reaches your codebase or your team. AI speeds us up; it never makes the final call.
+answer: In specific, governed workflows. Agents draft test scenarios from requirements, generate API tests from your contracts, draft UI journeys in your framework's conventions, group failures by likely cause and propose maintenance fixes as pull requests. A senior engineer decides what to test, reviews every output before merge, and checks that each new test can actually fail. AI speeds us up; it never makes the final call. Our How we work page lists each workflow and its control.
 category: AI and data
 order: 1

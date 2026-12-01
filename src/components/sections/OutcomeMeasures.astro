@@ -1,0 +1,27 @@
+---
+import ChartLine from '@lucide/astro/icons/chart-line';
+
+interface Props {
+  measures: { title: string; body: string }[];
+}
+const { measures } = Astro.props;
+---
+
+<div>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-measures>
+    {measures.map((m) => (
+      <li class="flex gap-3 rounded-2xl border border-border bg-surface p-5">
+        <ChartLine size={20} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+        <div>
+          <h3 class="font-semibold">{m.title}</h3>
+          <p class="mt-1 text-sm text-muted">{m.body}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-6 max-w-3xl text-sm text-muted">
+    We baseline these in the health check using your own data where it exists, compare before and after at the
+    end of a pilot, and report against them every month on a retainer. They are what we measure, not promises
+    of a particular result.
+  </p>
+</div>

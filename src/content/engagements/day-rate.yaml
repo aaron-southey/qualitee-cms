@@ -1,0 +1,18 @@
+title: Day-rate consultancy
+stage: Flexible support
+price: From £625 / day
+duration: As agreed
+effort: Billed in half-day increments
+summary: Flexible specialist support for workshops, reviews, architecture decisions and short pieces of work that do not fit a package.
+deliverables:
+  - Work agreed in writing before it starts
+  - Weekly summary of time used and what was delivered
+assumptions:
+  - Minimum booking of one day
+  - Remote by default; on-site days by agreement, with travel at cost
+  - Invoiced monthly in arrears
+exclusions:
+  - Open-ended commitments; anything longer than a few weeks is better as a retainer
+nextStep: ''
+highlight: false
+order: 5

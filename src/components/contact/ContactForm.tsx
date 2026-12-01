@@ -11,7 +11,10 @@ import {
 
 interface Props {
   services: { title: string; slug: string }[];
-  /** Fixed-price offers, so a link like /contact?offer=automation-rescue can pre-fill the form. */
+  /**
+   * Fixed-price offers and engagements, so a link like /contact?offer=automation-rescue or
+   * /contact?engagement=automation-pilot can pre-fill the form. serviceSlug may be empty.
+   */
   offers?: { title: string; slug: string; serviceSlug: string }[];
   responseTime: string;
 }
@@ -85,8 +88,9 @@ export default function ContactForm({ services, offers = NO_OFFERS, responseTime
       }
     }
     const params = new URLSearchParams(window.location.search);
-    const offer = offers.find((o) => o.slug === params.get('offer'));
-    const serviceSlug = offer?.serviceSlug ?? params.get('service');
+    const wanted = params.get('offer') ?? params.get('engagement');
+    const offer = offers.find((o) => o.slug === wanted);
+    const serviceSlug = offer?.serviceSlug || params.get('service');
     const match = services.find((s) => s.slug === serviceSlug);
     if (match && !next.service) next.service = match.title;
     if (offer && !next.message) next.message = `I'm interested in the ${offer.title}. `;

@@ -1,19 +1,30 @@
-title: AI-powered testing
-summary: Put AI agents to work across your testing, from test design and generation to failure triage, with expert review built into every step.
+title: AI-led test automation
+summary: Specific, governed AI workflows across your automation lifecycle, from scenario design and test generation to failure triage and maintenance, run for you or set up for your team.
 icon: sparkles
 problem: |-
-  Your teams are experimenting with AI for testing, but the results are inconsistent: lots of generated tests, little confidence in them, and no clear rules about what the AI can see.
+  Your teams are experimenting with AI for testing, but the results are inconsistent: lots of generated tests, little confidence in them, rising maintenance, and no clear rules about what the AI can see.
+
+  Generated tests that pass whatever the application does are worse than no tests. They create false confidence.
 approach: |-
-  We design and run AI-assisted testing workflows that actually hold up. Agents connected to your tools draft test scenarios from requirements, generate test code and data, explore the application and triage failing runs. Every output passes through expert review, and clear governance covers data handling, access and traceability. We can run it for you, or set it up so your own teams can.
+  We put AI to work on the parts of test automation where it genuinely saves time, and build engineering controls around each one. Agents draft scenarios from your requirements, generate API tests from your OpenAPI or GraphQL contracts, draft UI journeys in your framework's conventions, group failures by likely cause, and propose maintenance fixes as pull requests rather than silently "healing" tests at run time.
+
+  Every output goes through a defined review. New tests must fail against a deliberately broken response or build before they are accepted, flaky candidates are caught by repeated runs before merge, and AI-assisted changes are labelled so you can see what was generated and who approved it. Data handling, access and tool choices are agreed in writing before we start.
+
+  We can run these workflows as part of our delivery, or set them up and coach your engineers to run them, with a review standard everyone follows.
 deliverables:
-  - AI-assisted test design, generation and maintenance workflows
+  - AI-assisted workflows for test design, generation, triage and maintenance
+  - Review standard, including fail-first checks and flakiness screening
   - Agent integrations with your tools, scoped to least privilege
-  - Review process and governance for AI-generated tests
+  - Governance covering data handling, approved tools and traceability
   - Coverage map showing what is and is not tested
+  - Measures of maintenance effort and flakiness, before and after
 outcomes:
-  - Faster test design and upkeep without lowering the bar
-  - Safe, effective use of AI across your quality process
+  - Faster test creation and upkeep without lowering the bar
+  - Less time spent fixing broken tests
+  - Safe, auditable use of AI across your quality process
 faqs:
   - question: Do you put our code or data into public AI models?
     answer: No. We use enterprise AI services that contractually exclude customer data from model training, and we agree what can be shared before we start. See our AI use statement.
-order: 4
+  - question: Do you use self-healing tests?
+    answer: Not at run time. Automatic healing can hide real regressions. Instead, AI proposes fixes as pull requests and an engineer decides whether the test or the product is wrong.
+order: 2

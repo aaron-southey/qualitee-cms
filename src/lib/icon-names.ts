@@ -12,6 +12,12 @@ export const ICON_NAMES = [
   'workflow',
   'search-check',
   'sparkles',
+  'code',
+  'plug',
+  'layers',
+  'monitor-check',
+  'route',
+  'chart-line',
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

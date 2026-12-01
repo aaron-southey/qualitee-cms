@@ -47,7 +47,9 @@ const home = defineCollection({
       steps: z.array(z.object({ actor: z.enum(['ai', 'human']), title: z.string(), body: z.string() })),
     }),
     foundingOffer: z.object({ title: z.string(), body: z.string(), button: z.string() }).nullish(),
-    process: z.array(z.object({ title: z.string(), body: z.string() })),
+    process: z.array(
+      z.object({ title: z.string(), body: z.string(), engagement: reference('engagements').nullish() }),
+    ),
     logos: z.array(z.object({ name: z.string() })).default([]),
     featuredCaseStudy: reference('caseStudies').nullish(),
     cta: z.object({ title: z.string(), body: z.string(), button: z.string() }),
@@ -150,7 +152,51 @@ const offers = defineCollection({
     duration: z.string(),
     price: z.string(),
     service: reference('services'),
+    assumptions: z.array(z.string()).default([]),
+    exclusions: z.array(z.string()).default([]),
     order: z.number().int().default(100),
+  }),
+});
+
+/**
+ * The core engagement ladder: discovery call, health check, pilot, retainer, day rate. Scope boundaries are
+ * explicit so fixed prices stay profitable and buyers know exactly what they are getting.
+ */
+const engagements = defineCollection({
+  loader: yamlDir('engagements'),
+  schema: z.object({
+    title: z.string(),
+    stage: z.string(),
+    price: z.string(),
+    duration: z.string(),
+    effort: z.string().nullish().default(''),
+    summary: z.string(),
+    deliverables: z.array(z.string()).default([]),
+    assumptions: z.array(z.string()).default([]),
+    exclusions: z.array(z.string()).default([]),
+    nextStep: z.string().nullish().default(''),
+    highlight: z.boolean().default(false),
+    order: z.number().int().default(100),
+  }),
+});
+
+/** How QUALITEE uses AI in practice, what it covers across the lifecycle, and what it measures. */
+const approach = defineCollection({
+  loader: singleton('approach'),
+  schema: z.object({
+    workflows: z.array(
+      z.object({ title: z.string(), ai: z.string(), engineer: z.string(), control: z.string() }),
+    ),
+    lifecycle: z.array(z.object({ title: z.string(), body: z.string(), icon: z.enum(ICON_NAMES) })),
+    measures: z.array(z.object({ title: z.string(), body: z.string() })),
+  }),
+});
+
+const pricing = defineCollection({
+  loader: singleton('pricing'),
+  schema: z.object({
+    intro: z.string(),
+    terms: z.array(z.string()),
   }),
 });
 
@@ -160,6 +206,9 @@ export const collections = {
   about,
   services,
   offers,
+  engagements,
+  approach,
+  pricing,
   testimonials,
   caseStudies,
   posts,

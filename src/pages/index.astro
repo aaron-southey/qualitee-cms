@@ -13,17 +13,30 @@ import TestimonialCard from '../components/cards/TestimonialCard.astro';
 import ProcessSteps from '../components/sections/ProcessSteps.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import TrackRecord from '../components/sections/TrackRecord.astro';
+import AiWorkflows from '../components/sections/AiWorkflows.astro';
+import LifecycleGrid from '../components/sections/LifecycleGrid.astro';
 import { Picture } from 'astro:assets';
-import { getAbout, getHome, getPosts, getServices, getSettings, getTestimonials } from '../lib/content';
+import {
+  getAbout,
+  getApproach,
+  getHome,
+  getJourney,
+  getPosts,
+  getServices,
+  getSettings,
+  getTestimonials,
+} from '../lib/content';
 import { PRIMARY_CTA, SITE } from '../lib/site';
 
-const [home, about, settings, services, posts, testimonials] = await Promise.all([
+const [home, about, settings, services, posts, testimonials, approach, journey] = await Promise.all([
   getHome(),
   getAbout(),
   getSettings(),
   getServices(),
   getPosts(),
   getTestimonials(),
+  getApproach(),
+  getJourney(),
 ]);
 const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy) : undefined;
 ---
@@ -84,8 +97,8 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
   <Section
     id="services"
     eyebrow="Services"
-    title="A complete quality engineering capability"
-    intro="From strategy and leadership to automation and AI assurance. Every engagement pairs AI speed with expert review."
+    title="We own the automation transformation, not just the scripts"
+    intro="Strategy, architecture, implementation and leadership from one accountable team. Every engagement pairs AI speed with expert review."
   >
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {services.map((s) => (
@@ -97,8 +110,18 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
   </Section>
 
   <Section
-    id="how-it-works"
+    id="lifecycle"
     tone="muted"
+    eyebrow="Technical depth"
+    title="Across the whole testing lifecycle"
+    intro="The right check at the right layer. Most of the value sits below the UI, where tests are faster, cheaper and more reliable."
+  >
+    <LifecycleGrid items={approach.lifecycle} />
+  </Section>
+
+  <Section
+    id="how-it-works"
+    tone="default"
     eyebrow="How it works"
     title={home.howItWorks.title}
     intro={home.howItWorks.intro}
@@ -126,7 +149,21 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
         </li>
       ))}
     </ol>
-    <p class="mt-8">
+    {approach.workflows.length > 0 && (
+      <div class="mt-14">
+        <h3 class="text-2xl font-semibold">What that looks like in practice</h3>
+        <p class="mt-2 max-w-2xl text-muted">
+          Four of the AI-assisted workflows we run, and the control that keeps each one honest.
+        </p>
+        <div class="mt-6">
+          <AiWorkflows workflows={approach.workflows.slice(0, 4)} headingLevel="h4" />
+        </div>
+      </div>
+    )}
+    <p class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-8">
+      <a href="/how-we-work#ai-workflows" class="font-semibold text-primary underline underline-offset-4">
+        See every AI workflow we run
+      </a>
       <a href="/how-we-work#ai-governance" class="font-semibold text-primary underline underline-offset-4">
         Read our AI governance model
       </a>
@@ -134,7 +171,7 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
   </Section>
 
   <!-- Founder: the person accountable for every deliverable -->
-  <Section id="founder" eyebrow="Who you'll work with" title={`Led by ${about.founderName}`}>
+  <Section id="founder" tone="muted" eyebrow="Who you'll work with" title={`Led by ${about.founderName}`}>
     <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-start lg:col-span-5 lg:flex-col">
         {about.photo && (
@@ -239,8 +276,18 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
     </Section>
   )}
 
-  <Section id="process" eyebrow="Process" title="A clear path from first call to handover">
-    <ProcessSteps steps={home.process} />
+  <Section
+    id="process"
+    eyebrow="How engagements work"
+    title="A clear path from first call to ongoing optimisation"
+    intro="Fixed-price steps that each earn the next, with the outcome measured at every stage."
+  >
+    <ProcessSteps steps={journey} />
+    <p class="mt-8">
+      <a href="/pricing" class="font-semibold text-primary underline underline-offset-4">
+        See pricing, scope and what's included
+      </a>
+    </p>
   </Section>
 
   {posts.length > 0 && (

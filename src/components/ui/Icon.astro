@@ -11,6 +11,12 @@ import ShieldCheck from '@lucide/astro/icons/shield-check';
 import Workflow from '@lucide/astro/icons/workflow';
 import SearchCheck from '@lucide/astro/icons/search-check';
 import Sparkles from '@lucide/astro/icons/sparkles';
+import Code from '@lucide/astro/icons/code';
+import Plug from '@lucide/astro/icons/plug';
+import Layers from '@lucide/astro/icons/layers';
+import MonitorCheck from '@lucide/astro/icons/monitor-check';
+import Route from '@lucide/astro/icons/route';
+import ChartLine from '@lucide/astro/icons/chart-line';
 import type { IconName } from '../../lib/icon-names';
 
 interface Props {
@@ -32,6 +38,12 @@ const map = {
   workflow: Workflow,
   'search-check': SearchCheck,
   sparkles: Sparkles,
+  code: Code,
+  plug: Plug,
+  layers: Layers,
+  'monitor-check': MonitorCheck,
+  route: Route,
+  'chart-line': ChartLine,
 } as const;
 const Component = map[name as IconName] ?? Sparkles;
 ---
