@@ -1,4 +1,4 @@
-# TODO: confirm the expertise list, add a real photo, and add one or two concrete examples to the story.
+# TODO: confirm the expertise list and add one or two concrete examples to the story.
 founderName: Aaron Southey
 founderRole: Founder and Principal QA Consultant
 intro: Qualitee was founded by Aaron Southey, a test automation specialist who builds quality into fast-moving product teams. The idea is simple. AI can make testing dramatically faster, but someone who knows what good looks like has to be accountable for the result.
@@ -11,7 +11,7 @@ story: |-
 
   That is Qualitee. AI agents handle the volume. I review and sign off everything they produce, so you get the speed without the risk.
 photo: ../../assets/images/about/photo.jpg
-photoAlt: Portrait of Aaron Southey
+photoAlt: Aaron Southey, founder of Qualitee
 credentials:
   - Test automation architecture for web, API and mobile (Playwright, Cypress, REST and GraphQL tooling)
   - CI/CD quality gates that keep pipelines fast and trusted
