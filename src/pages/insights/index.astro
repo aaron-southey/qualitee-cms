@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import Section from '../../components/ui/Section.astro';
+import PostCard from '../../components/cards/PostCard.astro';
+import TagList from '../../components/ui/TagList.astro';
+import { getPosts } from '../../lib/content';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }];
+---
+
+<BaseLayout title="Insights" description="Practical writing on test automation, AI in testing, accessibility and QA leadership." jsonLd={[breadcrumbJsonLd(crumbs)]}>
+  <PageHeader eyebrow="Insights" title="Practical thinking on software quality" intro="Notes from real projects on automation, AI in testing and building teams that own quality." crumbs={crumbs}>
+    <div class="mt-6"><TagList tags={tags} label="Browse by topic" /></div>
+  </PageHeader>
+  <Section>
+    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((p) => <li><PostCard post={p} headingLevel="h2" /></li>)}
+    </ul>
+    <p class="mt-10 text-sm text-muted"><a href="/rss.xml" class="underline underline-offset-4">Subscribe via RSS</a></p>
+  </Section>
+</BaseLayout>

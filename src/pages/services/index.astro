@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import Section from '../../components/ui/Section.astro';
+import ServiceCard from '../../components/cards/ServiceCard.astro';
+import CtaBand from '../../components/sections/CtaBand.astro';
+import { getServices } from '../../lib/content';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+
+const services = await getServices();
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }];
+---
+
+<BaseLayout
+  title="Services"
+  description="Test automation, AI-assisted test design, QA audits, CI/CD quality gates, performance, accessibility, fractional QA leadership and training."
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+>
+  <PageHeader
+    eyebrow="Services"
+    title="Software testing services for growing product teams"
+    intro="Every service combines AI agents for speed with a senior QA lead who reviews and signs off the work."
+    crumbs={crumbs}
+  />
+  <Section>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s) => <li><ServiceCard service={s} headingLevel="h2" /></li>)}
+    </ul>
+  </Section>
+  <CtaBand />
+</BaseLayout>

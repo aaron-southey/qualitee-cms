@@ -1,0 +1,91 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Check from '@lucide/astro/icons/check';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import Section from '../../components/ui/Section.astro';
+import FaqList from '../../components/ui/FaqList.astro';
+import Paragraphs from '../../components/ui/Paragraphs.astro';
+import Button from '../../components/ui/Button.astro';
+import CaseStudyCard from '../../components/cards/CaseStudyCard.astro';
+import CtaBand from '../../components/sections/CtaBand.astro';
+import { getCaseStudies, getServices } from '../../lib/content';
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '../../lib/jsonld';
+import { PRIMARY_CTA } from '../../lib/site';
+
+export const getStaticPaths = (async () => {
+  const services = await getServices();
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}) satisfies GetStaticPaths;
+
+const { service } = Astro.props;
+const { data } = service;
+const path = `/services/${service.id}`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services' },
+  { name: data.title, path },
+];
+const related = (await getCaseStudies()).filter((c) => c.data.services.some((s) => s.id === service.id));
+const jsonLd = [breadcrumbJsonLd(crumbs), serviceJsonLd({ title: data.title, description: data.summary, path })];
+if (data.faqs.length) jsonLd.push(faqJsonLd(data.faqs));
+---
+
+<BaseLayout title={data.title} description={data.summary} jsonLd={jsonLd}>
+  <PageHeader eyebrow="Service" title={data.title} intro={data.summary} crumbs={crumbs}>
+    <div class="mt-8"><Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button></div>
+  </PageHeader>
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="space-y-10 lg:col-span-7">
+        <div>
+          <h2 class="text-2xl font-semibold">The problem</h2>
+          <div class="mt-4 space-y-4 text-lg text-muted"><Paragraphs text={data.problem} /></div>
+        </div>
+        <div>
+          <h2 class="text-2xl font-semibold">Our approach</h2>
+          <div class="mt-4 space-y-4 text-lg text-muted"><Paragraphs text={data.approach} /></div>
+        </div>
+      </div>
+      <aside class="space-y-6 lg:col-span-5" aria-label="Deliverables and outcomes">
+        <div class="rounded-2xl border border-border bg-surface p-6">
+          <h2 class="text-xl font-semibold">What you get</h2>
+          <ul class="mt-4 space-y-3">
+            {data.deliverables.map((d) => (
+              <li class="flex gap-3"><Check size={20} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />{d}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-primary/40 bg-primary-soft p-6">
+          <h2 class="text-xl font-semibold">Outcomes</h2>
+          <ul class="mt-4 space-y-3">
+            {data.outcomes.map((o) => (
+              <li class="flex gap-3"><Check size={20} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />{o}</li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </Section>
+
+  {
+    related.length > 0 && (
+      <Section tone="muted" title="Related case studies">
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {related.map((c) => <li><CaseStudyCard study={c} /></li>)}
+        </ul>
+      </Section>
+    )
+  }
+
+  {
+    data.faqs.length > 0 && (
+      <Section title="Questions about this service">
+        <div class="max-w-3xl"><FaqList items={data.faqs} /></div>
+      </Section>
+    )
+  }
+
+  <CtaBand />
+</BaseLayout>

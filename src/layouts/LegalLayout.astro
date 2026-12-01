@@ -1,0 +1,27 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+
+interface Props {
+  title: string;
+  description: string;
+  updated: string;
+}
+const { title, description, updated } = Astro.props;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: title, path: Astro.url.pathname.replace(/\/$/, '') },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={[breadcrumbJsonLd(crumbs)]}>
+  <PageHeader eyebrow="Legal" title={title} crumbs={crumbs}>
+    <p class="mt-4 text-sm text-muted">Last updated: {updated}</p>
+  </PageHeader>
+  <div class="container-site max-w-3xl py-14">
+    <div class="prose max-w-none prose-headings:font-heading prose-headings:font-semibold">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

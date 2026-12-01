@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Section from '../components/ui/Section.astro';
+import FaqList from '../components/ui/FaqList.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { getFaqs } from '../lib/content';
+import { breadcrumbJsonLd, faqJsonLd } from '../lib/jsonld';
+
+const faqs = await getFaqs();
+const categories = [...new Set(faqs.map((f) => f.data.category))];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }];
+---
+
+<BaseLayout
+  title="Frequently asked questions"
+  description="Answers about how Qualitee uses AI, data handling, pricing, and working with startups and scale-ups."
+  jsonLd={[breadcrumbJsonLd(crumbs), faqJsonLd(faqs.map((f) => f.data))]}
+>
+  <PageHeader eyebrow="FAQ" title="Frequently asked questions" intro="Can't find what you need? Get in touch and we'll answer within one working day." crumbs={crumbs} />
+  <Section>
+    <div class="max-w-3xl space-y-12">
+      {
+        categories.map((cat) => (
+          <section aria-labelledby={`faq-${cat.replace(/\W+/g, '-').toLowerCase()}`}>
+            <h2 id={`faq-${cat.replace(/\W+/g, '-').toLowerCase()}`} class="mb-5 text-2xl font-semibold">{cat}</h2>
+            <FaqList items={faqs.filter((f) => f.data.category === cat).map((f) => f.data)} />
+          </section>
+        ))
+      }
+    </div>
+  </Section>
+  <CtaBand />
+</BaseLayout>

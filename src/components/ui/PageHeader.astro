@@ -1,0 +1,22 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import type { Crumb } from '../../lib/jsonld';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  crumbs?: Crumb[];
+}
+const { eyebrow, title, intro, crumbs } = Astro.props;
+---
+
+<header class="border-b border-border bg-surface-2">
+  <div class="container-site py-14 md:py-20">
+    {crumbs && crumbs.length > 1 && <Breadcrumbs crumbs={crumbs} />}
+    {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
+    <h1 class="reveal max-w-3xl text-4xl font-semibold md:text-5xl">{title}</h1>
+    {intro && <p class="mt-5 max-w-2xl text-lg text-muted">{intro}</p>}
+    <slot />
+  </div>
+</header>
