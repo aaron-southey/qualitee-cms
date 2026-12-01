@@ -72,10 +72,12 @@ test('services index shows the fixed-price offers', async ({ page }) => {
   await expect(page.locator('#offer-automation-rescue')).toContainText('Fixed price from');
 });
 
-test('theme toggle switches and persists dark mode', async ({ page }) => {
+test('theme toggle switches and persists dark mode', async ({ page, isMobile }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Use dark theme' }).click();
+  // On phones the theme toggle lives in the menu to keep the header uncluttered.
+  if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('button', { name: 'Use dark theme' }).filter({ visible: true }).click();
   await expect(page.locator('html')).toHaveClass(/dark/);
   await page.reload();
   await expect(page.locator('html')).toHaveClass(/dark/);
@@ -102,3 +104,22 @@ test('case studies stay out of navigation until one exists', async ({ page }) =>
   await page.goto('/case-studies');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 });
+
+for (const width of [320, 375, 768]) {
+  test(`header fits at ${width}px with a visible CTA and menu button`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const header = page.locator('header').first();
+    const cta = header
+      .getByRole('link', { name: /Book a (call|free consultation)/ })
+      .filter({ visible: true });
+    const menu = header.getByRole('button', { name: 'Open menu' });
+    await expect(cta).toHaveCount(1);
+    await expect(menu).toBeVisible();
+    // Nothing in the header may spill past the viewport, and the CTA must stay on one line.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const menuBox = (await menu.boundingBox())!;
+    expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(width);
+    expect((await cta.boundingBox())!.height).toBeLessThan(56);
+  });
+}

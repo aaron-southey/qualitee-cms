@@ -12,7 +12,7 @@ const { eyebrow, title, intro, crumbs } = Astro.props;
 ---
 
 <header class="border-b border-border bg-surface-2">
-  <div class="container-site py-14 md:py-20">
+  <div class="container-site py-10 md:py-20">
     {crumbs && crumbs.length > 1 && <Breadcrumbs crumbs={crumbs} />}
     {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
     <h1 class="reveal max-w-3xl text-4xl font-semibold md:text-5xl">{title}</h1>

@@ -4,7 +4,7 @@
       "staticDistDir": ".vercel/output/static",
       "url": [
         "http://localhost/index.html",
-        "http://localhost/services/test-automation/index.html",
+        "http://localhost/services/automation-architecture/index.html",
         "http://localhost/insights/reviewing-ai-generated-tests/index.html",
         "http://localhost/contact/index.html"
       ],

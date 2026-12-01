@@ -7,10 +7,12 @@ interface Props {
 const { class: className, tagline = false } = Astro.props;
 ---
 
-<span class:list={['inline-flex items-center gap-2.5', className]}>
+<span class:list={['inline-flex items-center gap-2 sm:gap-2.5', className]}>
   <LogoMark />
   <span class="flex flex-col leading-none">
-    <span class="font-heading text-lg font-medium tracking-[0.22em] uppercase">QUALITEE</span>
+    <span class="font-heading text-base font-medium tracking-[0.12em] min-[360px]:tracking-[0.16em] uppercase sm:text-lg sm:tracking-[0.22em]">
+      QUALITEE
+    </span>
     {tagline && (
       <span class="mt-1 font-heading text-[0.7rem] tracking-wide text-muted">Software testing solutions</span>
     )}

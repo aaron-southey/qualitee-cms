@@ -21,11 +21,11 @@ const headingId = id ? `${id}-title` : undefined;
 <section
   id={id}
   aria-labelledby={title ? headingId : undefined}
-  class:list={['py-16 md:py-24', tones[tone], className]}
+  class:list={['py-12 md:py-24', tones[tone], className]}
 >
   <div class="container-site">
     {(eyebrow || title || intro) && (
-      <header class="mb-10 max-w-2xl md:mb-14">
+      <header class="mb-8 max-w-2xl md:mb-14">
         {eyebrow && <p class:list={['eyebrow mb-3', tone === 'ink' && '!text-on-ink-muted']}>{eyebrow}</p>}
         {title && (
           <H id={headingId} class="text-3xl font-semibold md:text-4xl">

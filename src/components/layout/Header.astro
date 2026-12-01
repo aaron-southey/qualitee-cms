@@ -15,7 +15,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 ---
 
 <header class="sticky top-0 z-50 border-b border-border/70 bg-bg/90 backdrop-blur-sm supports-[backdrop-filter]:bg-bg/80">
-  <div class="container-site flex h-18 items-center justify-between gap-4">
+  <div class="container-site flex h-18 items-center justify-between gap-2 sm:gap-4">
     <a href="/" class="flex items-center gap-2 rounded-md" aria-label={`${SITE.name} home`}>
       <Logo />
     </a>
@@ -36,11 +36,21 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       </ul>
     </nav>
 
-    <div class="flex items-center gap-1">
-      <ThemeToggle />
-      <Button href={PRIMARY_CTA.href} class="no-print hidden sm:inline-flex" data-cta="header">
-        {PRIMARY_CTA.label}
-      </Button>
+    <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+      <!-- Wrappers carry the responsive display rules, so they never fight the components' own display classes. -->
+      <div class="hidden sm:block">
+        <ThemeToggle />
+      </div>
+      <div class="no-print sm:hidden">
+        <Button href={PRIMARY_CTA.href} size="sm" class="whitespace-nowrap" data-cta="header-mobile">
+          Book a call
+        </Button>
+      </div>
+      <div class="no-print hidden sm:block">
+        <Button href={PRIMARY_CTA.href} class="whitespace-nowrap" data-cta="header">
+          {PRIMARY_CTA.label}
+        </Button>
+      </div>
       <button
         type="button"
         class="no-print inline-flex size-11 items-center justify-center rounded-full text-text hover:bg-surface-2 lg:hidden"
@@ -70,7 +80,11 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
           </a>
         </li>
       ))}
-      <li class="pt-2 pb-1">
+      <li class="flex items-center justify-between border-t border-border px-2 pt-3 mt-2 sm:hidden">
+        <span class="text-base font-medium">Theme</span>
+        <ThemeToggle />
+      </li>
+      <li class="pt-3 pb-1">
         <Button href={PRIMARY_CTA.href} class="w-full">
           {PRIMARY_CTA.label}
         </Button>
