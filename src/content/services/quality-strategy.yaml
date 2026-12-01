@@ -1,0 +1,20 @@
+title: Strategic QA consultancy
+summary: An independent view of how your organisation builds quality in, and a clear, costed roadmap for where to take it next. Most clients start with our fixed-price QA health check.
+icon: clipboard-check
+problem: |-
+  Quality depends on a few people remembering to check things. You know it could be better, but not where to start, what to prioritise, what it would cost, or how to justify the investment to the board.
+approach: |-
+  We assess your quality capability end to end: strategy, process, tooling, automation, pipelines, skills and culture. AI helps us analyse code, test results and defect history at speed; the findings and recommendations are written and signed off by a quality engineering specialist. You get a practical roadmap that connects quality to delivery speed, risk and cost, in language your leadership will act on.
+deliverables:
+  - QA health check (fixed price, one to two weeks)
+  - Quality maturity assessment across people, process and technology
+  - Risk register for your product and release process
+  - Prioritised, costed roadmap for the next 90 days and beyond
+  - Board-ready summary of findings and investment case
+outcomes:
+  - A shared, evidence-based view of quality
+  - Clear priorities and a plan your teams can execute
+faqs:
+  - question: Are we committed to anything after the health check?
+    answer: No. The roadmap is yours to keep and use with your own team or anyone else.
+order: 1

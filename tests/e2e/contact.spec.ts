@@ -4,7 +4,7 @@ async function fillValid(page: Page) {
   await page.getByLabel('Name').fill('Ada Lovelace');
   await page.getByLabel('Work email').fill('ada@example.com');
   await page.getByLabel('Company').fill('Analytical Engines');
-  await page.getByLabel('Service of interest').selectOption('QA health check');
+  await page.getByLabel('Service of interest').selectOption('Strategic QA consultancy');
   await page.getByLabel('How can we help?').fill('We would like a workshop on Playwright for our team.');
   await page.getByLabel(/I agree/).check();
 }
@@ -33,9 +33,9 @@ test('validates email format on blur and clears the error when fixed', async ({ 
 });
 
 test('preselects the service from the query string', async ({ page }) => {
-  await page.goto('/contact?service=performance-testing');
+  await page.goto('/contact?service=ai-product-assurance');
   await expect(page.locator('form[data-hydrated]')).toBeVisible();
-  await expect(page.getByLabel('Service of interest')).toHaveValue('Performance testing');
+  await expect(page.getByLabel('Service of interest')).toHaveValue('AI product assurance');
 });
 
 test('keeps what was typed after a reload', async ({ page }) => {

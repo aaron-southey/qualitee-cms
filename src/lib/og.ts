@@ -112,7 +112,7 @@ export async function renderOgImage({
       h(
         'div',
         { display: 'flex', width: '100%', justifyContent: 'space-between', fontSize: 26, color: '#b9cbcc' },
-        [h('div', {}, 'AI speed. Quality to a tee.'), h('div', {}, 'Software testing consultancy · UK')],
+        [h('div', {}, 'AI speed. Quality to a tee.'), h('div', {}, 'Quality engineering consultancy · UK')],
       ),
     ],
   );

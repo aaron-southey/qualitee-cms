@@ -1,0 +1,23 @@
+title: Automation architecture and implementation
+summary: Test automation and CI/CD quality gates designed and built to scale with your product, across web, API and mobile.
+icon: workflow
+problem: |-
+  Manual regression takes days, so releases slip or ship with risk. Existing automated suites are flaky, slow and trusted by nobody, and pipelines report results that developers have learned to ignore.
+approach: |-
+  We architect an automation framework that fits your stack and your team, starting with the journeys that matter most to your users and revenue. Clean design patterns, well-structured test data and fast, isolated environments keep tests readable and reliable. We then build it into delivery: fast checks on every change, broader regression on a schedule and before release, parallel execution to keep runs short, and clear reporting where your team already works. AI agents draft test code and cases; a specialist reviews every test before it is merged.
+deliverables:
+  - Automation framework in your repository, following your conventions
+  - Prioritised suite covering critical journeys across UI, API and mobile
+  - CI/CD quality gates with scheduled and on-demand regression
+  - Test data tooling and a flaky-test triage process
+  - Documentation and a recorded walkthrough
+outcomes:
+  - Regression feedback in minutes, not days
+  - Fewer escaped defects on critical paths
+  - A suite your developers trust and contribute to
+faqs:
+  - question: Which tools do you use?
+    answer: Whatever fits your stack and your team. We are tool-agnostic, favour open standards, and avoid proprietary tooling that locks you in.
+  - question: Who owns the code?
+    answer: You do. Everything lives in your repository from day one.
+order: 3

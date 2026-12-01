@@ -1,0 +1,19 @@
+title: AI-powered testing
+summary: Put AI agents to work across your testing, from test design and generation to failure triage, with expert review built into every step.
+icon: sparkles
+problem: |-
+  Your teams are experimenting with AI for testing, but the results are inconsistent: lots of generated tests, little confidence in them, and no clear rules about what the AI can see.
+approach: |-
+  We design and run AI-assisted testing workflows that actually hold up. Agents connected to your tools draft test scenarios from requirements, generate test code and data, explore the application and triage failing runs. Every output passes through expert review, and clear governance covers data handling, access and traceability. We can run it for you, or set it up so your own teams can.
+deliverables:
+  - AI-assisted test design, generation and maintenance workflows
+  - Agent integrations with your tools, scoped to least privilege
+  - Review process and governance for AI-generated tests
+  - Coverage map showing what is and is not tested
+outcomes:
+  - Faster test design and upkeep without lowering the bar
+  - Safe, effective use of AI across your quality process
+faqs:
+  - question: Do you put our code or data into public AI models?
+    answer: No. We use enterprise AI services that contractually exclude customer data from model training, and we agree what can be shared before we start. See our AI use statement.
+order: 4

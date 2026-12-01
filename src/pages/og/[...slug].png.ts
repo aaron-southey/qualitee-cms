@@ -1,7 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCaseStudies, getPosts, getServices, slugifyTag } from '../../lib/content';
 import { renderOgImage } from '../../lib/og';
-import { SITE } from '../../lib/site';
 
 export const prerender = true;
 
@@ -9,10 +8,14 @@ export const getStaticPaths = (async () => {
   const pages: { slug: string; title: string; eyebrow?: string }[] = [
     {
       slug: 'home',
-      title: 'Ship faster with testing you can trust.',
-      eyebrow: 'AI-enabled software testing',
+      title: 'Build quality in. Ship with confidence.',
+      eyebrow: 'AI-enabled quality engineering',
     },
-    { slug: 'services', title: 'Software testing services for growing product teams', eyebrow: 'Services' },
+    {
+      slug: 'services',
+      title: 'Quality engineering services for growing product teams',
+      eyebrow: 'Services',
+    },
     {
       slug: 'how-we-work',
       title: 'A clear process, with a human accountable at every step',

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const PAGES = [
-  { link: 'Services', path: '/services', heading: /software testing services/i },
+  { link: 'Services', path: '/services', heading: /quality engineering services/i },
   { link: 'How we work', path: '/how-we-work', heading: /clear process/i },
   { link: 'Insights', path: '/insights', heading: /software quality/i },
   { link: 'About', path: '/about', heading: /expert judgement/i },
@@ -56,9 +56,14 @@ test('skip link moves focus to main content', async ({ page, isMobile }) => {
 
 test('service cards link to detail pages with breadcrumbs', async ({ page }) => {
   await page.goto('/services');
-  await page.getByRole('link', { name: 'Performance testing' }).click();
-  await expect(page).toHaveURL(/\/services\/performance-testing$/);
+  await page.getByRole('link', { name: 'Fractional Head of Quality' }).click();
+  await expect(page).toHaveURL(/\/services\/fractional-head-of-quality$/);
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText('Services');
+});
+
+test('services index lists all seven quality engineering capabilities', async ({ page }) => {
+  await page.goto('/services');
+  await expect(page.locator('main article')).toHaveCount(7);
 });
 
 test('theme toggle switches and persists dark mode', async ({ page }) => {

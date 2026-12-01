@@ -1,8 +1,8 @@
 # TODO: review home page copy and the founding-client offer terms.
 hero:
-  eyebrow: AI-enabled software testing, UK
-  headline: Ship faster with testing you can trust.
-  subheadline: AI agents do the heavy lifting. A specialist QA lead reviews and signs off everything they produce. You get the speed without the guesswork.
+  eyebrow: AI-enabled quality engineering, UK
+  headline: Build quality in. Ship with confidence.
+  subheadline: We help product teams build, scale and optimise their software quality, from strategy and automation to AI assurance and the teams that run it. AI does the heavy lifting; specialists review and sign off everything.
   primaryCta: Book a free consultation
   secondaryCta: See how it works
 proofPoints:
@@ -19,10 +19,10 @@ valueProps:
     body: Agents draft tests, data and analysis in hours rather than weeks, so coverage keeps pace with delivery.
     icon: sparkles
   - title: Expert judgement
-    body: A specialist QA lead checks every test for value, accuracy and risk before it reaches your codebase.
+    body: A quality engineering specialist checks every test for value, accuracy and risk before it reaches your codebase.
     icon: shield-check
-  - title: Built to hand over
-    body: Everything lives in your repo, in your stack, documented so your team can own it.
+  - title: Capability that lasts
+    body: We build quality into your people, process and pipelines, so it keeps improving long after we step back.
     icon: workflow
 howItWorks:
   title: How AI and expert oversight work together
@@ -30,7 +30,7 @@ howItWorks:
   steps:
     - actor: human
       title: We set the direction
-      body: A QA lead agrees the risks, priorities and boundaries, including what data the AI may see.
+      body: A specialist agrees the risks, priorities and boundaries, including what data the AI may see.
     - actor: ai
       title: Agents do the volume
       body: AI drafts test scenarios, automation code, test data and result analysis at speed.

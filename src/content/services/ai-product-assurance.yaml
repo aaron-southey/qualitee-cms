@@ -1,0 +1,19 @@
+title: AI product assurance
+summary: Evaluation and assurance for products built on AI, so your AI features stay accurate, safe and predictable as models and prompts change.
+icon: brain-circuit
+problem: |-
+  You have shipped, or are about to ship, features built on large language models. Outputs vary from run to run, a prompt or model change can quietly break things, and traditional tests do not tell you whether the answers are any good.
+approach: |-
+  We build an evaluation capability around your real use cases: curated test datasets, automated checks for accuracy, grounding, tone and safety, and human-reviewed scoring where judgement matters. Evaluations run in your pipeline, so every prompt, model or retrieval change is measured before release, and you have evidence of AI quality for customers, auditors and stakeholders.
+deliverables:
+  - Evaluation dataset built from your real scenarios and edge cases
+  - Automated evaluation suite running in your pipeline
+  - Checks for hallucination, prompt injection and unsafe output
+  - Baseline report and release thresholds for AI quality
+outcomes:
+  - Confidence to change prompts and models without regressions
+  - Evidence of AI quality for customers and stakeholders
+faqs:
+  - question: Which AI providers do you work with?
+    answer: Any. Evaluations are provider-agnostic, so you can compare models and switch with evidence rather than guesswork.
+order: 5

@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 const TEMPLATES = [
   '/',
   '/services',
-  '/services/test-automation',
+  '/services/automation-architecture',
   '/how-we-work',
   '/about',
   '/case-studies',

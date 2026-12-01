@@ -1,0 +1,17 @@
+title: Performance and accessibility assurance
+summary: Confidence that your product is fast under real-world load and usable by everyone, including WCAG 2.2 AA and the European Accessibility Act.
+icon: gauge
+problem: |-
+  You are heading into a launch or a big client onboarding with no reliable idea how the platform will cope, and you need to demonstrate accessibility for customers, procurement or the law.
+approach: |-
+  For performance, we agree goals and risks, model realistic traffic, and run load, stress and soak tests against a production-like environment, turning the results into prioritised engineering fixes. For accessibility, automated checks find the obvious issues quickly, then a specialist tests keyboard use, screen readers, zoom and reflow across your key journeys. Both can be built into your pipeline so regressions are caught early.
+deliverables:
+  - Performance test strategy, scripts and results
+  - Bottleneck analysis with recommended fixes
+  - WCAG 2.2 AA audit with developer-ready remediation guidance
+  - Performance budgets and accessibility checks in CI
+  - Optional accessibility statement draft
+outcomes:
+  - Confidence going into peak events
+  - A clear path to accessibility conformance, and fewer regressions
+order: 7

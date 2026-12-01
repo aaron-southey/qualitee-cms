@@ -84,8 +84,8 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
   <Section
     id="services"
     eyebrow="Services"
-    title="Testing that keeps pace with delivery"
-    intro="From a one-off audit to an embedded QA lead, every engagement pairs AI speed with expert review."
+    title="A complete quality engineering capability"
+    intro="From strategy and leadership to automation and AI assurance. Every engagement pairs AI speed with expert review."
   >
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {services.map((s) => (
@@ -118,7 +118,7 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
               <UserCheck size={18} aria-hidden="true" />
             )}
             <span>
-              Step {i + 1} · {step.actor === 'ai' ? 'AI agents' : 'QA lead'}
+              Step {i + 1} · {step.actor === 'ai' ? 'AI agents' : 'Specialist'}
             </span>
           </p>
           <h3 class="mt-3 text-xl font-semibold">{step.title}</h3>

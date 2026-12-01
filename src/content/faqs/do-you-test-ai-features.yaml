@@ -1,4 +1,4 @@
-question: Can you test the AI features in our own product?
-answer: Yes. We build evaluation suites for LLM-powered features, covering accuracy, grounding, safety and prompt injection, and run them in your pipeline so every prompt or model change is measured before release.
+question: Can you assure the AI features in our own product?
+answer: Yes. Our AI product assurance service builds evaluation suites for features built on large language models, covering accuracy, grounding, safety and prompt injection, and runs them in your pipeline so every prompt or model change is measured before release.
 category: Services
 order: 7
