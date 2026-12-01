@@ -1,0 +1,66 @@
+---
+title: 'MCP in software testing: what it is and how we use it'
+excerpt: The Model Context Protocol lets AI agents use real tools, from browsers to issue trackers. Here is where it genuinely helps testing, where it does not, and the guardrails we put around it.
+cover: ../../assets/images/posts/mcp-in-software-testing/cover.jpg
+coverAlt: Abstract diagram of a central node connected to six surrounding nodes
+author: Aaron Southey
+date: 2026-12-01
+tags:
+  - AI in testing
+  - Test automation
+draft: false
+---
+Most conversations about AI in testing stop at "it can write test code". That undersells it. The bigger shift is that AI agents can now *use* the same tools testers do: open a browser, read a ticket, check a pipeline, look at logs. The thing that makes this practical is the Model Context Protocol, or MCP.
+
+## What MCP is, in plain English
+
+MCP is an open standard for connecting AI agents to tools and data. Think of it as a universal adapter. Instead of every AI product building its own custom integration with every tool, a tool exposes an MCP server once, and any compatible agent can use it.
+
+An MCP server describes what it offers, such as "navigate to a page", "search issues" or "run a query", and the agent decides when to call it. The agent sees the results and carries on reasoning. That loop is what turns a chatbot into something that can actually do work.
+
+## Where it genuinely helps testing
+
+### Exploring a real application
+
+With a browser connected over MCP, an agent can walk through a user journey, try edge cases and report what it saw, including the page structure it used to find elements. That makes it fast at:
+
+- reproducing a reported bug step by step
+- probing a new feature for obvious breakage before a human looks
+- proposing stable, accessible locators for automated tests
+
+### Turning requirements into test ideas
+
+Connected to your issue tracker or documentation, an agent can read a user story, its acceptance criteria and related tickets, then draft scenarios and edge cases. It is good at breadth. It is less good at knowing which risks actually matter to your business, which is where review comes in.
+
+### Triaging failures
+
+Connected to CI results and logs, an agent can group failures, spot that twelve red tests share one root cause, and separate genuine regressions from flaky tests or environment problems. On a busy pipeline, that alone saves hours a week.
+
+### Building test data
+
+With read access to a test database or an API specification, an agent can work out what data a scenario needs and generate it, rather than someone hand-crafting fixtures.
+
+### Keeping tests in step with the product
+
+When a change lands, an agent can look at what changed, check which tests cover that area, and draft updates. A person still decides whether the change in behaviour is intended.
+
+## Where it does not help (yet)
+
+MCP gives an agent hands, not judgement. It will confidently click through a journey and declare it fine while missing that the price shown is wrong. It does not know your users, your regulatory obligations or which bug would cost you a customer. Treat its output as a strong first draft, never a verdict.
+
+## The risks, and our guardrails
+
+Connecting an agent to real systems raises the stakes. These are the rules we work to:
+
+1. **Least privilege.** Every connection gets the minimum access the task needs. Read-only by default.
+2. **Test environments only.** Agents do not touch production systems or production personal data.
+3. **No secrets in context.** Credentials stay in secure configuration, never in prompts or tool output.
+4. **Watch for prompt injection.** Web pages, tickets and logs can contain text that tries to instruct the agent. We treat everything a tool returns as data, not instructions, and we keep destructive actions out of reach.
+5. **Vetted servers only.** We only connect to MCP servers we trust and have reviewed, because a server can see whatever the agent sends it.
+6. **Human review of everything.** Nothing an agent produces reaches your codebase or your team without a QA specialist checking it.
+
+## The point
+
+MCP is the reason AI-assisted testing has moved from novelty to genuinely useful. Used well, it removes the slow, repetitive parts of testing so that experienced people can spend their time on the parts that need judgement. Used carelessly, it is an agent with broad access and no common sense.
+
+The difference is the process around it. That is the part we take most seriously.

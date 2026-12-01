@@ -41,34 +41,36 @@ const governance = [
   },
 ];
 
-// TODO: confirm prices. Suggested starting points for the UK startup/scale-up market (late 2026).
+// Pricing benchmarked (Dec 2026) between UK contractor rates for QA automation (median about £413-£475/day,
+// Bristol adverts £350-£450) and established consultancies' published G-Cloud bands (from about £500-£550/day
+// upwards). Positioned as consultancy-led, below the large firms. Review every six months.
 const models = [
   {
     name: 'QA health check',
     fit: 'Best first step. A one to two week review with a prioritised 90-day plan.',
     detail: 'Fixed price, fixed deliverables. The plan is yours to keep, whoever delivers it.',
-    price: 'Fixed price from £1,950',
+    price: 'Fixed price from £2,950',
     highlight: true,
   },
   {
     name: 'Automation pilot',
     fit: 'Best for proving value fast. Your most critical journeys automated and running in CI in three to four weeks.',
     detail: 'Agreed scope, timeline and price before we start, with a demo at the end of each week.',
-    price: 'Fixed price from £4,950',
+    price: 'Fixed price from £6,500',
     highlight: false,
   },
   {
     name: 'Monthly retainer',
     fit: 'Best for ongoing automation, fractional QA leadership and coaching.',
     detail: 'A set number of days each month, priorities agreed together. Rolling monthly, 30 days notice.',
-    price: 'From £1,950 / month',
+    price: 'From £2,400 / month (4 days)',
     highlight: false,
   },
   {
     name: 'Day rate',
     fit: 'Best for flexible support, workshops and short pieces of work.',
     detail: 'Billed in half-day increments, with a weekly summary of time used.',
-    price: 'From £495 / day',
+    price: 'From £625 / day',
     highlight: false,
   },
 ];
