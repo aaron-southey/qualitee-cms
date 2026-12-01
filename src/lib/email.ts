@@ -71,7 +71,7 @@ ${opts.siteUrl}`;
 <blockquote style="margin:0 0 20px;padding:12px 16px;border-left:3px solid #1a5f66;background:#eef3f2;color:#0f2a33">${nl2br(d.message)}</blockquote>
 <p style="margin:0">Best wishes,<br>${escapeHtml(opts.businessName)}</p>
 </td></tr>
-<tr><td style="padding:16px 28px;border-top:1px solid #d5dedd;font-size:12px;color:#4a5d63">AI speed. Expert judgement. · <a href="${escapeHtml(opts.siteUrl)}" style="color:#1a5f66">${escapeHtml(opts.siteUrl.replace(/^https?:\/\//, ''))}</a></td></tr>
+<tr><td style="padding:16px 28px;border-top:1px solid #d5dedd;font-size:12px;color:#4a5d63">AI speed. Quality to a tee. · <a href="${escapeHtml(opts.siteUrl)}" style="color:#1a5f66">${escapeHtml(opts.siteUrl.replace(/^https?:\/\//, ''))}</a></td></tr>
 </table></td></tr></table></body></html>`;
   return { subject, text, html };
 }

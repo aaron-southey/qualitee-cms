@@ -1,6 +1,6 @@
 # QUALITEE website and CMS
 
-Marketing site for QUALITEE, a UK AI-enabled software testing consultancy. **AI speed. Expert judgement.**
+Marketing site for QUALITEE, a UK AI-enabled software testing consultancy. **AI speed. Quality to a tee.**
 
 Built with Astro 7, TypeScript (strict), Tailwind CSS v4 and Keystatic, deployed to Vercel. Pages are prerendered;
 only the Keystatic admin and the contact form action run on the server.

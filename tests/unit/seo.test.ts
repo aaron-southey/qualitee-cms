@@ -4,7 +4,7 @@ import { breadcrumbJsonLd, faqJsonLd, articleJsonLd } from '../../src/lib/jsonld
 
 describe('seo helpers', () => {
   it('builds page titles', () => {
-    expect(pageTitle()).toBe('QUALITEE | AI speed. Expert judgement.');
+    expect(pageTitle()).toBe('QUALITEE | AI speed. Quality to a tee.');
     expect(pageTitle('Services')).toBe('Services | QUALITEE');
   });
 

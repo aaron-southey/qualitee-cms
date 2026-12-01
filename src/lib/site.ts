@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'QUALITEE',
   url: 'https://qualitee.co',
-  tagline: 'AI speed. Expert judgement.',
+  tagline: 'AI speed. Quality to a tee.',
   description:
     'UK software testing consultancy. AI agents speed up the testing work; a specialist QA lead reviews and signs off everything they produce.',
   locale: 'en_GB',
