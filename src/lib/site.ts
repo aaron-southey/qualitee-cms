@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'Qualitee',
-  url: 'https://www.qualitee.co.uk', // TODO: confirm production domain
+  url: 'https://qualitee.co',
   tagline: 'AI speed. Expert judgement.',
   description:
     'UK software testing consultancy. AI agents speed up the testing work; a specialist QA lead reviews and signs off everything they produce.',

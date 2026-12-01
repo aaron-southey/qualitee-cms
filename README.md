@@ -95,7 +95,7 @@ Production uses GitHub storage, so editors need a GitHub App.
 
 ## Resend (email) setup
 
-1. Create an account at resend.com and add your domain (a subdomain such as `mail.qualitee.co.uk` keeps sending
+1. Create an account at resend.com and add your domain (a subdomain such as `mail.qualitee.co` keeps sending
    reputation separate from your main mailbox).
 2. Add the DNS records Resend shows you at your DNS provider:
    - **SPF:** a `TXT` record (on the `send` subdomain) containing `v=spf1 include:amazonses.com ~all`
@@ -129,11 +129,11 @@ memory, so it resets when a serverless instance is recycled; it is a speed bump,
 3. Add all environment variables from `.env.example` (Production, and Preview if you want previews to send email).
 4. Deploy.
 5. Project → **Analytics** and **Speed Insights** → Enable.
-6. **Custom domain:** Project Settings → Domains → add `qualitee.co.uk` and `www.qualitee.co.uk`. At your DNS provider
+6. **Custom domain:** Project Settings → Domains → add `qualitee.co` and `www.qualitee.co`. At your DNS provider
    add the records Vercel shows (typically an `A` record for the apex and a `CNAME` for `www` to Vercel's DNS
-   target). Redirect the apex to `www` (or the reverse) in the same screen.
-7. Update the production URL in `astro.config.mjs` (`SITE_URL`) and `src/lib/site.ts` (`SITE.url`) if it differs from
-   `https://www.qualitee.co.uk`, so canonicals, sitemap, RSS and OG tags are correct.
+   target). Set `www.qualitee.co` to **redirect (308) to `qualitee.co`**, which is the canonical domain.
+7. The production URL is set in `astro.config.mjs` (`SITE_URL`) and `src/lib/site.ts` (`SITE.url`) as
+   `https://qualitee.co`. If it ever changes, update both so canonicals, sitemap, RSS and OG tags stay correct.
 
 ## Security notes
 

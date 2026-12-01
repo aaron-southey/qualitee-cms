@@ -2,7 +2,7 @@
 businessName: Qualitee
 ownerName: Aaron Southey
 legalName: ''
-email: hello@qualitee.co.uk # TODO: confirm address
+email: hello@qualitee.co # TODO: confirm address
 phone: ''
 whatsappNumber: '+447700900000' # TODO: real WhatsApp number, E.164 format
 whatsappPrefill: "Hi Qualitee, I'd like to talk about testing for our product."

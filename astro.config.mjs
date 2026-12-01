@@ -8,8 +8,8 @@ import markdoc from '@astrojs/markdoc';
 import keystatic from '@keystatic/astro';
 import { readdirSync } from 'node:fs';
 
-// TODO: replace with the production domain once it is live.
-const SITE_URL = 'https://www.qualitee.co.uk';
+// Production domain. Keep in sync with SITE.url in src/lib/site.ts.
+const SITE_URL = 'https://qualitee.co';
 const hasCaseStudies = readdirSync('./src/content/case-studies').some((f) => f.endsWith('.yaml'));
 
 export default defineConfig({
