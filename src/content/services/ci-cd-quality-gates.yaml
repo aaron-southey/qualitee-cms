@@ -1,15 +1,15 @@
-# TODO: review and replace placeholder copy.
 title: CI/CD quality gates
-summary: Automated checks in your pipeline that stop risky changes early, without slowing your team down.
+summary: Automated regression in your pipeline that catches risky changes early, without slowing your team down.
 icon: git-branch
 problem: |-
-  Bugs are found late because tests run nightly, or not at all. Pipelines are slow, so developers bypass them.
+  Tests run by hand, nightly, or not at all, so bugs are found late. Pipelines are slow, results are buried in logs, and developers learn to ignore them.
 approach: |-
-  We design a layered set of gates: fast unit and contract checks on every commit, targeted end-to-end and accessibility checks on pull requests, and broader suites before release. We tune them for speed through parallelisation, test impact analysis and clear reporting.
+  We design a layered set of gates: fast checks on every commit, targeted end-to-end and accessibility checks on pull requests, and full regression on a schedule and before release. Parallel execution keeps runs short, and results go where the team already looks, such as Slack, with a clear summary of what failed and why.
 deliverables:
   - Pipeline design for GitHub Actions, GitLab CI, Azure DevOps or similar
-  - Quality gates for tests, coverage, accessibility and performance budgets
-  - Reporting that developers actually read
+  - Scheduled and on-demand regression runs with parallel execution
+  - Quality gates for tests, accessibility and performance budgets
+  - Test reporting to Slack or Teams that developers actually read
 outcomes:
   - Problems caught on the pull request, not in production
   - Faster, more predictable releases

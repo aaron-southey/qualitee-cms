@@ -160,8 +160,22 @@ export default config({
           publicPath: '../../assets/images/about/',
         }),
         photoAlt: required('Photo alt text'),
-        credentials: fields.array(required('Credential'), {
-          label: 'Credentials',
+        summary: multiline(
+          'Short founder summary',
+          'One or two sentences, used in the founder section on the home page.',
+        ),
+        sectors: required(
+          'Sector background',
+          'e.g. "Pensions software, insurance and payments, e-commerce fulfilment"',
+        ),
+        highlights: fields.array(fields.object({ value: required('Value'), label: required('Label') }), {
+          label: 'Track record highlights',
+          description:
+            "Results from the founder's previous roles. Keep them true and do not name employers without permission.",
+          itemLabel: (p) => `${p.fields.value.value} ${p.fields.label.value}`,
+        }),
+        credentials: fields.array(required('Item'), {
+          label: 'What I bring',
           itemLabel: (p) => p.value,
         }),
         principles: fields.array(fields.object({ title: required('Title'), body: multiline('Body') }), {

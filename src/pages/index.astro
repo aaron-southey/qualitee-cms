@@ -11,11 +11,14 @@ import PostCard from '../components/cards/PostCard.astro';
 import TestimonialCard from '../components/cards/TestimonialCard.astro';
 import ProcessSteps from '../components/sections/ProcessSteps.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
-import { getHome, getPosts, getServices, getSettings, getTestimonials } from '../lib/content';
+import TrackRecord from '../components/sections/TrackRecord.astro';
+import { Picture } from 'astro:assets';
+import { getAbout, getHome, getPosts, getServices, getSettings, getTestimonials } from '../lib/content';
 import { PRIMARY_CTA, SITE } from '../lib/site';
 
-const [home, settings, services, posts, testimonials] = await Promise.all([
+const [home, about, settings, services, posts, testimonials] = await Promise.all([
   getHome(),
+  getAbout(),
   getSettings(),
   getServices(),
   getPosts(),
@@ -127,6 +130,41 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
         Read our AI governance model
       </a>
     </p>
+  </Section>
+
+  <!-- Founder: the person accountable for every deliverable -->
+  <Section id="founder" eyebrow="Who you'll work with" title={`Led by ${about.founderName}`}>
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-start lg:col-span-5 lg:flex-col">
+        {about.photo && (
+          <Picture
+            src={about.photo}
+            alt={about.photoAlt}
+            formats={['avif', 'webp']}
+            widths={[160, 320]}
+            sizes="160px"
+            class="size-40 rounded-2xl object-cover"
+            pictureAttributes={{ class: 'shrink-0' }}
+            loading="lazy"
+          />
+        )}
+        <div>
+          <p class="text-lg">{about.summary}</p>
+          <p class="mt-3 text-sm text-muted">{about.founderRole}</p>
+          <p class="mt-5">
+            <a href="/about" class="font-semibold text-primary underline underline-offset-4">
+              More about {about.founderName.split(' ')[0]}
+            </a>
+          </p>
+        </div>
+      </div>
+      {about.highlights.length > 0 && (
+        <div class="lg:col-span-7">
+          <TrackRecord items={about.highlights.slice(0, 3)} />
+          <p class="mt-3 text-xs text-muted">From previous in-house roles, before founding Qualitee.</p>
+        </div>
+      )}
+    </div>
   </Section>
 
   <!-- Founding client offer (shown while building a track record) -->

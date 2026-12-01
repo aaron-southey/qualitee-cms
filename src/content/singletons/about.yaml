@@ -1,30 +1,42 @@
-# TODO: confirm the expertise list and add one or two concrete examples to the story.
 founderName: Aaron Southey
 founderRole: Founder and Principal QA Consultant
-intro: Qualitee was founded by Aaron Southey, a test automation specialist who builds quality into fast-moving product teams. The idea is simple. AI can make testing dramatically faster, but someone who knows what good looks like has to be accountable for the result.
+intro: Qualitee is led by Aaron Southey, a QA automation lead who has built automation and quality practices from the ground up inside regulated, fast-moving product companies. The idea behind it is simple. AI can make testing dramatically faster, but someone who knows what good looks like has to be accountable for the result.
+summary: Aaron has led test automation for pensions software, insurance and payments platforms, and e-commerce fulfilment. He sets the strategy, builds the frameworks and pipelines, and brings engineering teams with him.
+sectors: Pensions software, insurance and payments, e-commerce fulfilment
 story: |-
-  I work where test automation, delivery pipelines and product risk meet. My focus is testing that earns its keep: suites that catch real defects, run fast enough that developers rely on them, and are clear enough that a team can own them.
+  My work sits where test automation, delivery pipelines and business risk meet. I have led automation for pensions software spanning multiple client products, for insurance and subscription-payment platforms, and for e-commerce fulfilment. The starting point is usually familiar: manual regression slowing every release, a test suite nobody trusts, or no automation at all.
 
-  I design automation frameworks from the ground up, rescue flaky suites that nobody trusts, build quality gates into CI/CD, and work alongside developers, product owners and leadership to decide what is worth testing and what is not. TODO: add one or two concrete examples here (sector, scale, outcome), without naming employers or clients unless you have permission.
+  I set the strategy and roadmap, architect the frameworks from scratch, and build them into how software is delivered. That has meant designing an organisation's first automated regression pipeline, growing regular automation contributions from zero engineers to six, refactoring a Cypress suite around clear patterns and typed test data, building API suites for subscription payments and underwriting, and cutting suite run times with parallel execution and a purpose-built data seeder.
+
+  Just as importantly, I make the case for quality in business terms. I work directly with leadership and C-suite stakeholders on where automation investment pays off, manage contractors and technical delivery, run performance testing engagements, and mentor manual testers and developers into confident automation engineers.
 
   When AI coding agents arrived, I put them to work in my own testing and saw both sides. They can produce in an afternoon what used to take a sprint. They also produce confident nonsense: tests that pass whatever the application does. The answer is not to avoid AI or to trust it blindly. It is to pair it with rigorous expert review.
 
   That is Qualitee. AI agents handle the volume. I review and sign off everything they produce, so you get the speed without the risk.
 photo: ../../assets/images/about/photo.jpg
 photoAlt: Aaron Southey, founder of Qualitee
+highlights:
+  - value: 0 → 6
+    label: engineers regularly contributing to test automation, up from none
+  - value: 1st
+    label: automated regression pipeline in the organisation, designed and introduced
+  - value: 10 min
+    label: cut from suite run times, at best, with parallel execution
 credentials:
-  - Test automation architecture for web, API and mobile (Playwright, Cypress, REST and GraphQL tooling)
-  - CI/CD quality gates that keep pipelines fast and trusted
-  - Risk-based test strategy for fast-moving product teams
-  - AI-assisted testing workflows with human review built in
-  - Accessibility testing against WCAG 2.2 AA
-  - 'TODO: add any certifications you hold, e.g. ISTQB'
+  - Automation strategies and roadmaps that set technical direction and raise maturity across products
+  - Frameworks architected from scratch in Playwright and Cypress with TypeScript, using Page Object and Screenplay patterns
+  - CI/CD regression pipelines with parallel and scheduled runs, and results reported straight to Slack
+  - API testing for payments, subscriptions and underwriting, including Stripe test clocks
+  - Performance testing engagements, from strategy and planning to analysis and fixes
+  - Test data tooling, such as data seeders that cut execution time
+  - Mentoring manual testers and developers into confident automation contributors
+  - Clear communication with leadership and C-suite on the business value of quality engineering
 principles:
   - title: Judgement over volume
     body: A hundred tests that check nothing are worse than ten that matter. We optimise for value, not counts.
   - title: Transparent use of AI
     body: We tell you which tools we use, what they see and how their output is checked.
   - title: Leave you stronger
-    body: Your repo, your stack, your team. We build things you can own after we leave.
+    body: Your repo, your stack, your team. We build things you can own and grow after we leave.
   - title: Start small, earn trust
     body: Fixed-price health checks and pilots let you judge the work before committing to more.
