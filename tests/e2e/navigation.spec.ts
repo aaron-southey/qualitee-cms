@@ -4,7 +4,7 @@ const PAGES = [
   { link: 'Services', path: '/services', heading: /software testing services/i },
   { link: 'How we work', path: '/how-we-work', heading: /clear process/i },
   { link: 'Insights', path: '/insights', heading: /software quality/i },
-  { link: 'About', path: '/about', heading: /experienced judgement/i },
+  { link: 'About', path: '/about', heading: /expert judgement/i },
 ];
 
 test('home page has a single h1 and primary CTA', async ({ page }) => {
