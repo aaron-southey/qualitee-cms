@@ -35,6 +35,11 @@ export default defineConfig({
         !/\/(keystatic|api|og)\b/.test(page) &&
         !page.includes('/404') &&
         (hasCaseStudies || !page.includes('/case-studies')),
+      // Match the canonical URLs, which have no trailing slash (except the home page).
+      serialize: (item) => ({
+        ...item,
+        url: item.url.replace(/(?<=[^/])\/$/, '').replace(/^(https:\/\/[^/]+)$/, '$1/'),
+      }),
     }),
   ],
   adapter: vercel({ imageService: false }),
