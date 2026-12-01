@@ -139,11 +139,27 @@ const faqs = defineCollection({
   }),
 });
 
+/** Fixed-scope, fixed-price packages built around a buying trigger. Each belongs to one service. */
+const offers = defineCollection({
+  loader: yamlDir('offers'),
+  schema: z.object({
+    title: z.string(),
+    trigger: z.string(),
+    summary: z.string(),
+    includes: z.array(z.string()),
+    duration: z.string(),
+    price: z.string(),
+    service: reference('services'),
+    order: z.number().int().default(100),
+  }),
+});
+
 export const collections = {
   settings,
   home,
   about,
   services,
+  offers,
   testimonials,
   caseStudies,
   posts,

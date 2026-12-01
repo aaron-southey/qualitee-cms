@@ -63,7 +63,13 @@ test('service cards link to detail pages with breadcrumbs', async ({ page }) => 
 
 test('services index lists all seven quality engineering capabilities', async ({ page }) => {
   await page.goto('/services');
-  await expect(page.locator('main article')).toHaveCount(7);
+  await expect(page.locator('[data-services] article')).toHaveCount(7);
+});
+
+test('services index shows the fixed-price offers', async ({ page }) => {
+  await page.goto('/services');
+  await expect(page.locator('#offers article')).toHaveCount(5);
+  await expect(page.locator('#offer-automation-rescue')).toContainText('Fixed price from');
 });
 
 test('theme toggle switches and persists dark mode', async ({ page }) => {

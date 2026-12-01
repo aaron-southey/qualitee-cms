@@ -1,0 +1,14 @@
+# Prices benchmarked against the £625 day rate (Dec 2026). Review with the rest of the pricing.
+title: Launch readiness check
+trigger: We go live in the next four to six weeks.
+summary: A focused review of your product, pipeline and release plan before a launch, covering functional risk, performance under expected load and accessibility, with a clear go or no-go view and a prioritised fix list.
+includes:
+  - Risk-based review of critical user journeys
+  - Load test against your expected launch traffic
+  - Accessibility spot-check of key journeys
+  - Release and rollback plan review
+  - Go or no-go report with prioritised fixes
+duration: 1–2 weeks
+price: Fixed price from £3,950
+service: quality-strategy
+order: 1

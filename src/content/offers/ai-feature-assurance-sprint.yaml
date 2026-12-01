@@ -1,0 +1,13 @@
+title: AI feature assurance sprint
+trigger: We are shipping an AI feature and cannot prove it is safe or accurate.
+summary: A focused sprint to put evaluation and guardrails around one AI-powered feature, so you can release it with evidence and keep it reliable as prompts and models change.
+includes:
+  - Evaluation dataset from your real use cases
+  - Automated checks for accuracy, grounding and safety
+  - Prompt injection and misuse testing
+  - Evaluation suite running in your pipeline
+  - Baseline report and release thresholds
+duration: 2–3 weeks
+price: Fixed price from £5,950
+service: ai-product-assurance
+order: 4

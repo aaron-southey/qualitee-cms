@@ -11,6 +11,8 @@ import {
 
 interface Props {
   services: { title: string; slug: string }[];
+  /** Fixed-price offers, so a link like /contact?offer=automation-rescue can pre-fill the form. */
+  offers?: { title: string; slug: string; serviceSlug: string }[];
   responseTime: string;
 }
 
@@ -44,7 +46,9 @@ declare global {
 const inputClass =
   'mt-2 block w-full rounded-xl border border-border bg-surface px-4 py-3 text-base text-text placeholder:text-muted/80 focus:border-primary focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 aria-[invalid=true]:border-danger';
 
-export default function ContactForm({ services, responseTime }: Props) {
+const NO_OFFERS: NonNullable<Props['offers']> = [];
+
+export default function ContactForm({ services, offers = NO_OFFERS, responseTime }: Props) {
   const uid = useId();
   const id = (f: string) => `${uid}-${f}`;
   const [values, setValues] = useState<Values>(EMPTY);
@@ -80,12 +84,15 @@ export default function ContactForm({ services, responseTime }: Props) {
         }
       }
     }
-    const slug = new URLSearchParams(window.location.search).get('service');
-    const match = services.find((s) => s.slug === slug);
+    const params = new URLSearchParams(window.location.search);
+    const offer = offers.find((o) => o.slug === params.get('offer'));
+    const serviceSlug = offer?.serviceSlug ?? params.get('service');
+    const match = services.find((s) => s.slug === serviceSlug);
     if (match && !next.service) next.service = match.title;
+    if (offer && !next.message) next.message = `I'm interested in the ${offer.title}. `;
     setValues(next);
     setHydrated(true);
-  }, [services]);
+  }, [services, offers]);
 
   // Persist the draft so nothing typed is lost on reload or error.
   useEffect(() => {

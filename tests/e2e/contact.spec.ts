@@ -38,6 +38,17 @@ test('preselects the service from the query string', async ({ page }) => {
   await expect(page.getByLabel('Service of interest')).toHaveValue('AI product assurance');
 });
 
+test('an offer link pre-fills the service and message', async ({ page }) => {
+  await page.goto('/services');
+  await page.getByRole('link', { name: 'Ask about this offer: Automation rescue' }).click();
+  await expect(page).toHaveURL(/\/contact\?offer=automation-rescue$/);
+  await expect(page.locator('form[data-hydrated]')).toBeVisible();
+  await expect(page.getByLabel('Service of interest')).toHaveValue(
+    'Automation architecture and implementation',
+  );
+  await expect(page.getByLabel('How can we help?')).toHaveValue(/Automation rescue/);
+});
+
 test('keeps what was typed after a reload', async ({ page }) => {
   await page.getByLabel('Name').fill('Ada Lovelace');
   await page.getByLabel('How can we help?').fill('Draft message that must survive a reload.');

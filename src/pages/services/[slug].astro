@@ -9,7 +9,8 @@ import Paragraphs from '../../components/ui/Paragraphs.astro';
 import Button from '../../components/ui/Button.astro';
 import CaseStudyCard from '../../components/cards/CaseStudyCard.astro';
 import CtaBand from '../../components/sections/CtaBand.astro';
-import { getCaseStudies, getServices } from '../../lib/content';
+import OffersSection from '../../components/sections/OffersSection.astro';
+import { getCaseStudies, getOffers, getServices } from '../../lib/content';
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '../../lib/jsonld';
 import { PRIMARY_CTA } from '../../lib/site';
 
@@ -26,6 +27,7 @@ const crumbs = [
   { name: 'Services', path: '/services' },
   { name: data.title, path },
 ];
+const offers = (await getOffers()).filter((o) => o.data.service.id === service.id);
 const related = (await getCaseStudies()).filter((c) => c.data.services.some((s) => s.id === service.id));
 const jsonLd = [
   breadcrumbJsonLd(crumbs),
@@ -83,6 +85,12 @@ if (data.faqs.length) jsonLd.push(faqJsonLd(data.faqs));
       </aside>
     </div>
   </Section>
+
+  <OffersSection
+    offers={offers}
+    title="Ways to start"
+    intro="Fixed-scope, fixed-price ways to get going with this service."
+  />
 
   {related.length > 0 && (
     <Section tone="muted" title="Related case studies">

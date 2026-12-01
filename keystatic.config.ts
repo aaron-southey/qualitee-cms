@@ -20,7 +20,7 @@ export default config({
     brand: { name: 'QUALITEE' },
     navigation: {
       Pages: ['home', 'about'],
-      Content: ['services', 'caseStudies', 'posts', 'testimonials', 'faqs'],
+      Content: ['services', 'offers', 'caseStudies', 'posts', 'testimonials', 'faqs'],
       Site: ['settings'],
     },
   },
@@ -271,6 +271,30 @@ export default config({
           description: 'Testimonials are hidden on the site unless this is ticked.',
           defaultValue: false,
         }),
+      },
+    }),
+    offers: collection({
+      label: 'Fixed-price offers',
+      path: 'src/content/offers/*',
+      slugField: 'title',
+      format: { data: 'yaml' },
+      columns: ['title', 'price', 'order'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        trigger: required(
+          'Buying trigger',
+          'The situation the buyer is in, in their words, e.g. "We go live in six weeks."',
+        ),
+        summary: multiline('Summary'),
+        includes: fields.array(required('Item'), { label: "What's included", itemLabel: (p) => p.value }),
+        duration: required('Duration', 'e.g. "1–2 weeks"'),
+        price: required('Price', 'e.g. "Fixed price from £3,950"'),
+        service: fields.relationship({
+          label: 'Parent service',
+          collection: 'services',
+          validation: { isRequired: true },
+        }),
+        order: fields.integer({ label: 'Order', defaultValue: 100 }),
       },
     }),
     faqs: collection({

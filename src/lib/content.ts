@@ -51,3 +51,8 @@ export function slugifyTag(tag: string): string {
 export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 }
+
+export async function getOffers() {
+  const items = await getCollection('offers');
+  return items.sort((a, b) => a.data.order - b.data.order);
+}

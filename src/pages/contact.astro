@@ -7,15 +7,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import ContactForm from '../components/contact/ContactForm';
 import WhatsAppLink from '../components/contact/WhatsAppLink.astro';
-import { getServices, getSettings } from '../lib/content';
+import { getOffers, getServices, getSettings } from '../lib/content';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 
-const [settings, services] = await Promise.all([getSettings(), getServices()]);
+const [settings, services, allOffers] = await Promise.all([getSettings(), getServices(), getOffers()]);
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Contact', path: '/contact' },
 ];
 const options = services.map((s) => ({ title: s.data.title, slug: s.id }));
+const offers = allOffers.map((o) => ({ title: o.data.title, slug: o.id, serviceSlug: o.data.service.id }));
 ---
 
 <BaseLayout
@@ -34,7 +35,7 @@ const options = services.map((s) => ({ title: s.data.title, slug: s.id }));
       <h2 id="form-title" class="sr-only">
         Send us a message
       </h2>
-      <ContactForm client:load services={options} responseTime={settings.responseTime} />
+      <ContactForm client:load services={options} offers={offers} responseTime={settings.responseTime} />
       <noscript>
         <p class="mt-4 rounded-xl border border-border p-4">
           The form needs JavaScript. Please email{' '}

@@ -4,10 +4,11 @@ import PageHeader from '../../components/ui/PageHeader.astro';
 import Section from '../../components/ui/Section.astro';
 import ServiceCard from '../../components/cards/ServiceCard.astro';
 import CtaBand from '../../components/sections/CtaBand.astro';
-import { getServices } from '../../lib/content';
+import OffersSection from '../../components/sections/OffersSection.astro';
+import { getOffers, getServices } from '../../lib/content';
 import { breadcrumbJsonLd } from '../../lib/jsonld';
 
-const services = await getServices();
+const [services, offers] = await Promise.all([getServices(), getOffers()]);
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Services', path: '/services' },
@@ -26,7 +27,7 @@ const crumbs = [
     crumbs={crumbs}
   />
   <Section>
-    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-services>
       {services.map((s) => (
         <li>
           <ServiceCard service={s} headingLevel="h2" />
@@ -34,5 +35,6 @@ const crumbs = [
       ))}
     </ul>
   </Section>
+  <OffersSection offers={offers} />
   <CtaBand />
 </BaseLayout>

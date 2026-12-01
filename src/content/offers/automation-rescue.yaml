@@ -1,0 +1,13 @@
+title: Automation rescue
+trigger: Our test suite is flaky, slow and nobody trusts it.
+summary: We diagnose why your existing automation is failing you, fix the foundations and stabilise the suite, so red builds mean something again and the team starts relying on it.
+includes:
+  - Diagnosis of flakiness, slowness and coverage gaps
+  - Framework and test data fixes to stabilise the suite
+  - Quarantine and triage process for unreliable tests
+  - Faster runs through parallelisation and pipeline tuning
+  - Handover with a plan for what to fix next
+duration: 2–3 weeks
+price: Fixed price from £5,500
+service: automation-architecture
+order: 2

@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Section from '../ui/Section.astro';
+import OfferCard from '../cards/OfferCard.astro';
+
+interface Props {
+  offers: CollectionEntry<'offers'>[];
+  title?: string;
+  intro?: string;
+  tone?: 'default' | 'muted';
+}
+const {
+  offers,
+  title = 'Common starting points',
+  intro = 'Fixed scope, fixed price, built around the situations teams most often bring to us.',
+  tone = 'muted',
+} = Astro.props;
+---
+
+{offers.length > 0 && (
+  <Section id="offers" tone={tone} eyebrow="Fixed-price offers" title={title} intro={intro}>
+    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {offers.map((o) => (
+        <li>
+          <OfferCard offer={o} />
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}

@@ -5,10 +5,10 @@ import PageHeader from '../components/ui/PageHeader.astro';
 import Section from '../components/ui/Section.astro';
 import ProcessSteps from '../components/sections/ProcessSteps.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
-import { getHome } from '../lib/content';
+import { getHome, getOffers } from '../lib/content';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 
-const home = await getHome();
+const [home, offers] = await Promise.all([getHome(), getOffers()]);
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'How we work', path: '/how-we-work' },
@@ -141,6 +141,33 @@ const models = [
         </li>
       ))}
     </ul>
+    {offers.length > 0 && (
+      <div class="mt-14">
+        <h3 class="text-2xl font-semibold">Fixed-price offers for common situations</h3>
+        <p class="mt-2 max-w-2xl text-muted">
+          Packaged around the moments teams most often call us. Each has a fixed scope, timeline and price.
+        </p>
+        <ul class="mt-6 divide-y divide-border rounded-2xl border border-border bg-surface">
+          {offers.map((o) => (
+            <li class="flex flex-col gap-2 p-5 md:flex-row md:items-center md:justify-between md:gap-6">
+              <div>
+                <a
+                  href={`/services#offer-${o.id}`}
+                  class="font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  {o.data.title}
+                </a>
+                <p class="mt-1 text-sm text-muted">“{o.data.trigger}”</p>
+              </div>
+              <p class="shrink-0 text-sm md:text-right">
+                <span class="font-semibold">{o.data.price}</span>
+                <span class="block text-muted">{o.data.duration}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
     <p class="mt-6 text-sm text-muted">
       Founding clients get 20% off their first engagement. Prices exclude VAT where applicable.
     </p>

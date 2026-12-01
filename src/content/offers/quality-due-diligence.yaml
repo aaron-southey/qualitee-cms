@@ -1,0 +1,13 @@
+title: Quality due diligence
+trigger: Investors, an acquirer or a big customer want to know how good our engineering really is.
+summary: An independent, evidence-based assessment of your software quality and delivery practices, written for a non-technical audience, so you can answer due diligence questions with confidence and fix the gaps first.
+includes:
+  - Review of testing, release process and defect history
+  - Assessment of automation, pipelines and environments
+  - Risk ratings with evidence
+  - Investor-ready report and executive summary
+  - Remediation plan for any red flags
+duration: 1 week
+price: Fixed price from £3,500
+service: quality-strategy
+order: 3

@@ -1,0 +1,13 @@
+title: Accessibility compliance sprint
+trigger: We have a procurement or European Accessibility Act deadline.
+summary: A WCAG 2.2 AA audit of your key journeys with developer-ready fixes, verification of the critical ones, and automated checks so you stay compliant after the deadline.
+includes:
+  - WCAG 2.2 AA audit of your key journeys
+  - Prioritised, developer-ready remediation guidance
+  - Re-test of critical fixes
+  - Automated accessibility checks in your pipeline
+  - Accessibility statement draft
+duration: 2 weeks
+price: Fixed price from £3,950
+service: performance-and-accessibility
+order: 5
