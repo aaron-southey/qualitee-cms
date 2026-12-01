@@ -8,19 +8,19 @@ const { crumbs } = Astro.props;
 
 <nav aria-label="Breadcrumb" class="mb-6 text-sm text-muted">
   <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
-    {
-      crumbs.map((c, i) => (
-        <li class="flex items-center gap-2">
-          {i > 0 && <span aria-hidden="true">/</span>}
-          {i === crumbs.length - 1 ? (
-            <span aria-current="page" class="text-text">{c.name}</span>
-          ) : (
-            <a href={c.path} class="underline-offset-4 hover:text-text hover:underline">
-              {c.name}
-            </a>
-          )}
-        </li>
-      ))
-    }
+    {crumbs.map((c, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <span aria-hidden="true">/</span>}
+        {i === crumbs.length - 1 ? (
+          <span aria-current="page" class="text-text">
+            {c.name}
+          </span>
+        ) : (
+          <a href={c.path} class="underline-offset-4 hover:text-text hover:underline">
+            {c.name}
+          </a>
+        )}
+      </li>
+    ))}
   </ol>
 </nav>

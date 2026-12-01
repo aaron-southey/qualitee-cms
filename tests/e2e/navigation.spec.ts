@@ -1,0 +1,85 @@
+import { expect, test } from '@playwright/test';
+
+const PAGES = [
+  { link: 'Services', path: '/services', heading: /software testing services/i },
+  { link: 'How we work', path: '/how-we-work', heading: /clear process/i },
+  { link: 'Case studies', path: '/case-studies', heading: /results/i },
+  { link: 'Insights', path: '/insights', heading: /software quality/i },
+  { link: 'About', path: '/about', heading: /experienced judgement/i },
+];
+
+test('home page has a single h1 and primary CTA', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page).toHaveTitle(/Qualitee/);
+  await expect(page.getByRole('link', { name: 'Book a free consultation' }).first()).toHaveAttribute(
+    'href',
+    '/contact',
+  );
+});
+
+for (const p of PAGES) {
+  test(`main navigation reaches ${p.link}`, async ({ page, isMobile }) => {
+    await page.goto('/');
+    if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .filter({ visible: true })
+      .getByRole('link', { name: p.link })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`${p.path}/?$`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(p.heading);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${p.path}$`));
+  });
+}
+
+test('mobile menu toggles with aria-expanded and closes on Escape', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'mobile only');
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Open menu' });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(page.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
+});
+
+test('skip link moves focus to main content', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'keyboard test on desktop');
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to main content' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
+});
+
+test('service cards link to detail pages with breadcrumbs', async ({ page }) => {
+  await page.goto('/services');
+  await page.getByRole('link', { name: 'Performance testing' }).click();
+  await expect(page).toHaveURL(/\/services\/performance-testing$/);
+  await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText('Services');
+});
+
+test('theme toggle switches and persists dark mode', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Use dark theme' }).click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await page.reload();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+});
+
+test('unknown routes show the custom 404', async ({ page }) => {
+  const res = await page.goto('/does-not-exist');
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/didn't pass the test/);
+});
+
+test('RSS, sitemap and robots are served', async ({ request }) => {
+  expect((await request.get('/rss.xml')).ok()).toBe(true);
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('Sitemap:');
+  expect(robots).toContain('Disallow: /keystatic');
+});

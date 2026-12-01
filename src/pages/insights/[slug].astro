@@ -30,7 +30,16 @@ const crumbs = [
   description={data.excerpt}
   type="article"
   publishedTime={data.date}
-  jsonLd={[breadcrumbJsonLd(crumbs), articleJsonLd({ title: data.title, description: data.excerpt, path, author: data.author, date: data.date })]}
+  jsonLd={[
+    breadcrumbJsonLd(crumbs),
+    articleJsonLd({
+      title: data.title,
+      description: data.excerpt,
+      path,
+      author: data.author,
+      date: data.date,
+    }),
+  ]}
 >
   <article>
     <header class="container-site max-w-3xl pt-14 md:pt-20">
@@ -41,27 +50,29 @@ const crumbs = [
         By {data.author} · <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
       </p>
     </header>
-    {
-      data.cover && (
-        <div class="container-site mt-10 max-w-5xl">
-          <Picture
-            src={data.cover}
-            alt={data.coverAlt}
-            formats={['avif', 'webp']}
-            widths={[640, 1024, 1600]}
-            sizes="(min-width: 1024px) 1024px, 100vw"
-            class="aspect-[16/9] w-full rounded-2xl object-cover"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
-      )
-    }
+    {data.cover && (
+      <div class="container-site mt-10 max-w-5xl">
+        <Picture
+          src={data.cover}
+          alt={data.coverAlt}
+          formats={['avif', 'webp']}
+          widths={[640, 1024, 1600]}
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          class="aspect-[16/9] w-full rounded-2xl object-cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    )}
     <div class="container-site max-w-3xl py-12">
       <div class="prose prose-lg max-w-none prose-headings:font-heading prose-headings:font-semibold prose-a:text-primary">
         <Content />
       </div>
-      {data.tags.length > 0 && <div class="mt-12 border-t border-border pt-6"><TagList tags={data.tags} label="Topics" /></div>}
+      {data.tags.length > 0 && (
+        <div class="mt-12 border-t border-border pt-6">
+          <TagList tags={data.tags} label="Topics" />
+        </div>
+      )}
     </div>
   </article>
   <CtaBand />

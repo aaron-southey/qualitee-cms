@@ -11,7 +11,10 @@ import { getServices, getSettings } from '../lib/content';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 
 const [settings, services] = await Promise.all([getSettings(), getServices()]);
-const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }];
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Contact', path: '/contact' },
+];
 const options = services.map((s) => ({ title: s.data.title, slug: s.id }));
 ---
 
@@ -28,48 +31,67 @@ const options = services.map((s) => ({ title: s.data.title, slug: s.id }));
   />
   <div class="container-site grid gap-12 py-14 md:py-20 lg:grid-cols-12">
     <section aria-labelledby="form-title" class="lg:col-span-7">
-      <h2 id="form-title" class="sr-only">Send us a message</h2>
+      <h2 id="form-title" class="sr-only">
+        Send us a message
+      </h2>
       <ContactForm client:load services={options} responseTime={settings.responseTime} />
       <noscript>
         <p class="mt-4 rounded-xl border border-border p-4">
-          The form needs JavaScript. Please email <a href={`mailto:${settings.email}`} class="text-primary underline">{settings.email}</a> instead.
+          The form needs JavaScript. Please email{' '}
+          <a href={`mailto:${settings.email}`} class="text-primary underline">
+            {settings.email}
+          </a>{' '}
+          instead.
         </p>
       </noscript>
     </section>
     <aside aria-labelledby="alt-title" class="lg:col-span-5">
       <div class="rounded-2xl border border-border bg-surface-2 p-6 md:p-8">
-        <h2 id="alt-title" class="text-2xl font-semibold">Prefer another way?</h2>
+        <h2 id="alt-title" class="text-2xl font-semibold">
+          Prefer another way?
+        </h2>
         <p class="mt-2 flex items-center gap-2 text-sm text-muted">
-          <Clock size={16} aria-hidden="true" />{settings.responseTime}. {settings.officeHours}.
+          <Clock size={16} aria-hidden="true" />
+          {settings.responseTime}. {settings.officeHours}.
         </p>
         <ul class="mt-6 space-y-5">
           <li class="flex gap-3">
             <Mail size={20} class="mt-1 shrink-0 text-primary" aria-hidden="true" />
             <div>
               <span class="block text-sm text-muted">Email</span>
-              <a href={`mailto:${settings.email}`} class="font-semibold underline-offset-4 hover:underline">{settings.email}</a>
+              <a href={`mailto:${settings.email}`} class="font-semibold underline-offset-4 hover:underline">
+                {settings.email}
+              </a>
             </div>
           </li>
           <li class="flex gap-3">
             <Phone size={20} class="mt-1 shrink-0 text-primary" aria-hidden="true" />
             <div>
               <span class="block text-sm text-muted">Phone</span>
-              <a href={`tel:${settings.phone.replace(/\s/g, '')}`} class="font-semibold underline-offset-4 hover:underline">{settings.phone}</a>
+              <a
+                href={`tel:${settings.phone.replace(/\s/g, '')}`}
+                class="font-semibold underline-offset-4 hover:underline"
+              >
+                {settings.phone}
+              </a>
             </div>
           </li>
-          {
-            settings.calUrl && (
-              <li class="flex gap-3">
-                <CalendarDays size={20} class="mt-1 shrink-0 text-primary" aria-hidden="true" />
-                <div>
-                  <span class="block text-sm text-muted">Pick a time that suits you</span>
-                  <a href={settings.calUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-primary underline underline-offset-4">
-                    Book a call<span class="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </div>
-              </li>
-            )
-          }
+          {settings.calUrl && (
+            <li class="flex gap-3">
+              <CalendarDays size={20} class="mt-1 shrink-0 text-primary" aria-hidden="true" />
+              <div>
+                <span class="block text-sm text-muted">Pick a time that suits you</span>
+                <a
+                  href={settings.calUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-semibold text-primary underline underline-offset-4"
+                >
+                  Book a call<span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+            </li>
+          )}
         </ul>
         <div class="mt-8 border-t border-border pt-6">
           <WhatsAppLink variant="inline" />

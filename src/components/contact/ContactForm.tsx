@@ -52,6 +52,7 @@ export default function ContactForm({ services, responseTime }: Props) {
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [serverMessage, setServerMessage] = useState('');
+  const [hydrated, setHydrated] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
   const turnstileRef = useRef<HTMLDivElement>(null);
@@ -66,10 +67,24 @@ export default function ContactForm({ services, responseTime }: Props) {
     } catch {
       /* ignore */
     }
+    // Keep anything typed before hydration finished.
+    const form = formRef.current;
+    if (form) {
+      for (const el of Array.from(form.elements) as HTMLInputElement[]) {
+        const name = el.name as keyof Values;
+        if (!name || name === 'website' || !(name in next)) continue;
+        if (el.type === 'checkbox') {
+          if (el.checked) next = { ...next, [name]: true };
+        } else if (el.value) {
+          next = { ...next, [name]: el.value };
+        }
+      }
+    }
     const slug = new URLSearchParams(window.location.search).get('service');
     const match = services.find((s) => s.slug === slug);
     if (match && !next.service) next.service = match.title;
     setValues(next);
+    setHydrated(true);
   }, [services]);
 
   // Persist the draft so nothing typed is lost on reload or error.
@@ -103,12 +118,17 @@ export default function ContactForm({ services, responseTime }: Props) {
     document.head.appendChild(script);
   }, []);
 
-  const update = (field: ContactField) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const value = e.target instanceof HTMLInputElement && e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-    const next = { ...values, [field]: value };
-    setValues(next);
-    if (touched[field] || errors[field]) setErrors((prev) => ({ ...prev, [field]: validateContact(next)?.[field] }));
-  };
+  const update =
+    (field: ContactField) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+      const value =
+        e.target instanceof HTMLInputElement && e.target.type === 'checkbox'
+          ? e.target.checked
+          : e.target.value;
+      const next = { ...values, [field]: value };
+      setValues(next);
+      if (touched[field] || errors[field])
+        setErrors((prev) => ({ ...prev, [field]: validateContact(next)?.[field] }));
+    };
 
   const blur = (field: ContactField) => () => {
     setTouched((t) => ({ ...t, [field]: true }));
@@ -159,7 +179,11 @@ export default function ContactForm({ services, responseTime }: Props) {
 
   if (status === 'success') {
     return (
-      <div role="status" className="rounded-2xl border border-success/40 bg-surface p-8" data-testid="contact-success">
+      <div
+        role="status"
+        className="rounded-2xl border border-success/40 bg-surface p-8"
+        data-testid="contact-success"
+      >
         <h2 ref={successRef} tabIndex={-1} className="text-2xl font-semibold focus:outline-none">
           Thanks, {values.name.split(/\s+/)[0]}. Your message is on its way.
         </h2>
@@ -187,14 +211,24 @@ export default function ContactForm({ services, responseTime }: Props) {
   );
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6" aria-describedby={id('required-note')}>
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      data-hydrated={hydrated || undefined}
+      className="space-y-6"
+      aria-describedby={id('required-note')}
+    >
       <p id={id('required-note')} className="text-sm text-muted">
         All fields are required unless marked optional.
       </p>
 
       <div role="alert" aria-live="assertive" className="empty:hidden">
         {status === 'error' && (serverMessage || errorCount > 0) ? (
-          <div className="rounded-xl border border-danger/50 bg-surface p-4 text-sm" data-testid="contact-error">
+          <div
+            className="rounded-xl border border-danger/50 bg-surface p-4 text-sm"
+            data-testid="contact-error"
+          >
             <p className="font-semibold text-danger">
               {serverMessage || `Please fix ${errorCount} ${errorCount === 1 ? 'field' : 'fields'} below.`}
             </p>
@@ -205,27 +239,85 @@ export default function ContactForm({ services, responseTime }: Props) {
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           {label('name', 'Name')}
-          <input id={id('name')} name="name" type="text" autoComplete="name" required value={values.name} onChange={update('name')} onBlur={blur('name')} aria-invalid={!!errors.name} aria-describedby={describedBy('name')} className={inputClass} />
+          <input
+            id={id('name')}
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            value={values.name}
+            onChange={update('name')}
+            onBlur={blur('name')}
+            aria-invalid={!!errors.name}
+            aria-describedby={describedBy('name')}
+            className={inputClass}
+          />
           {fieldError('name')}
         </div>
         <div>
           {label('email', 'Work email')}
-          <input id={id('email')} name="email" type="email" autoComplete="email" inputMode="email" required value={values.email} onChange={update('email')} onBlur={blur('email')} aria-invalid={!!errors.email} aria-describedby={describedBy('email')} className={inputClass} />
+          <input
+            id={id('email')}
+            name="email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            required
+            value={values.email}
+            onChange={update('email')}
+            onBlur={blur('email')}
+            aria-invalid={!!errors.email}
+            aria-describedby={describedBy('email')}
+            className={inputClass}
+          />
           {fieldError('email')}
         </div>
         <div>
           {label('company', 'Company')}
-          <input id={id('company')} name="company" type="text" autoComplete="organization" required value={values.company} onChange={update('company')} onBlur={blur('company')} aria-invalid={!!errors.company} aria-describedby={describedBy('company')} className={inputClass} />
+          <input
+            id={id('company')}
+            name="company"
+            type="text"
+            autoComplete="organization"
+            required
+            value={values.company}
+            onChange={update('company')}
+            onBlur={blur('company')}
+            aria-invalid={!!errors.company}
+            aria-describedby={describedBy('company')}
+            className={inputClass}
+          />
           {fieldError('company')}
         </div>
         <div>
           {label('phone', 'Phone', true)}
-          <input id={id('phone')} name="phone" type="tel" autoComplete="tel" value={values.phone} onChange={update('phone')} onBlur={blur('phone')} aria-invalid={!!errors.phone} aria-describedby={describedBy('phone')} className={inputClass} />
+          <input
+            id={id('phone')}
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            value={values.phone}
+            onChange={update('phone')}
+            onBlur={blur('phone')}
+            aria-invalid={!!errors.phone}
+            aria-describedby={describedBy('phone')}
+            className={inputClass}
+          />
           {fieldError('phone')}
         </div>
         <div>
           {label('service', 'Service of interest')}
-          <select id={id('service')} name="service" required value={values.service} onChange={update('service')} onBlur={blur('service')} aria-invalid={!!errors.service} aria-describedby={describedBy('service')} className={inputClass}>
+          <select
+            id={id('service')}
+            name="service"
+            required
+            value={values.service}
+            onChange={update('service')}
+            onBlur={blur('service')}
+            aria-invalid={!!errors.service}
+            aria-describedby={describedBy('service')}
+            className={inputClass}
+          >
             <option value="">Choose a service</option>
             {services.map((s) => (
               <option key={s.slug} value={s.title}>
@@ -238,7 +330,14 @@ export default function ContactForm({ services, responseTime }: Props) {
         </div>
         <div>
           {label('timeline', 'Timeline', true)}
-          <select id={id('timeline')} name="timeline" value={values.timeline} onChange={update('timeline')} aria-describedby={describedBy('timeline')} className={inputClass}>
+          <select
+            id={id('timeline')}
+            name="timeline"
+            value={values.timeline}
+            onChange={update('timeline')}
+            aria-describedby={describedBy('timeline')}
+            className={inputClass}
+          >
             <option value="">No fixed timeline</option>
             {TIMELINES.map((t) => (
               <option key={t} value={t}>
@@ -254,19 +353,47 @@ export default function ContactForm({ services, responseTime }: Props) {
         <p id={id('message-hint')} className="mt-1 text-sm text-muted">
           A few lines about your product, team and what you'd like to improve.
         </p>
-        <textarea id={id('message')} name="message" rows={6} required value={values.message} onChange={update('message')} onBlur={blur('message')} aria-invalid={!!errors.message} aria-describedby={describedBy('message', true)} className={inputClass} />
+        <textarea
+          id={id('message')}
+          name="message"
+          rows={6}
+          required
+          value={values.message}
+          onChange={update('message')}
+          onBlur={blur('message')}
+          aria-invalid={!!errors.message}
+          aria-describedby={describedBy('message', true)}
+          className={inputClass}
+        />
         {fieldError('message')}
       </div>
 
       {/* Honeypot: hidden from people and assistive tech. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor={id('website')}>Leave this field empty</label>
-        <input id={id('website')} name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={update('website')} />
+        <input
+          id={id('website')}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={values.website}
+          onChange={update('website')}
+        />
       </div>
 
       <div>
         <div className="flex items-start gap-3">
-          <input id={id('consent')} name="consent" type="checkbox" checked={values.consent} onChange={update('consent')} aria-invalid={!!errors.consent} aria-describedby={describedBy('consent')} className="mt-1 size-5 shrink-0 accent-[var(--primary)]" />
+          <input
+            id={id('consent')}
+            name="consent"
+            type="checkbox"
+            checked={values.consent}
+            onChange={update('consent')}
+            aria-invalid={!!errors.consent}
+            aria-describedby={describedBy('consent')}
+            className="mt-1 size-5 shrink-0 accent-[var(--primary)]"
+          />
           <label htmlFor={id('consent')} className="text-sm">
             I agree that Qualitee may use these details to reply to my enquiry, as described in the{' '}
             <a href="/legal/privacy" className="font-semibold text-primary underline underline-offset-4">

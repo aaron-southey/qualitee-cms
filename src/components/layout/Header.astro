@@ -10,9 +10,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
-<header
-  class="sticky top-0 z-50 border-b border-border/70 bg-bg/90 backdrop-blur-sm supports-[backdrop-filter]:bg-bg/80"
->
+<header class="sticky top-0 z-50 border-b border-border/70 bg-bg/90 backdrop-blur-sm supports-[backdrop-filter]:bg-bg/80">
   <div class="container-site flex h-18 items-center justify-between gap-4">
     <a href="/" class="flex items-center gap-2 rounded-md" aria-label={`${SITE.name} home`}>
       <Logo />
@@ -20,19 +18,17 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 
     <nav aria-label="Main" class="hidden lg:block">
       <ul class="flex items-center gap-1">
-        {
-          MAIN_NAV.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={isCurrent(item.href) ? 'page' : undefined}
-                class="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-text aria-[current=page]:text-primary"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
+        {MAIN_NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              class="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-text aria-[current=page]:text-primary"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
 
@@ -48,7 +44,9 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
         aria-expanded="false"
         data-menu-toggle
       >
-        <span class="sr-only" data-menu-label>Open menu</span>
+        <span class="sr-only" data-menu-label>
+          Open menu
+        </span>
         <Menu size={22} aria-hidden="true" data-icon-open />
         <X size={22} aria-hidden="true" class="hidden" data-icon-close />
       </button>
@@ -57,21 +55,21 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 
   <nav id="mobile-nav" aria-label="Main" class="hidden border-t border-border bg-bg lg:hidden" data-menu>
     <ul class="container-site flex flex-col py-3">
-      {
-        MAIN_NAV.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              aria-current={isCurrent(item.href) ? 'page' : undefined}
-              class="block rounded-lg px-2 py-3 text-base font-medium aria-[current=page]:text-primary"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
+      {MAIN_NAV.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isCurrent(item.href) ? 'page' : undefined}
+            class="block rounded-lg px-2 py-3 text-base font-medium aria-[current=page]:text-primary"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
       <li class="pt-2 pb-1">
-        <Button href={PRIMARY_CTA.href} class="w-full">{PRIMARY_CTA.label}</Button>
+        <Button href={PRIMARY_CTA.href} class="w-full">
+          {PRIMARY_CTA.label}
+        </Button>
       </li>
     </ul>
   </nav>
@@ -89,9 +87,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
       if (label) label.textContent = open ? 'Close menu' : 'Open menu';
     };
-    toggle.addEventListener('click', () =>
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true'),
-    );
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         setOpen(false);

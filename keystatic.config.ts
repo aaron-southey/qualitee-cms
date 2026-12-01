@@ -15,9 +15,7 @@ const required = (label: string, description?: string) =>
   fields.text({ label, description, validation: { isRequired: true } });
 
 export default config({
-  storage: import.meta.env.PROD
-    ? { kind: 'github', repo: GITHUB_REPO }
-    : { kind: 'local' },
+  storage: import.meta.env.PROD ? { kind: 'github', repo: GITHUB_REPO } : { kind: 'local' },
   ui: {
     brand: { name: 'Qualitee' },
     navigation: {
@@ -39,19 +37,28 @@ export default config({
         whatsappNumber: fields.text({
           label: 'WhatsApp number',
           description: 'E.164 format, e.g. +447700900000',
-          validation: { isRequired: true, pattern: { regex: /^\+[1-9]\d{6,14}$/, message: 'Use E.164 format, e.g. +447700900000' } },
+          validation: {
+            isRequired: true,
+            pattern: { regex: /^\+[1-9]\d{6,14}$/, message: 'Use E.164 format, e.g. +447700900000' },
+          },
         }),
         whatsappPrefill: required('WhatsApp prefill message'),
         officeHours: required('Office hours'),
         responseTime: required('Response-time promise'),
         socials: fields.array(
-          fields.object({ platform: required('Platform'), url: fields.url({ label: 'URL', validation: { isRequired: true } }) }),
+          fields.object({
+            platform: required('Platform'),
+            url: fields.url({ label: 'URL', validation: { isRequired: true } }),
+          }),
           { label: 'Social links', itemLabel: (p) => p.fields.platform.value },
         ),
         companyRegNo: required('Company registration number'),
         registeredAddress: required('Registered office address'),
         icoNumber: required('ICO registration number'),
-        calUrl: fields.url({ label: 'Cal.com booking URL', description: 'Optional. Leave blank to hide "Book a call".' }),
+        calUrl: fields.url({
+          label: 'Cal.com booking URL',
+          description: 'Optional. Leave blank to hide "Book a call".',
+        }),
       },
     }),
     home: singleton({
@@ -59,43 +66,59 @@ export default config({
       path: 'src/content/singletons/home',
       format: { data: 'yaml' },
       schema: {
-        hero: fields.object({
-          eyebrow: required('Eyebrow'),
-          headline: required('Headline'),
-          subheadline: multiline('Subheadline'),
-          primaryCta: required('Primary button'),
-          secondaryCta: required('Secondary button'),
-        }, { label: 'Hero' }),
-        proofPoints: fields.array(
-          fields.object({ value: required('Value'), label: required('Label') }),
-          { label: 'Proof points', itemLabel: (p) => `${p.fields.value.value} ${p.fields.label.value}` },
+        hero: fields.object(
+          {
+            eyebrow: required('Eyebrow'),
+            headline: required('Headline'),
+            subheadline: multiline('Subheadline'),
+            primaryCta: required('Primary button'),
+            secondaryCta: required('Secondary button'),
+          },
+          { label: 'Hero' },
         ),
+        proofPoints: fields.array(fields.object({ value: required('Value'), label: required('Label') }), {
+          label: 'Proof points',
+          itemLabel: (p) => `${p.fields.value.value} ${p.fields.label.value}`,
+        }),
         valueProps: fields.array(
           fields.object({ title: required('Title'), body: multiline('Body'), icon: iconField }),
           { label: 'Value propositions', itemLabel: (p) => p.fields.title.value },
         ),
-        howItWorks: fields.object({
-          title: required('Title'),
-          intro: multiline('Intro'),
-          steps: fields.array(
-            fields.object({
-              actor: fields.select({ label: 'Who', options: [{ label: 'AI agents', value: 'ai' }, { label: 'QA lead', value: 'human' }], defaultValue: 'ai' }),
-              title: required('Title'),
-              body: multiline('Body'),
-            }),
-            { label: 'Steps', itemLabel: (p) => p.fields.title.value },
-          ),
-        }, { label: 'How AI + expert oversight works' }),
-        process: fields.array(
-          fields.object({ title: required('Title'), body: multiline('Body') }),
-          { label: 'Process steps', itemLabel: (p) => p.fields.title.value },
+        howItWorks: fields.object(
+          {
+            title: required('Title'),
+            intro: multiline('Intro'),
+            steps: fields.array(
+              fields.object({
+                actor: fields.select({
+                  label: 'Who',
+                  options: [
+                    { label: 'AI agents', value: 'ai' },
+                    { label: 'QA lead', value: 'human' },
+                  ],
+                  defaultValue: 'ai',
+                }),
+                title: required('Title'),
+                body: multiline('Body'),
+              }),
+              { label: 'Steps', itemLabel: (p) => p.fields.title.value },
+            ),
+          },
+          { label: 'How AI + expert oversight works' },
         ),
+        process: fields.array(fields.object({ title: required('Title'), body: multiline('Body') }), {
+          label: 'Process steps',
+          itemLabel: (p) => p.fields.title.value,
+        }),
         logos: fields.array(fields.object({ name: required('Client name') }), {
           label: 'Client logos (text wordmarks)',
           itemLabel: (p) => p.fields.name.value,
         }),
         featuredCaseStudy: fields.relationship({ label: 'Featured case study', collection: 'caseStudies' }),
-        cta: fields.object({ title: required('Title'), body: multiline('Body'), button: required('Button') }, { label: 'CTA band' }),
+        cta: fields.object(
+          { title: required('Title'), body: multiline('Body'), button: required('Button') },
+          { label: 'CTA band' },
+        ),
       },
     }),
     about: singleton({
@@ -113,11 +136,14 @@ export default config({
           publicPath: '../../assets/images/about/',
         }),
         photoAlt: required('Photo alt text'),
-        credentials: fields.array(required('Credential'), { label: 'Credentials', itemLabel: (p) => p.value }),
-        principles: fields.array(
-          fields.object({ title: required('Title'), body: multiline('Body') }),
-          { label: 'Principles / values', itemLabel: (p) => p.fields.title.value },
-        ),
+        credentials: fields.array(required('Credential'), {
+          label: 'Credentials',
+          itemLabel: (p) => p.value,
+        }),
+        principles: fields.array(fields.object({ title: required('Title'), body: multiline('Body') }), {
+          label: 'Principles / values',
+          itemLabel: (p) => p.fields.title.value,
+        }),
       },
     }),
   },
@@ -134,12 +160,15 @@ export default config({
         icon: iconField,
         problem: multiline('The problem'),
         approach: multiline('Our approach'),
-        deliverables: fields.array(required('Deliverable'), { label: 'Deliverables', itemLabel: (p) => p.value }),
+        deliverables: fields.array(required('Deliverable'), {
+          label: 'Deliverables',
+          itemLabel: (p) => p.value,
+        }),
         outcomes: fields.array(required('Outcome'), { label: 'Outcomes', itemLabel: (p) => p.value }),
-        faqs: fields.array(
-          fields.object({ question: required('Question'), answer: multiline('Answer') }),
-          { label: 'FAQs', itemLabel: (p) => p.fields.question.value },
-        ),
+        faqs: fields.array(fields.object({ question: required('Question'), answer: multiline('Answer') }), {
+          label: 'FAQs',
+          itemLabel: (p) => p.fields.question.value,
+        }),
         order: fields.integer({ label: 'Order', defaultValue: 100 }),
       },
     }),
@@ -155,10 +184,10 @@ export default config({
         summary: multiline('Summary'),
         challenge: multiline('Challenge'),
         solution: multiline('Solution'),
-        results: fields.array(
-          fields.object({ metric: required('Metric'), label: required('Label') }),
-          { label: 'Results', itemLabel: (p) => `${p.fields.metric.value} ${p.fields.label.value}` },
-        ),
+        results: fields.array(fields.object({ metric: required('Metric'), label: required('Label') }), {
+          label: 'Results',
+          itemLabel: (p) => `${p.fields.metric.value} ${p.fields.label.value}`,
+        }),
         testimonial: fields.relationship({ label: 'Testimonial', collection: 'testimonials' }),
         services: fields.array(fields.relationship({ label: 'Service', collection: 'services' }), {
           label: 'Services used',

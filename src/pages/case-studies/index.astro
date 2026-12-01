@@ -8,14 +8,30 @@ import { getCaseStudies } from '../../lib/content';
 import { breadcrumbJsonLd } from '../../lib/jsonld';
 
 const studies = await getCaseStudies();
-const crumbs = [{ name: 'Home', path: '/' }, { name: 'Case studies', path: '/case-studies' }];
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Case studies', path: '/case-studies' },
+];
 ---
 
-<BaseLayout title="Case studies" description="How startups and scale-ups ship faster with AI-assisted, expert-reviewed software testing." jsonLd={[breadcrumbJsonLd(crumbs)]}>
-  <PageHeader eyebrow="Case studies" title="Results from real engagements" intro="Some clients are anonymised at their request. The numbers are real." crumbs={crumbs} />
+<BaseLayout
+  title="Case studies"
+  description="How startups and scale-ups ship faster with AI-assisted, expert-reviewed software testing."
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+>
+  <PageHeader
+    eyebrow="Case studies"
+    title="Results from real engagements"
+    intro="Some clients are anonymised at their request. The numbers are real."
+    crumbs={crumbs}
+  />
   <Section>
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {studies.map((s) => <li><CaseStudyCard study={s} headingLevel="h2" /></li>)}
+      {studies.map((s) => (
+        <li>
+          <CaseStudyCard study={s} headingLevel="h2" />
+        </li>
+      ))}
     </ul>
   </Section>
   <CtaBand />

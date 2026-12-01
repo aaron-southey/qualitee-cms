@@ -3,7 +3,12 @@ interface Props {
   text: string;
   class?: string;
 }
-const paras = Astro.props.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const paras = Astro.props.text
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
 ---
 
-{paras.map((p) => <p class={Astro.props.class}>{p}</p>)}
+{paras.map((p) => (
+  <p class={Astro.props.class}>{p}</p>
+))}

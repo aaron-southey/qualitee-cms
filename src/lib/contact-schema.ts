@@ -2,7 +2,13 @@ import { z } from 'astro/zod';
 
 /** Shared by the browser (ContactForm) and the server (actions/index.ts). Keep it dependency-free. */
 export const NOT_SURE = 'Not sure yet';
-export const TIMELINES = ['As soon as possible', 'Within a month', '1–3 months', '3+ months', 'Just exploring'] as const;
+export const TIMELINES = [
+  'As soon as possible',
+  'Within a month',
+  '1–3 months',
+  '3+ months',
+  'Just exploring',
+] as const;
 
 const optionalText = (max: number) => z.string().trim().max(max).optional().default('');
 
@@ -15,9 +21,15 @@ export const contactSchema = z.object({
     .max(254, 'Email is too long')
     .pipe(z.email('Please enter a valid email address')),
   company: z.string().trim().min(1, 'Please enter your company name').max(120, 'Company name is too long'),
-  phone: optionalText(30).refine((v) => v === '' || /^\+?[\d\s()-]{7,30}$/.test(v), 'Please enter a valid phone number'),
+  phone: optionalText(30).refine(
+    (v) => v === '' || /^\+?[\d\s()-]{7,30}$/.test(v),
+    'Please enter a valid phone number',
+  ),
   service: z.string().trim().min(1, 'Please choose a service').max(120),
-  timeline: z.union([z.enum(TIMELINES), z.literal('')]).optional().default(''),
+  timeline: z
+    .union([z.enum(TIMELINES), z.literal('')])
+    .optional()
+    .default(''),
   message: z
     .string()
     .trim()

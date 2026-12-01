@@ -1,10 +1,5 @@
 import { ActionError, defineAction } from 'astro:actions';
-import {
-  CONTACT_FROM_EMAIL,
-  CONTACT_TO_EMAIL,
-  RESEND_API_KEY,
-  TURNSTILE_SECRET_KEY,
-} from 'astro:env/server';
+import { CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL, RESEND_API_KEY, TURNSTILE_SECRET_KEY } from 'astro:env/server';
 import { Resend } from 'resend';
 import { contactSchema, NOT_SURE } from '../lib/contact-schema';
 import { createRateLimiter } from '../lib/rate-limit';

@@ -4,51 +4,68 @@ import { getSettings } from '../../lib/content';
 const s = await getSettings();
 ---
 
-<LegalLayout title="Privacy policy" description="How Qualitee collects, uses and protects personal data under UK GDPR." updated="1 December 2026">
-  <p><strong>TODO: have this policy reviewed by a qualified adviser before launch.</strong></p>
+<LegalLayout
+  title="Privacy policy"
+  description="How Qualitee collects, uses and protects personal data under UK GDPR."
+  updated="1 December 2026"
+>
+  <p>
+    <strong>TODO: have this policy reviewed by a qualified adviser before launch.</strong>
+  </p>
   <h2>Who we are</h2>
   <p>
-    {s.legalName} ("we", "us") is the controller of personal data collected through this website. We are registered in
-    England and Wales (company no. {s.companyRegNo}) with our registered office at {s.registeredAddress}. We are registered
-    with the Information Commissioner's Office (ICO), registration number {s.icoNumber}. Contact us at
+    {s.legalName} ("we", "us") is the controller of personal data collected through this website. We are
+    registered in England and Wales (company no. {s.companyRegNo}) with our registered office at{' '}
+    {s.registeredAddress}. We are registered with the Information Commissioner's Office (ICO), registration
+    number {s.icoNumber}. Contact us at
     <a href={`mailto:${s.email}`}>{s.email}</a>.
   </p>
   <h2>What we collect and why</h2>
   <h3>Contact form</h3>
   <p>
-    When you use our contact form we collect your name, email address, company, and optionally your phone number, the
-    service you are interested in, your timeline and your message. We use this to reply to your enquiry and, if you
-    become a client, to manage our relationship. Our lawful basis is legitimate interests (responding to enquiries) and,
-    where relevant, steps taken at your request before entering into a contract.
+    When you use our contact form we collect your name, email address, company, and optionally your phone
+    number, the service you are interested in, your timeline and your message. We use this to reply to your
+    enquiry and, if you become a client, to manage our relationship. Our lawful basis is legitimate interests
+    (responding to enquiries) and, where relevant, steps taken at your request before entering into a
+    contract.
   </p>
   <h3>Spam protection</h3>
   <p>
-    The form is protected by Cloudflare Turnstile, which processes technical information such as your IP address and
-    browser characteristics to check you are not a bot. We also temporarily process your IP address in memory to limit
-    repeated submissions. Our lawful basis is legitimate interests (keeping our services secure).
+    The form is protected by Cloudflare Turnstile, which processes technical information such as your IP
+    address and browser characteristics to check you are not a bot. We also temporarily process your IP
+    address in memory to limit repeated submissions. Our lawful basis is legitimate interests (keeping our
+    services secure).
   </p>
   <h3>Analytics</h3>
   <p>
-    We use Vercel Web Analytics and Speed Insights to understand how the site is used and how fast it loads. These tools
-    are cookieless and do not identify individual visitors; data is aggregated.
+    We use Vercel Web Analytics and Speed Insights to understand how the site is used and how fast it loads.
+    These tools are cookieless and do not identify individual visitors; data is aggregated.
   </p>
   <h3>WhatsApp</h3>
   <p>
-    If you contact us through WhatsApp, your messages are processed by WhatsApp (Meta) under its own privacy policy and
-    we will use them only to reply to you.
+    If you contact us through WhatsApp, your messages are processed by WhatsApp (Meta) under its own privacy
+    policy and we will use them only to reply to you.
   </p>
   <h2>Who we share data with</h2>
   <p>We use the following processors, under contracts that require them to protect your data:</p>
   <ul>
-    <li><strong>Vercel Inc.</strong> hosts this website and provides analytics.</li>
-    <li><strong>Resend</strong> delivers the emails generated when you submit the contact form.</li>
-    <li><strong>Cloudflare, Inc.</strong> provides Turnstile spam protection.</li>
-    <li>TODO: your email provider (for example Google Workspace or Microsoft 365), where enquiries are stored.</li>
+    <li>
+      <strong>Vercel Inc.</strong> hosts this website and provides analytics.
+    </li>
+    <li>
+      <strong>Resend</strong> delivers the emails generated when you submit the contact form.
+    </li>
+    <li>
+      <strong>Cloudflare, Inc.</strong> provides Turnstile spam protection.
+    </li>
+    <li>
+      TODO: your email provider (for example Google Workspace or Microsoft 365), where enquiries are stored.
+    </li>
   </ul>
   <p>
-    Some of these providers process data outside the UK, including in the USA. Where they do, transfers are protected by
-    the UK International Data Transfer Addendum, the UK Extension to the EU-US Data Privacy Framework, or equivalent
-    safeguards.
+    Some of these providers process data outside the UK, including in the USA. Where they do, transfers are
+    protected by the UK International Data Transfer Addendum, the UK Extension to the EU-US Data Privacy
+    Framework, or equivalent safeguards.
   </p>
   <p>We never sell your data, and we never use enquiry data to train AI models.</p>
   <h2>How long we keep it</h2>
@@ -59,9 +76,9 @@ const s = await getSettings();
   </ul>
   <h2>Your rights</h2>
   <p>
-    Under UK GDPR you have the right to access, correct, delete, restrict or object to our use of your personal data,
-    and to data portability. To exercise any of these rights, email <a href={`mailto:${s.email}`}>{s.email}</a>. We will
-    respond within one month.
+    Under UK GDPR you have the right to access, correct, delete, restrict or object to our use of your
+    personal data, and to data portability. To exercise any of these rights, email{' '}
+    <a href={`mailto:${s.email}`}>{s.email}</a>. We will respond within one month.
   </p>
   <p>
     If you are unhappy with how we have handled your data, you can complain to the ICO at

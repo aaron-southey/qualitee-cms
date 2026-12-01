@@ -8,7 +8,10 @@ import { getServices } from '../../lib/content';
 import { breadcrumbJsonLd } from '../../lib/jsonld';
 
 const services = await getServices();
-const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }];
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services' },
+];
 ---
 
 <BaseLayout
@@ -24,7 +27,11 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/service
   />
   <Section>
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {services.map((s) => <li><ServiceCard service={s} headingLevel="h2" /></li>)}
+      {services.map((s) => (
+        <li>
+          <ServiceCard service={s} headingLevel="h2" />
+        </li>
+      ))}
     </ul>
   </Section>
   <CtaBand />

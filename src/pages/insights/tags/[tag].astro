@@ -24,11 +24,24 @@ const crumbs = [
 ];
 ---
 
-<BaseLayout title={`${tag} insights`} description={`Articles about ${tag.toLowerCase()} from the Qualitee team.`} jsonLd={[breadcrumbJsonLd(crumbs)]}>
-  <PageHeader eyebrow="Topic" title={tag} intro={`${posts.length} article${posts.length === 1 ? '' : 's'}`} crumbs={crumbs} />
+<BaseLayout
+  title={`${tag} insights`}
+  description={`Articles about ${tag.toLowerCase()} from the Qualitee team.`}
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+>
+  <PageHeader
+    eyebrow="Topic"
+    title={tag}
+    intro={`${posts.length} article${posts.length === 1 ? '' : 's'}`}
+    crumbs={crumbs}
+  />
   <Section>
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {posts.map((p) => <li><PostCard post={p} headingLevel="h2" /></li>)}
+      {posts.map((p) => (
+        <li>
+          <PostCard post={p} headingLevel="h2" />
+        </li>
+      ))}
     </ul>
   </Section>
 </BaseLayout>

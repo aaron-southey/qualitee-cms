@@ -4,8 +4,7 @@ import { z } from 'astro/zod';
 import { ICON_NAMES } from './lib/icon-names';
 import { E164_REGEX } from './lib/whatsapp';
 
-const singleton = (name: string) =>
-  glob({ pattern: `${name}.yaml`, base: './src/content/singletons' });
+const singleton = (name: string) => glob({ pattern: `${name}.yaml`, base: './src/content/singletons' });
 const yamlDir = (dir: string) => glob({ pattern: '*.yaml', base: `./src/content/${dir}` });
 
 const optionalUrl = z.union([z.url(), z.literal('')]).nullish();
@@ -40,15 +39,11 @@ const home = defineCollection({
       secondaryCta: z.string(),
     }),
     proofPoints: z.array(z.object({ value: z.string(), label: z.string() })),
-    valueProps: z.array(
-      z.object({ title: z.string(), body: z.string(), icon: z.enum(ICON_NAMES) }),
-    ),
+    valueProps: z.array(z.object({ title: z.string(), body: z.string(), icon: z.enum(ICON_NAMES) })),
     howItWorks: z.object({
       title: z.string(),
       intro: z.string(),
-      steps: z.array(
-        z.object({ actor: z.enum(['ai', 'human']), title: z.string(), body: z.string() }),
-      ),
+      steps: z.array(z.object({ actor: z.enum(['ai', 'human']), title: z.string(), body: z.string() })),
     }),
     process: z.array(z.object({ title: z.string(), body: z.string() })),
     logos: z.array(z.object({ name: z.string() })).default([]),

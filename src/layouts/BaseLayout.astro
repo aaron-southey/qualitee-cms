@@ -17,7 +17,8 @@ type Props = SeoProps;
 const props = Astro.props;
 const settings = await getSettings();
 const jsonLd = [organizationJsonLd(settings), ...(props.jsonLd ?? [])];
-const isProd = import.meta.env.PROD;
+// Analytics scripts are served by Vercel's edge, so only include them in Vercel builds.
+const isVercel = import.meta.env.PROD && process.env.VERCEL === '1';
 ---
 
 <!doctype html>
@@ -30,7 +31,9 @@ const isProd = import.meta.env.PROD;
         const t = localStorage.getItem('theme');
         const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         if (dark) document.documentElement.classList.add('dark');
-      } catch (e) {}
+      } catch {
+        /* storage unavailable */
+      }
     </script>
     <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b1a1f" media="(prefers-color-scheme: dark)" />
@@ -50,13 +53,11 @@ const isProd = import.meta.env.PROD;
     </main>
     <Footer />
     <WhatsAppLink variant="floating" />
-    {
-      isProd && (
-        <>
-          <Analytics />
-          <SpeedInsights />
-        </>
-      )
-    }
+    {isVercel && (
+      <>
+        <Analytics />
+        <SpeedInsights />
+      </>
+    )}
   </body>
 </html>

@@ -1,0 +1,87 @@
+import { expect, test, type Page } from '@playwright/test';
+
+async function fillValid(page: Page) {
+  await page.getByLabel('Name').fill('Ada Lovelace');
+  await page.getByLabel('Work email').fill('ada@example.com');
+  await page.getByLabel('Company').fill('Analytical Engines');
+  await page.getByLabel('Service of interest').selectOption('Team training');
+  await page.getByLabel('How can we help?').fill('We would like a workshop on Playwright for our team.');
+  await page.getByLabel(/I agree/).check();
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/contact');
+  await expect(page.locator('form[data-hydrated]')).toBeVisible();
+});
+
+test('shows inline errors and focuses the first invalid field', async ({ page }) => {
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByTestId('contact-error')).toContainText('Please fix 6 fields');
+  await expect(page.getByLabel('Name')).toBeFocused();
+  await expect(page.getByLabel('Name')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByText('Please enter your name')).toBeVisible();
+  await expect(page.getByText('Please agree to the privacy policy so we can reply')).toBeVisible();
+});
+
+test('validates email format on blur and clears the error when fixed', async ({ page }) => {
+  const email = page.getByLabel('Work email');
+  await email.fill('not-an-email');
+  await email.blur();
+  await expect(page.getByText('Please enter a valid email address')).toBeVisible();
+  await email.fill('ada@example.com');
+  await expect(page.getByText('Please enter a valid email address')).toBeHidden();
+});
+
+test('preselects the service from the query string', async ({ page }) => {
+  await page.goto('/contact?service=performance-testing');
+  await expect(page.locator('form[data-hydrated]')).toBeVisible();
+  await expect(page.getByLabel('Service of interest')).toHaveValue('Performance testing');
+});
+
+test('keeps what was typed after a reload', async ({ page }) => {
+  await page.getByLabel('Name').fill('Ada Lovelace');
+  await page.getByLabel('How can we help?').fill('Draft message that must survive a reload.');
+  await page.reload();
+  await expect(page.locator('form[data-hydrated]')).toBeVisible();
+  await expect(page.getByLabel('Name')).toHaveValue('Ada Lovelace');
+  await expect(page.getByLabel('How can we help?')).toHaveValue('Draft message that must survive a reload.');
+});
+
+test('shows a server error and keeps the form data', async ({ page }) => {
+  await page.route('**/_actions/contact**', (route) =>
+    route.fulfill({
+      status: 429,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        type: 'AstroActionError',
+        code: 'TOO_MANY_REQUESTS',
+        status: 429,
+        message: 'Too many messages from your network.',
+      }),
+    }),
+  );
+  await fillValid(page);
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByTestId('contact-error')).toContainText('Too many messages');
+  await expect(page.getByLabel('Name')).toHaveValue('Ada Lovelace');
+  await expect(page.getByLabel('How can we help?')).toHaveValue(/workshop on Playwright/);
+});
+
+test('happy path submits and shows success', async ({ page }) => {
+  await fillValid(page);
+  await page.getByRole('button', { name: 'Send message' }).click();
+  const success = page.getByTestId('contact-success');
+  await expect(success).toContainText('Thanks, Ada');
+  await expect(success).toContainText('ada@example.com');
+  await expect(page.getByRole('heading', { name: /Thanks, Ada/ })).toBeFocused();
+});
+
+test('server rejects invalid input even if the client is bypassed', async ({ request }) => {
+  const res = await request.post('/_actions/contact', {
+    data: { name: '', email: 'bad', consent: false },
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+  });
+  expect(res.status()).toBe(400);
+  const body = await res.json();
+  expect(body.type).toBe('AstroActionInputError');
+});

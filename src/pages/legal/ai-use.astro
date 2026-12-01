@@ -4,10 +4,14 @@ import { getSettings } from '../../lib/content';
 const s = await getSettings();
 ---
 
-<LegalLayout title="AI use statement" description="How Qualitee uses AI tools in client work, what data they see, and how every output is reviewed." updated="1 December 2026">
+<LegalLayout
+  title="AI use statement"
+  description="How Qualitee uses AI tools in client work, what data they see, and how every output is reviewed."
+  updated="1 December 2026"
+>
   <p>
-    We use AI to make software testing faster. We do not use it to replace professional judgement. This statement
-    explains how.
+    We use AI to make software testing faster. We do not use it to replace professional judgement. This
+    statement explains how.
   </p>
   <h2>What AI does in our work</h2>
   <ul>
@@ -18,29 +22,32 @@ const s = await getSettings();
   </ul>
   <h2>Human review</h2>
   <p>
-    Every AI output is reviewed by an experienced QA lead before it reaches a client's codebase, report or team. Reviewers
-    can and do reject output. A named person is accountable for every deliverable.
+    Every AI output is reviewed by an experienced QA lead before it reaches a client's codebase, report or
+    team. Reviewers can and do reject output. A named person is accountable for every deliverable.
   </p>
   <h2>Data handling</h2>
   <ul>
     <li>We agree in writing with each client what data AI tools may process, before work starts.</li>
     <li>We do not put production personal data into AI tools. We use synthetic or anonymised data.</li>
     <li>
-      We only use AI services whose commercial terms exclude customer inputs and outputs from model training. Client
-      data is never used to train AI models.
+      We only use AI services whose commercial terms exclude customer inputs and outputs from model training.
+      Client data is never used to train AI models.
     </li>
     <li>Secrets, credentials and keys are never shared with AI tools.</li>
   </ul>
   <h2>Tools we use</h2>
   <p>
-    TODO: list your actual tools and plans. For example: Anthropic Claude (commercial terms), GitHub Copilot Business, and
-    open-source test frameworks such as Playwright. We confirm the exact list for each engagement.
+    TODO: list your actual tools and plans. For example: Anthropic Claude (commercial terms), GitHub Copilot
+    Business, and open-source test frameworks such as Playwright. We confirm the exact list for each
+    engagement.
   </p>
   <h2>Transparency</h2>
   <p>
-    AI-assisted work is labelled in pull requests and reports. Clients can ask at any time which tools were used and how.
-    If your policies do not allow AI tools, we can deliver any service without them.
+    AI-assisted work is labelled in pull requests and reports. Clients can ask at any time which tools were
+    used and how. If your policies do not allow AI tools, we can deliver any service without them.
   </p>
   <h2>Questions</h2>
-  <p>Email <a href={`mailto:${s.email}`}>{s.email}</a>.</p>
+  <p>
+    Email <a href={`mailto:${s.email}`}>{s.email}</a>.
+  </p>
 </LegalLayout>

@@ -11,8 +11,15 @@ export interface SeoProps {
   publishedTime?: Date;
   jsonLd?: Record<string, unknown>[];
 }
-const { title, description = SITE.description, image, type = 'website', noindex = false, publishedTime, jsonLd = [] } =
-  Astro.props as SeoProps;
+const {
+  title,
+  description = SITE.description,
+  image,
+  type = 'website',
+  noindex = false,
+  publishedTime,
+  jsonLd = [],
+} = Astro.props as SeoProps;
 const site = Astro.site ?? SITE.url;
 const canonical = canonicalUrl(Astro.url.pathname, site);
 const fullTitle = pageTitle(title);
@@ -41,4 +48,6 @@ const ogImage = new URL(image ?? ogImagePath(Astro.url.pathname), site).toString
 <meta name="twitter:description" content={desc} />
 <meta name="twitter:image" content={ogImage} />
 
-{jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+{jsonLd.map((data) => (
+  <script type="application/ld+json" set:html={JSON.stringify(data)} />
+))}

@@ -7,12 +7,16 @@ const { name, quote, role, company } = Astro.props.testimonial.data;
 ---
 
 <figure class="flex h-full flex-col rounded-2xl border border-border bg-surface p-6">
-  <svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true" class="mb-4 fill-accent"><path d="M0 24V14C0 6 4 1 12 0l1 4C8 5 6 8 6 12h6v12H0zm19 0V14c0-8 4-13 12-14l1 4c-5 1-7 4-7 8h6v12H19z"></path></svg>
+  <svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true" class="mb-4 fill-accent">
+    <path d="M0 24V14C0 6 4 1 12 0l1 4C8 5 6 8 6 12h6v12H0zm19 0V14c0-8 4-13 12-14l1 4c-5 1-7 4-7 8h6v12H19z"></path>
+  </svg>
   <blockquote class="flex-1 text-lg">
     <p>{quote}</p>
   </blockquote>
   <figcaption class="mt-5 text-sm">
     <span class="font-semibold">{name}</span>
-    <span class="block text-muted">{role}, {company}</span>
+    <span class="block text-muted">
+      {role}, {company}
+    </span>
   </figcaption>
 </figure>

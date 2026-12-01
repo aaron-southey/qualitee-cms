@@ -30,13 +30,23 @@ export function enquiryEmail(d: ContactData) {
   const text = `${rows(d)
     .map(([k, v]) => `${k}: ${v}`)
     .join('\n')}\n\nMessage:\n${d.message}`;
-  const html = `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px;color:#0f2a33">${rows(d)
-    .map(([k, v]) => `<tr><td style="font-weight:bold;vertical-align:top">${k}</td><td>${escapeHtml(v)}</td></tr>`)
-    .join('')}</table><p style="font-family:Arial,sans-serif;font-size:14px;color:#0f2a33"><strong>Message</strong><br>${nl2br(d.message)}</p>`;
+  const html = `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px;color:#0f2a33">${rows(
+    d,
+  )
+    .map(
+      ([k, v]) =>
+        `<tr><td style="font-weight:bold;vertical-align:top">${k}</td><td>${escapeHtml(v)}</td></tr>`,
+    )
+    .join(
+      '',
+    )}</table><p style="font-family:Arial,sans-serif;font-size:14px;color:#0f2a33"><strong>Message</strong><br>${nl2br(d.message)}</p>`;
   return { subject, text, html };
 }
 
-export function autoReplyEmail(d: ContactData, opts: { businessName: string; responseTime: string; siteUrl: string }) {
+export function autoReplyEmail(
+  d: ContactData,
+  opts: { businessName: string; responseTime: string; siteUrl: string },
+) {
   const first = escapeHtml(d.name.split(/\s+/)[0] ?? d.name);
   const subject = `Thanks for getting in touch with ${opts.businessName}`;
   const text = `Hi ${d.name.split(/\s+/)[0]},
