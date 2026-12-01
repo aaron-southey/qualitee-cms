@@ -9,6 +9,7 @@ import Seo, { type SeoProps } from '../components/layout/Seo.astro';
 import SkipLink from '../components/layout/SkipLink.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import WhatsAppLink from '../components/contact/WhatsAppLink.astro';
 import { organizationJsonLd } from '../lib/jsonld';
 import { getSettings } from '../lib/content';
 
@@ -48,7 +49,7 @@ const isProd = import.meta.env.PROD;
       <slot />
     </main>
     <Footer />
-    <slot name="after-footer" />
+    <WhatsAppLink variant="floating" />
     {
       isProd && (
         <>

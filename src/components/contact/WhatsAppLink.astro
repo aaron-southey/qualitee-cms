@@ -1,0 +1,52 @@
+---
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import { getSettings } from '../../lib/content';
+import { whatsappUrl } from '../../lib/whatsapp';
+
+interface Props {
+  variant?: 'floating' | 'inline' | 'footer';
+}
+const { variant = 'inline' } = Astro.props;
+const s = await getSettings();
+const href = whatsappUrl(s.whatsappNumber, s.whatsappPrefill);
+const label = `Chat with us on WhatsApp (opens in a new tab). ${s.officeHours}`;
+---
+
+{
+  variant === 'floating' && (
+    <div class="no-print fixed right-4 bottom-4 z-40 flex items-center gap-3 md:right-6 md:bottom-6" data-whatsapp="floating">
+      <span class="hidden rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-muted shadow-sm lg:inline" aria-hidden="true">
+        {s.officeHours}
+      </span>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={label}
+        class="inline-flex size-14 items-center justify-center rounded-full bg-[#146c43] text-white shadow-lg shadow-black/15 transition-transform hover:scale-105"
+      >
+        <MessageCircle size={26} aria-hidden="true" />
+      </a>
+    </div>
+  )
+}
+{
+  variant !== 'floating' && (
+    <div class="no-print" data-whatsapp={variant}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={label}
+        class:list={[
+          'inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline',
+          variant === 'inline' ? 'min-h-11 rounded-full bg-[#146c43] px-5 text-white hover:no-underline hover:bg-[#0f5434]' : 'text-primary',
+        ]}
+      >
+        <MessageCircle size={variant === 'inline' ? 20 : 16} aria-hidden="true" />
+        WhatsApp us
+      </a>
+      <p class="mt-1 text-sm text-muted">{s.officeHours}</p>
+    </div>
+  )
+}

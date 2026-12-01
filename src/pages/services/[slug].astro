@@ -33,7 +33,7 @@ if (data.faqs.length) jsonLd.push(faqJsonLd(data.faqs));
 
 <BaseLayout title={data.title} description={data.summary} jsonLd={jsonLd}>
   <PageHeader eyebrow="Service" title={data.title} intro={data.summary} crumbs={crumbs}>
-    <div class="mt-8"><Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button></div>
+    <div class="mt-8"><Button href={`${PRIMARY_CTA.href}?service=${service.id}`}>{PRIMARY_CTA.label}</Button></div>
   </PageHeader>
 
   <Section>
