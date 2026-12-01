@@ -1,0 +1,16 @@
+# TODO: review and replace placeholder copy.
+title: CI/CD quality gates
+summary: Automated checks in your pipeline that stop risky changes early, without slowing your team down.
+icon: git-branch
+problem: |-
+  Bugs are found late because tests run nightly, or not at all. Pipelines are slow, so developers bypass them.
+approach: |-
+  We design a layered set of gates: fast unit and contract checks on every commit, targeted end-to-end and accessibility checks on pull requests, and broader suites before release. We tune them for speed through parallelisation, test impact analysis and clear reporting.
+deliverables:
+  - Pipeline design for GitHub Actions, GitLab CI, Azure DevOps or similar
+  - Quality gates for tests, coverage, accessibility and performance budgets
+  - Reporting that developers actually read
+outcomes:
+  - Problems caught on the pull request, not in production
+  - Faster, more predictable releases
+order: 4

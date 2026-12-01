@@ -1,0 +1,63 @@
+# TODO: review all home page copy; proof-point numbers and logos are placeholders.
+hero:
+  eyebrow: AI-enabled software testing, UK
+  headline: Ship faster with testing you can trust.
+  subheadline: AI agents do the heavy lifting. An experienced QA lead reviews and signs off everything they produce. You get speed without giving up judgement.
+  primaryCta: Book a free consultation
+  secondaryCta: See how it works
+proofPoints:
+  - value: 15+ years
+    label: in test automation and QA leadership # TODO
+  - value: 100%
+    label: of AI output reviewed by a human expert
+  - value: 3×
+    label: faster test design on recent projects # TODO
+  - value: 1 day
+    label: response time, every working day
+valueProps:
+  - title: AI speed
+    body: Agents draft tests, data and analysis in hours rather than weeks, so coverage keeps pace with delivery.
+    icon: sparkles
+  - title: Expert judgement
+    body: A senior QA lead checks every test for value, accuracy and risk before it reaches your codebase.
+    icon: shield-check
+  - title: Built to hand over
+    body: Everything lives in your repo, in your stack, documented so your team can own it.
+    icon: workflow
+howItWorks:
+  title: How AI and expert oversight work together
+  intro: AI is fast but fallible. Our process puts a specialist between every AI output and your product.
+  steps:
+    - actor: human
+      title: We set the direction
+      body: A QA lead agrees the risks, priorities and boundaries, including what data the AI may see.
+    - actor: ai
+      title: Agents do the volume
+      body: AI drafts test scenarios, automation code, test data and result analysis at speed.
+    - actor: human
+      title: An expert reviews everything
+      body: Each output is checked, corrected or rejected. Nothing is merged without sign-off.
+    - actor: human
+      title: You get evidence, not noise
+      body: Clear reports on what is tested, what was found and what we recommend next.
+process:
+  - title: Discovery
+    body: A free call to understand your product, team and goals.
+  - title: Audit
+    body: We review your current testing, pipelines and risks.
+  - title: Plan
+    body: A prioritised plan with clear scope and cost.
+  - title: Deliver
+    body: AI-accelerated work, expert-reviewed, in short visible cycles.
+  - title: Handover
+    body: Documentation, training and a team ready to own it.
+logos:
+  - name: 'TODO: Client One'
+  - name: 'TODO: Client Two'
+  - name: 'TODO: Client Three'
+  - name: 'TODO: Client Four'
+featuredCaseStudy: fintech-regression-from-days-to-minutes
+cta:
+  title: Let's talk about your testing
+  body: Book a free 30-minute consultation. No hard sell, just an honest view of where you are and what would help.
+  button: Book a free consultation

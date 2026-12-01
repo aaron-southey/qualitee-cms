@@ -1,0 +1,24 @@
+# TODO: review and replace placeholder copy.
+title: Test automation (UI, API, mobile)
+summary: Reliable automated tests across web, API and mobile, built to run fast in your pipeline and stay maintainable as the product grows.
+icon: bot
+problem: |-
+  Manual regression takes days, so releases slip or ship with risk. Existing automated suites are flaky, slow and trusted by nobody, so the team ignores red builds.
+approach: |-
+  We start with the journeys that matter most to your users and revenue. AI agents draft page objects, API clients and test cases from your specs and existing code. A senior QA lead reviews every test for meaningful assertions, stable selectors and sensible data handling before it is merged. We use the tools your team already knows, typically Playwright, Cypress, Appium or REST-assured.
+deliverables:
+  - Automation framework in your repository, following your conventions
+  - Prioritised suite covering critical user journeys
+  - API contract and integration tests
+  - Flaky-test triage and quarantine process
+  - Documentation and a recorded walkthrough
+outcomes:
+  - Regression feedback in minutes, not days
+  - Fewer escaped defects on critical paths
+  - A suite your developers trust and maintain
+faqs:
+  - question: Which tools do you use?
+    answer: Whatever fits your stack. We most often use Playwright for web, Appium or Detox for mobile, and Playwright or REST-assured for APIs. We avoid proprietary tooling that locks you in.
+  - question: Who owns the code?
+    answer: You do. Everything lives in your repository from day one.
+order: 1

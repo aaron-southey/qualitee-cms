@@ -1,0 +1,21 @@
+# TODO: placeholder case study. Replace with real (or anonymised) client work.
+title: 'Fintech: regression from three days to 25 minutes'
+client: Series A payments startup
+sector: Financial services
+summary: A payments team was spending three days on manual regression before every release. We replaced it with a reviewed, automated suite running on every pull request.
+challenge: |-
+  Releases happened fortnightly and needed three people for three days of manual checks. An earlier automation attempt had left 400 flaky tests that nobody trusted, and a recent payment bug had reached customers.
+solution: |-
+  We audited the old suite and kept the 60 tests worth keeping. AI agents generated candidate Playwright and API tests for the payment, onboarding and reconciliation journeys from the team's specs. Our QA lead reviewed each one, rejecting roughly a third and strengthening the rest. Tests were wired into GitHub Actions with parallel runs and clear reports.
+results:
+  - metric: 25 min
+    label: full regression run, down from 3 days
+  - metric: 4×
+    label: more frequent releases
+  - metric: '0'
+    label: payment defects escaped in 6 months
+testimonial: sarah-okafor
+services:
+  - test-automation
+  - ci-cd-quality-gates
+date: 2026-09-15

@@ -1,0 +1,5 @@
+# TODO: review placeholder answer.
+question: How do you actually use AI?
+answer: AI agents do the repetitive, high-volume work, such as drafting test cases, generating test code and data, and analysing results. An experienced QA lead reviews and signs off everything before it reaches your codebase or your team. AI speeds us up; it never makes the final call.
+category: AI and data
+order: 1

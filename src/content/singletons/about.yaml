@@ -1,0 +1,26 @@
+# TODO: replace founder details, story, credentials and photo with real information.
+founderName: 'TODO: Founder Name'
+founderRole: Founder and Principal QA Lead
+intro: Qualitee was founded on a simple belief. AI can make testing dramatically faster, but only an experienced human can decide whether the testing is any good.
+story: |-
+  TODO: I have spent more than fifteen years building test automation and leading QA teams, from early-stage startups to regulated enterprises. I have seen automation projects deliver huge value, and I have seen thousands of tests that checked nothing useful.
+
+  When AI coding agents arrived, I saw both sides again. They can produce in an afternoon what used to take a sprint. They also produce confident nonsense. The answer is not to avoid AI, or to trust it blindly, but to pair it with someone who knows what good looks like.
+
+  That is what Qualitee does. Our agents handle the volume. I review and sign off everything they produce, so you get speed and judgement together.
+photo: ../../assets/images/about/photo.jpg
+photoAlt: 'TODO: Portrait of the founder'
+credentials:
+  - 'TODO: ISTQB Advanced Level Test Automation Engineer'
+  - 'TODO: 15+ years in QA and test automation'
+  - 'TODO: Former Head of QA at a UK fintech'
+  - 'TODO: Speaker at TestBash / Ministry of Testing'
+principles:
+  - title: Judgement over volume
+    body: A hundred tests that check nothing are worse than ten that matter. We optimise for value, not counts.
+  - title: Transparent use of AI
+    body: We tell you which tools we use, what they see and how their output is checked.
+  - title: Leave you stronger
+    body: Your repo, your stack, your team. We build things you can own after we leave.
+  - title: Plain English
+    body: Clear reports and honest advice, without jargon or hype.

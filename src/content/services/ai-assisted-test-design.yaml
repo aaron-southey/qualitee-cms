@@ -1,0 +1,21 @@
+# TODO: review and replace placeholder copy.
+title: AI-assisted test design and generation
+summary: Use AI agents to turn requirements, user stories and code into well-structured test cases, with an expert checking every one.
+icon: brain-circuit
+problem: |-
+  Writing good test cases is slow, and coverage gaps only show up after a bug reaches production. Teams experimenting with AI-generated tests often end up with volume, not value.
+approach: |-
+  Our agents analyse your requirements, designs and code changes to propose test scenarios, edge cases and data sets. Each proposal is reviewed by an experienced QA lead who removes duplicates, sharpens assertions and adds the risk-based thinking AI misses. You get the speed of generation with the judgement of a specialist.
+deliverables:
+  - Reviewed test scenarios mapped to requirements
+  - Edge-case and negative-path catalogue
+  - Test data sets, anonymised where needed
+  - Coverage map showing what is and is not tested
+outcomes:
+  - Faster test design without lowering the bar
+  - Earlier discovery of gaps in requirements
+  - Clear traceability from story to test
+faqs:
+  - question: Do you put our code or data into public AI models?
+    answer: No. We use enterprise AI services that contractually exclude customer data from model training, and we agree what can be shared before we start. See our AI use statement.
+order: 2

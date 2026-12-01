@@ -1,0 +1,17 @@
+# TODO: review and replace placeholder copy.
+title: Accessibility testing (WCAG 2.2)
+summary: Practical WCAG 2.2 AA audits combining automated scanning with expert manual and assistive-technology testing.
+icon: eye
+problem: |-
+  You need to meet WCAG 2.2 AA for customers, procurement or the law, and automated scanners alone catch only part of the problem.
+approach: |-
+  Automated checks find the obvious issues quickly. A specialist then tests keyboard use, screen readers (NVDA, VoiceOver), zoom and reflow, and cognitive load on your key journeys. Findings are prioritised by user impact, with fixes your developers can act on.
+deliverables:
+  - WCAG 2.2 AA audit report with severity ratings
+  - Developer-ready remediation guidance
+  - Automated accessibility checks added to CI
+  - Optional accessibility statement draft
+outcomes:
+  - A clear path to conformance
+  - Fewer regressions once fixed
+order: 6

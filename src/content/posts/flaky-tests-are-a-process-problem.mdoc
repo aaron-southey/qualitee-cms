@@ -1,0 +1,26 @@
+---
+# TODO: placeholder article. Replace or edit before launch.
+title: Flaky tests are a process problem
+excerpt: Retrying failed tests hides the symptom. Fixing flakiness for good means changing how the team treats a red build.
+cover: ../../assets/images/posts/flaky-tests-are-a-process-problem/cover.jpg
+coverAlt: Abstract wave lines in orange and white on teal
+author: 'TODO: Founder Name'
+date: 2026-10-02
+tags:
+  - Test automation
+  - CI/CD
+draft: false
+---
+Most teams treat flaky tests as a technical nuisance. Add a retry, move on. Over time the suite becomes noise and developers stop looking at it.
+
+## Treat flakiness as a defect
+
+A flaky test is a bug, either in the test or in the product. Give it an owner, a ticket and a deadline.
+
+## Quarantine, do not delete
+
+Move flaky tests to a quarantine job that still runs but does not block merges. Review the quarantine weekly. Anything there for more than two weeks is fixed or removed.
+
+## Measure it
+
+Track the flake rate per test over time. What gets measured gets fixed.

@@ -1,0 +1,17 @@
+# TODO: review and replace placeholder copy.
+title: Performance testing
+summary: Find out how your system behaves under real-world load before your customers do.
+icon: gauge
+problem: |-
+  You are planning a launch, a marketing push or a big customer onboarding and have no reliable idea how the platform will cope.
+approach: |-
+  We model realistic traffic from your analytics, script scenarios with k6 or JMeter, and run load, stress and soak tests against a production-like environment. Results are analysed alongside your monitoring data to find the real bottlenecks.
+deliverables:
+  - Workload model and test scripts in your repository
+  - Load, stress and soak test results
+  - Bottleneck analysis with recommended fixes
+  - Optional performance budgets in CI
+outcomes:
+  - Confidence going into peak events
+  - Clear capacity limits and headroom
+order: 5
