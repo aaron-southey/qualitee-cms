@@ -7,23 +7,37 @@ export interface BusinessIdentity {
   icoNumber?: string | null;
 }
 
-/** Who the legal entity is: the registered company once incorporated, otherwise the sole trader. */
-export function legalEntity(s: BusinessIdentity): string {
-  return s.legalName?.trim() || `${s.ownerName}, trading as ${s.businessName}`;
+const set = (v?: string | null) => (v ?? '').trim();
+
+/** True once a registered company name and number are filled in. */
+export function isIncorporated(s: BusinessIdentity): boolean {
+  return Boolean(set(s.legalName) && set(s.companyRegNo));
 }
 
-/** UK disclosure line for the footer. Only states what is actually set. */
+/** Public-facing name of whoever operates the site: the company once incorporated, otherwise the brand. */
+export function operatorName(s: BusinessIdentity): string {
+  return isIncorporated(s) ? set(s.legalName) : s.businessName;
+}
+
+/**
+ * The data controller for the privacy policy. UK GDPR requires the controller to be identified, so until a
+ * company exists this has to be the individual behind the business.
+ */
+export function dataController(s: BusinessIdentity): string {
+  return isIncorporated(s) ? set(s.legalName) : `${s.ownerName}, who runs ${s.businessName}`;
+}
+
+/** Footer line. Only states what is actually set, and never shows the owner's name. */
 export function disclosureLine(s: BusinessIdentity, year: number): string {
   const parts: string[] = [];
-  if (s.legalName?.trim() && s.companyRegNo?.trim()) {
+  if (isIncorporated(s)) {
     parts.push(
-      `© ${year} ${s.legalName.trim()}. Registered in England and Wales, company no. ${s.companyRegNo.trim()}.`,
+      `© ${year} ${set(s.legalName)}. Registered in England and Wales, company no. ${set(s.companyRegNo)}.`,
     );
-    if (s.registeredAddress?.trim()) parts.push(`Registered office: ${s.registeredAddress.trim()}.`);
+    if (set(s.registeredAddress)) parts.push(`Registered office: ${set(s.registeredAddress)}.`);
   } else {
-    parts.push(`© ${year} ${s.businessName} is a trading name of ${s.ownerName}.`);
-    if (s.registeredAddress?.trim()) parts.push(`Business address: ${s.registeredAddress.trim()}.`);
+    parts.push(`© ${year} ${s.businessName}.`);
   }
-  if (s.icoNumber?.trim()) parts.push(`ICO registration: ${s.icoNumber.trim()}.`);
+  if (set(s.icoNumber)) parts.push(`ICO registration: ${set(s.icoNumber)}.`);
   return parts.join(' ');
 }

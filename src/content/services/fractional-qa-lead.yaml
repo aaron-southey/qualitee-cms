@@ -8,7 +8,7 @@ approach: |-
 deliverables:
   - Automation strategy, roadmap and engineering standards
   - Regular release-readiness reviews
-  - Mentoring and hands-on workshops (Playwright, Cypress, API testing, reviewing AI-generated tests)
+  - Mentoring and hands-on workshops on automation, API testing and reviewing AI-generated tests
   - Leadership reporting on quality and automation return on investment
   - Hiring support for your first QA roles
 outcomes:

@@ -23,6 +23,7 @@ export const MAIN_NAV: NavItem[] = [
 export const FOOTER_NAV: NavItem[] = [
   ...MAIN_NAV,
   { label: 'FAQ', href: '/faq' },
+  { label: 'Join the team', href: '/about#join' },
   { label: 'Contact', href: '/contact' },
 ];
 

@@ -1,7 +1,7 @@
 ---
 import LegalLayout from '../../layouts/LegalLayout.astro';
 import { getSettings } from '../../lib/content';
-import { legalEntity } from '../../lib/business';
+import { operatorName } from '../../lib/business';
 const s = await getSettings();
 ---
 
@@ -15,7 +15,7 @@ const s = await getSettings();
   </p>
   <h2>About these terms</h2>
   <p>
-    These terms apply to your use of this website, operated by {legalEntity(s)}
+    These terms apply to your use of this website, operated by {operatorName(s)}
     {s.companyRegNo && ` (company no. ${s.companyRegNo})`}. They do not cover consultancy services, which are
     governed by a separate written agreement.
   </p>

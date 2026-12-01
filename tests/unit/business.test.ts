@@ -1,30 +1,36 @@
 import { describe, expect, it } from 'vitest';
-import { disclosureLine, legalEntity } from '../../src/lib/business';
+import { dataController, disclosureLine, operatorName } from '../../src/lib/business';
 
-const soleTrader = { businessName: 'Qualitee', ownerName: 'Aaron Southey', legalName: '', companyRegNo: '' };
+const preCompany = { businessName: 'Qualitee', ownerName: 'Aaron Southey', legalName: '', companyRegNo: '' };
 
 describe('business identity', () => {
-  it('describes a sole trader trading name', () => {
-    expect(legalEntity(soleTrader)).toBe('Aaron Southey, trading as Qualitee');
-    expect(disclosureLine(soleTrader, 2026)).toBe('© 2026 Qualitee is a trading name of Aaron Southey.');
+  it('shows only the brand before incorporation', () => {
+    expect(disclosureLine(preCompany, 2026)).toBe('© 2026 Qualitee.');
+    expect(disclosureLine(preCompany, 2026)).not.toContain('Aaron');
+    expect(operatorName(preCompany)).toBe('Qualitee');
+  });
+
+  it('still identifies the data controller for UK GDPR', () => {
+    expect(dataController(preCompany)).toBe('Aaron Southey, who runs Qualitee');
   });
 
   it('switches to company details once incorporated', () => {
     const company = {
-      ...soleTrader,
+      ...preCompany,
       legalName: 'Qualitee Ltd',
       companyRegNo: '12345678',
-      registeredAddress: '1 High St, Leeds',
+      registeredAddress: '1 High St, Bristol',
       icoNumber: 'ZA123456',
     };
-    expect(legalEntity(company)).toBe('Qualitee Ltd');
+    expect(operatorName(company)).toBe('Qualitee Ltd');
+    expect(dataController(company)).toBe('Qualitee Ltd');
     expect(disclosureLine(company, 2026)).toBe(
-      '© 2026 Qualitee Ltd. Registered in England and Wales, company no. 12345678. Registered office: 1 High St, Leeds. ICO registration: ZA123456.',
+      '© 2026 Qualitee Ltd. Registered in England and Wales, company no. 12345678. Registered office: 1 High St, Bristol. ICO registration: ZA123456.',
     );
   });
 
   it('never prints empty placeholders', () => {
-    expect(disclosureLine({ ...soleTrader, icoNumber: null, registeredAddress: null }, 2026)).not.toMatch(
+    expect(disclosureLine({ ...preCompany, icoNumber: null, registeredAddress: null }, 2026)).not.toMatch(
       /undefined|null|: \./,
     );
   });

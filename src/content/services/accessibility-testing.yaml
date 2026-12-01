@@ -5,7 +5,7 @@ icon: eye
 problem: |-
   You need to meet WCAG 2.2 AA for customers, public-sector procurement or the European Accessibility Act (in force since June 2025), and automated scanners alone catch only part of the problem.
 approach: |-
-  Automated checks find the obvious issues quickly. A specialist then tests keyboard use, screen readers (NVDA, VoiceOver), zoom and reflow, and cognitive load on your key journeys. Findings are prioritised by user impact, with fixes your developers can act on.
+  Automated checks find the obvious issues quickly. A specialist then tests keyboard use, screen readers, zoom and reflow, and cognitive load on your key journeys. Findings are prioritised by user impact, with fixes your developers can act on.
 deliverables:
   - WCAG 2.2 AA audit report with severity ratings
   - Developer-ready remediation guidance

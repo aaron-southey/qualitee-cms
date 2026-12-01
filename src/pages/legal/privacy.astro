@@ -1,7 +1,7 @@
 ---
 import LegalLayout from '../../layouts/LegalLayout.astro';
 import { getSettings } from '../../lib/content';
-import { legalEntity } from '../../lib/business';
+import { dataController } from '../../lib/business';
 const s = await getSettings();
 ---
 
@@ -15,7 +15,7 @@ const s = await getSettings();
   </p>
   <h2>Who we are</h2>
   <p>
-    {legalEntity(s)} ("we", "us") is the controller of personal data collected through this website.
+    {dataController(s)} ("we", "us") is the controller of personal data collected through this website.
     {s.companyRegNo && ` We are registered in England and Wales (company no. ${s.companyRegNo}).`}
     {s.registeredAddress && ` Our address is ${s.registeredAddress}.`}
     {s.icoNumber &&

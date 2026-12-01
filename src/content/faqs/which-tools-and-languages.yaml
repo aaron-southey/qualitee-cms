@@ -1,5 +1,4 @@
-# TODO: review placeholder answer.
 question: Which tools and languages do you work with?
-answer: We work in your stack. Common choices include Playwright, Cypress, Appium, k6, axe-core, and TypeScript, Java, Python or C#, on GitHub Actions, GitLab CI or Azure DevOps.
+answer: We work in your stack, whatever the language, framework or CI/CD platform. We are tool-agnostic, recommend what suits your product and team, and avoid proprietary tooling that locks you in.
 category: Services
-order: 7
+order: 8

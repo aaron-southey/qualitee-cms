@@ -4,7 +4,7 @@ icon: gauge
 problem: |-
   You are planning a launch, a marketing push or a big client onboarding and have no reliable idea how the platform will cope.
 approach: |-
-  We run performance testing as a focused engagement: agree goals and risks, model realistic traffic from your analytics, script scenarios with tools such as k6 or JMeter, and run load, stress and soak tests against a production-like environment. Results are analysed alongside your monitoring data and turned into specific, prioritised engineering fixes.
+  We run performance testing as a focused engagement: agree goals and risks, model realistic traffic from your analytics, script realistic scenarios, and run load, stress and soak tests against a production-like environment. Results are analysed alongside your monitoring data and turned into specific, prioritised engineering fixes.
 deliverables:
   - Test strategy and workload model
   - Test scripts in your repository

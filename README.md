@@ -69,10 +69,13 @@ vercel.json                Security headers
   hides when its title is blank.
 - **Site settings** (email, optional phone, WhatsApp number in E.164 format such as `+447700900000`, office hours,
   LinkedIn, optional Cal.com link) drive the footer, contact page, WhatsApp button, legal pages and structured data.
-- **Business identity:** while you trade as a sole trader, leave the company fields blank and the footer and legal
-  pages say "Qualitee is a trading name of Aaron Southey". Once incorporated, fill in the registered company name,
-  company number and registered office, and the site switches to the company disclosure automatically.
-- Engagement-model prices and the AI tools list live in `src/pages/how-we-work.astro` and `src/pages/legal/ai-use.astro`.
+- **Business identity:** before incorporation, leave the company fields blank. The footer shows just "© Qualitee";
+  the privacy policy still names the owner as data controller, because UK GDPR requires it. Once incorporated, fill
+  in the registered company name, company number and registered office, and the footer, terms and privacy policy
+  switch to the company automatically.
+- **Hiring:** the About page has a "Join the team" section (linked from the footer) that opens an email to the
+  contact address.
+- Engagement-model prices live in `src/pages/how-we-work.astro`.
 
 ## Keystatic GitHub App setup
 

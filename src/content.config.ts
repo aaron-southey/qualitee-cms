@@ -65,7 +65,7 @@ const about = defineCollection({
       photo: image().nullish(),
       photoAlt: z.string(),
       summary: z.string(),
-      sectors: z.string(),
+      sectors: z.string().nullish().default(''),
       highlights: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
       credentials: z.array(z.string()),
       principles: z.array(z.object({ title: z.string(), body: z.string() })),

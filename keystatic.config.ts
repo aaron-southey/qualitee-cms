@@ -164,14 +164,13 @@ export default config({
           'Short founder summary',
           'One or two sentences, used in the founder section on the home page.',
         ),
-        sectors: required(
-          'Sector background',
-          'e.g. "Pensions software, insurance and payments, e-commerce fulfilment"',
-        ),
+        sectors: fields.text({
+          label: 'Sector background',
+          description: 'Optional. Shown under the photo when set. Leave blank to hide.',
+        }),
         highlights: fields.array(fields.object({ value: required('Value'), label: required('Label') }), {
           label: 'Track record highlights',
-          description:
-            "Results from the founder's previous roles. Keep them true and do not name employers without permission.",
+          description: 'Optional headline results. The section is hidden when this list is empty.',
           itemLabel: (p) => `${p.fields.value.value} ${p.fields.label.value}`,
         }),
         credentials: fields.array(required('Item'), {

@@ -4,12 +4,12 @@ icon: bot
 problem: |-
   Manual regression takes days, so releases slip or ship with risk. Existing automated suites are flaky, slow and trusted by nobody, so the team ignores red builds.
 approach: |-
-  We start with the journeys that matter most to your users and revenue, then architect a framework to fit your stack, typically Playwright or Cypress with TypeScript. Clear patterns such as Page Objects or Screenplay, typed test data and purpose-built data seeding keep tests readable and fast. AI agents draft page objects, API clients and test cases from your specs and code; a QA specialist reviews every test for meaningful assertions, stable selectors and sensible data handling before it is merged.
+  We start with the journeys that matter most to your users and revenue, then architect a framework that fits your stack and your team. Clean design patterns, well-structured test data and fast, isolated environments keep tests readable, reliable and quick. AI agents draft test code and cases from your specs and code; a QA specialist reviews every test for meaningful assertions, stability and sensible data handling before it is merged.
 deliverables:
   - Automation framework in your repository, following your conventions
   - Prioritised suite covering critical user journeys
-  - API tests for core flows such as payments, subscriptions and onboarding
-  - Test data seeding and a flaky-test triage process
+  - API tests for core flows such as payments, sign-up and onboarding
+  - Test data tooling and a flaky-test triage process
   - Documentation and a recorded walkthrough
 outcomes:
   - Regression feedback in minutes, not days
@@ -17,7 +17,7 @@ outcomes:
   - A suite your developers trust and contribute to
 faqs:
   - question: Which tools do you use?
-    answer: Whatever fits your stack. Most often Playwright or Cypress with TypeScript for web, Appium or Detox for mobile, and Playwright or a dedicated API client for services. We avoid proprietary tooling that locks you in.
+    answer: Whatever fits your stack and your team. We are tool-agnostic, favour open standards, and avoid proprietary tooling that locks you in.
   - question: Who owns the code?
     answer: You do. Everything lives in your repository from day one.
 order: 2
