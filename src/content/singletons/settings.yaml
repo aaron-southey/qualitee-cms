@@ -17,3 +17,7 @@ companyRegNo: ''
 registeredAddress: ''
 icoNumber: '' # TODO: pay the ICO data protection fee and add the number
 calUrl: '' # TODO: optional Cal.com booking link, e.g. https://cal.com/qualitee/intro
+# Setup mode: enquiries are saved but no emails are sent, and visitors see the message below. Switch off once
+# email (Resend) is configured. Setup mode also applies automatically while email is not configured.
+setupMode: true
+setupMessage: QUALITEE is still in its setup phase, so our automatic email replies are not switched on yet. Your details have been saved securely, and Aaron will reply to you personally by email, usually within two working days.

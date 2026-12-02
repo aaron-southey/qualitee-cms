@@ -30,3 +30,6 @@ playwright-report/
 blob-report/
 coverage/
 .lighthouseci/
+
+# Exported contact enquiries contain personal data
+enquiries*.csv

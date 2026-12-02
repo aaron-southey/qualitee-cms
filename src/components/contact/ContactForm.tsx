@@ -17,6 +17,8 @@ interface Props {
    */
   offers?: { title: string; slug: string; serviceSlug: string }[];
   responseTime: string;
+  /** Shown in the thank-you pop-up when the site is in setup mode (Site settings). */
+  setupMessage: string;
 }
 
 type Values = Required<Omit<ContactInput, 'consent'>> & { consent: boolean };
@@ -51,7 +53,7 @@ const inputClass =
 
 const NO_OFFERS: NonNullable<Props['offers']> = [];
 
-export default function ContactForm({ services, offers = NO_OFFERS, responseTime }: Props) {
+export default function ContactForm({ services, offers = NO_OFFERS, responseTime, setupMessage }: Props) {
   const uid = useId();
   const id = (f: string) => `${uid}-${f}`;
   const [values, setValues] = useState<Values>(EMPTY);
@@ -60,6 +62,11 @@ export default function ContactForm({ services, offers = NO_OFFERS, responseTime
   const [status, setStatus] = useState<Status>('idle');
   const [serverMessage, setServerMessage] = useState('');
   const [hydrated, setHydrated] = useState(false);
+  const [result, setResult] = useState<{ setupMode: boolean; copySent: boolean }>({
+    setupMode: false,
+    copySent: false,
+  });
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
   const turnstileRef = useRef<HTMLDivElement>(null);
@@ -129,6 +136,11 @@ export default function ContactForm({ services, offers = NO_OFFERS, responseTime
     document.head.appendChild(script);
   }, []);
 
+  // Setup mode: open the thank-you pop-up as a native modal dialog (focus trap, Escape and inert page built in).
+  useEffect(() => {
+    if (status === 'success' && result.setupMode && !dialogRef.current?.open) dialogRef.current?.showModal();
+  }, [status, result.setupMode]);
+
   const update =
     (field: ContactField) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       const value =
@@ -162,15 +174,17 @@ export default function ContactForm({ services, offers = NO_OFFERS, responseTime
     }
 
     setStatus('submitting');
-    const { error } = await actions.contact(values);
+    const { data, error } = await actions.contact(values);
     if (!error) {
+      setResult({ setupMode: Boolean(data?.setupMode), copySent: Boolean(data?.copySent) });
       setStatus('success');
       try {
         sessionStorage.removeItem(DRAFT_KEY);
       } catch {
         /* ignore */
       }
-      requestAnimationFrame(() => successRef.current?.focus());
+      // In setup mode the pop-up takes focus (see below); otherwise move focus to the confirmation.
+      if (!data?.setupMode) requestAnimationFrame(() => successRef.current?.focus());
       return;
     }
     setStatus('error');
@@ -189,19 +203,61 @@ export default function ContactForm({ services, offers = NO_OFFERS, responseTime
   }
 
   if (status === 'success') {
+    const first = values.name.split(/\s+/)[0];
     return (
-      <div
-        role="status"
-        className="rounded-2xl border border-success/40 bg-surface p-8"
-        data-testid="contact-success"
-      >
-        <h2 ref={successRef} tabIndex={-1} className="text-2xl font-semibold focus:outline-none">
-          Thanks, {values.name.split(/\s+/)[0]}. Your message is on its way.
-        </h2>
-        <p className="mt-3 text-muted">
-          {responseTime}. We have sent a copy to <strong className="text-text">{values.email}</strong>.
-        </p>
-      </div>
+      <>
+        <div
+          role="status"
+          className="rounded-2xl border border-success/40 bg-surface p-8"
+          data-testid="contact-success"
+        >
+          <h2 ref={successRef} tabIndex={-1} className="text-2xl font-semibold focus:outline-none">
+            {result.setupMode
+              ? `Thanks, ${first}. We have your details.`
+              : `Thanks, ${first}. Your message is on its way.`}
+          </h2>
+          <p className="mt-3 text-muted">
+            {result.setupMode ? (
+              setupMessage
+            ) : result.copySent ? (
+              <>
+                {responseTime}. We have sent a copy to <strong className="text-text">{values.email}</strong>.
+              </>
+            ) : (
+              `${responseTime}.`
+            )}
+          </p>
+        </div>
+        {result.setupMode && (
+          <dialog
+            ref={dialogRef}
+            aria-labelledby={id('setup-title')}
+            aria-describedby={id('setup-body')}
+            data-testid="setup-dialog"
+            onClose={() => successRef.current?.focus()}
+            className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl border border-border bg-surface p-0 text-text shadow-xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
+          >
+            <div className="p-6 md:p-8">
+              <p className="eyebrow">Setup mode</p>
+              <h2 id={id('setup-title')} className="mt-3 text-2xl font-semibold">
+                Thank you, {first}
+              </h2>
+              <p id={id('setup-body')} className="mt-4 text-muted">
+                {setupMessage}
+              </p>
+              <form method="dialog" className="mt-6">
+                <button
+                  type="submit"
+                  autoFocus
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-contrast transition-colors hover:bg-accent-hover"
+                >
+                  Got it
+                </button>
+              </form>
+            </div>
+          </dialog>
+        )}
+      </>
     );
   }
 

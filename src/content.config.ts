@@ -33,6 +33,12 @@ const settings = defineCollection({
     registeredAddress: z.string().nullish().default(''),
     icoNumber: z.string().nullish().default(''),
     calUrl: optionalUrl,
+    setupMode: z.boolean().default(false),
+    setupMessage: z
+      .string()
+      .default(
+        'We are still setting things up. Your details have been saved, and we will reply to you personally by email.',
+      ),
   }),
 });
 

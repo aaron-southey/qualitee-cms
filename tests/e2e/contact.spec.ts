@@ -89,12 +89,48 @@ test('shows a server error and keeps the form data', async ({ page }) => {
   await expect(page.getByLabel('How can we help?')).toHaveValue(/workshop on Playwright/);
 });
 
-test('happy path submits and shows success', async ({ page }) => {
+test('in setup mode, submitting saves the enquiry and shows a thank-you pop-up', async ({ page }) => {
+  // The site ships in setup mode (Site settings), so the real server takes this path.
+  await fillValid(page);
+  await page.getByRole('button', { name: 'Send message' }).click();
+  const dialog = page.getByRole('dialog', { name: /Thank you, Ada/ });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText(/setup/i);
+  const close = dialog.getByRole('button', { name: 'Got it' });
+  await expect(close).toBeFocused();
+  await close.click();
+  await expect(dialog).toBeHidden();
+  const success = page.getByTestId('contact-success');
+  await expect(success).toContainText('Thanks, Ada. We have your details.');
+  await expect(success).not.toContainText('sent a copy');
+  await expect(page.getByRole('heading', { name: /Thanks, Ada/ })).toBeFocused();
+});
+
+test('the setup pop-up closes with Escape', async ({ page }) => {
+  await fillValid(page);
+  await page.getByRole('button', { name: 'Send message' }).click();
+  const dialog = page.getByRole('dialog', { name: /Thank you, Ada/ });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('heading', { name: /Thanks, Ada/ })).toBeFocused();
+});
+
+test('outside setup mode, success confirms the emailed copy and shows no pop-up', async ({ page }) => {
+  // Astro serialises action results with devalue: this is { ok: true, setupMode: false, copySent: true }.
+  await page.route('**/_actions/contact**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json+devalue',
+      body: '[{"ok":1,"setupMode":2,"copySent":1},true,false]',
+    }),
+  );
   await fillValid(page);
   await page.getByRole('button', { name: 'Send message' }).click();
   const success = page.getByTestId('contact-success');
-  await expect(success).toContainText('Thanks, Ada');
+  await expect(success).toContainText('Thanks, Ada. Your message is on its way.');
   await expect(success).toContainText('ada@example.com');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /Thanks, Ada/ })).toBeFocused();
 });
 
