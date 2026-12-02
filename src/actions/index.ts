@@ -1,21 +1,41 @@
 import { ActionError, defineAction } from 'astro:actions';
-import { CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL, RESEND_API_KEY, TURNSTILE_SECRET_KEY } from 'astro:env/server';
+import {
+  CONTACT_FROM_EMAIL,
+  CONTACT_TO_EMAIL,
+  KV_REST_API_TOKEN,
+  KV_REST_API_URL,
+  RESEND_API_KEY,
+  TURNSTILE_SECRET_KEY,
+  UPSTASH_REDIS_REST_TOKEN,
+  UPSTASH_REDIS_REST_URL,
+} from 'astro:env/server';
 import { Resend } from 'resend';
 import { contactSchema, NOT_SURE } from '../lib/contact-schema';
 import { createRateLimiter } from '../lib/rate-limit';
 import { autoReplyEmail, enquiryEmail } from '../lib/email';
 import { verifyTurnstile } from '../lib/turnstile';
+import { checkLimits, enquiryRecord, resolveStore, storeEnquiry } from '../lib/enquiry-store';
 import { getServices, getSettings } from '../lib/content';
 import { SITE } from '../lib/site';
 
 const limiter = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
+
+/**
+ * What the form shows on success. setupMode: saved, no emails sent, show the setup pop-up.
+ * copySent: the visitor was emailed a copy of their message.
+ */
+export interface ContactResult {
+  ok: true;
+  setupMode: boolean;
+  copySent: boolean;
+}
 
 export const server = {
   contact: defineAction({
     input: contactSchema,
     handler: async (input, ctx) => {
       // Honeypot filled: pretend it worked so bots learn nothing.
-      if (input.website) return { ok: true };
+      if (input.website) return { ok: true, setupMode: false, copySent: false } satisfies ContactResult;
 
       let ip = 'unknown';
       try {
@@ -49,30 +69,70 @@ export const server = {
       }
 
       const settings = await getSettings();
+
+      // 1. Save the enquiry first, so it survives whatever happens with email.
+      const store = resolveStore({
+        UPSTASH_REDIS_REST_URL,
+        UPSTASH_REDIS_REST_TOKEN,
+        KV_REST_API_URL,
+        KV_REST_API_TOKEN,
+      });
+      if (store) {
+        // Durable abuse limits: hold across serverless instances, unlike the in-memory limiter above.
+        const limits = await checkLimits(ip, store);
+        if (!limits.ok && limits.reason === 'visitor') {
+          throw new ActionError({
+            code: 'TOO_MANY_REQUESTS',
+            message: 'Too many messages from your network. Please try again in 10 minutes.',
+          });
+        }
+        if (!limits.ok) {
+          console.error('[contact] Daily enquiry limit reached; possible automated abuse.');
+          throw new ActionError({
+            code: 'TOO_MANY_REQUESTS',
+            message:
+              'Sorry, we cannot accept more messages today. Please try again tomorrow or message us on LinkedIn.',
+          });
+        }
+      }
+      const stored = store ? await storeEnquiry(enquiryRecord(input), store) : false;
+      if (store && !stored) console.error('[contact] Could not save the enquiry to the enquiry store.');
+
       const enquiry = enquiryEmail(input);
+      const emailReady = Boolean(RESEND_API_KEY && CONTACT_TO_EMAIL && CONTACT_FROM_EMAIL);
+
+      // 2. Setup mode (switched on in Site settings, or email not configured yet): save only, send nothing.
+      if (settings.setupMode || !emailReady) {
+        if (stored) return { ok: true, setupMode: true, copySent: false } satisfies ContactResult;
+        if (import.meta.env.DEV) {
+          console.info(
+            '[contact] Setup mode, no enquiry store configured; would have saved:',
+            enquiry.subject,
+          );
+          return { ok: true, setupMode: true, copySent: false } satisfies ContactResult;
+        }
+        // Never tell someone their details were saved when they were not.
+        console.error(
+          '[contact] Setup mode and the enquiry was not saved; check the enquiry store settings.',
+        );
+        throw new ActionError({
+          code: 'INTERNAL_SERVER_ERROR',
+          message:
+            'Sorry, our contact form is not accepting messages just yet. Please message us on LinkedIn instead.',
+        });
+      }
+
+      // 3. Normal mode: email the enquiry to us and a copy to the visitor.
       const reply = autoReplyEmail(input, {
         businessName: settings.businessName,
         responseTime: settings.responseTime,
         siteUrl: SITE.url,
       });
-
-      if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
-        if (import.meta.env.DEV) {
-          console.info('[contact] Email not configured; would have sent:', enquiry.subject);
-          return { ok: true };
-        }
-        console.error('[contact] Missing RESEND_API_KEY, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL.');
-        throw new ActionError({
-          code: 'INTERNAL_SERVER_ERROR',
-          message: 'Our form is temporarily unavailable. Please email us instead.',
-        });
-      }
-
       const resend = new Resend(RESEND_API_KEY);
       const from = `${settings.businessName} <${CONTACT_FROM_EMAIL}>`;
       const sent = await resend.emails.send({
         from,
-        to: CONTACT_TO_EMAIL,
+        to: CONTACT_TO_EMAIL!,
         replyTo: input.email,
         subject: enquiry.subject,
         text: enquiry.text,
@@ -80,6 +140,8 @@ export const server = {
       });
       if (sent.error) {
         console.error('[contact] Resend error:', sent.error.name);
+        // Saved already, so the visitor's message is not lost; we just could not email it.
+        if (stored) return { ok: true, setupMode: false, copySent: false } satisfies ContactResult;
         throw new ActionError({
           code: 'INTERNAL_SERVER_ERROR',
           message: 'Sorry, your message could not be sent. Please try again or email us directly.',
@@ -97,7 +159,7 @@ export const server = {
       });
       if (auto.error) console.warn('[contact] Auto-reply failed:', auto.error.name);
 
-      return { ok: true };
+      return { ok: true, setupMode: false, copySent: !auto.error } satisfies ContactResult;
     },
   }),
 };

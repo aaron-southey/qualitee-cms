@@ -24,7 +24,7 @@ cp .env.example .env   # optional: everything works without keys locally
 npm run dev            # http://localhost:4321, admin at http://localhost:4321/keystatic
 ```
 
-Without `RESEND_API_KEY` the contact form logs the enquiry to the terminal instead of emailing. Without Turnstile keys
+Without `RESEND_API_KEY` or an enquiry store, the contact form runs in setup mode and logs the enquiry to the terminal. Without Turnstile keys
 the spam check is skipped.
 
 | Script             | What it does                                                      |
@@ -123,6 +123,50 @@ Production uses GitHub storage, so editors need a GitHub App.
 Each enquiry sends two emails: one to you with **reply-to set to the sender**, and a branded auto-reply to the sender.
 If the auto-reply fails, the enquiry still counts as delivered.
 
+## Contact enquiries: storage and setup mode
+
+Every contact-form enquiry is saved to an Upstash Redis database before anything else happens, so none are lost
+while email is being set up, or if an email ever fails. Each one is kept for 12 months, in line with the
+privacy policy, and then deleted automatically.
+
+**Setup mode** (Keystatic → Site settings → Setup mode) is for before email works. While it is on, or
+while the Resend variables are missing, the form saves the enquiry, sends no emails and shows the visitor a
+thank-you pop-up with the **Setup mode message**. If an enquiry cannot be saved, the visitor sees an error rather
+than a false confirmation. Switch setup mode off once Resend is configured: enquiries are then emailed to you
+and still saved as a backup.
+
+**Set up storage (about five minutes):**
+
+1. Vercel → your project → **Storage** → **Create** → **Upstash for Redis** (Marketplace). Choose the free plan
+   and an **EU region** (for example Ireland or Frankfurt; the privacy policy says EU).
+2. Connect it to the project for **Production** (and Preview if you want). Vercel adds `KV_REST_API_URL` and
+   `KV_REST_API_TOKEN` automatically.
+3. Redeploy, submit a test enquiry on the live site, and check it appears.
+
+**Security:**
+
+- Enquiries are personal data. Anyone with the database token can read them all, so treat `KV_REST_API_TOKEN`
+  like a password: never paste it into chat, tickets or the repository, and rotate it in Upstash (Settings →
+  Reset password) if it may have leaked. The website only uses it on the server.
+- Connect the database to **Production only**. If you want enquiries from Vercel preview deployments, give them
+  a separate database, so test data never mixes with real enquiries.
+- Abuse limits live in the database: 5 submissions per visitor per 10 minutes (by a keyed one-way hash of the
+  IP address, never the raw address) and 50 enquiries a day site-wide. A logged "Daily enquiry limit reached"
+  error means someone is probably scripting the form.
+- Set up **Cloudflare Turnstile** (below) before launch. Without it, only the honeypot and these limits stand
+  between a bot and the form.
+- Stay on Upstash's free plan unless you need more: if an attack ever reaches its limits, requests stop rather
+  than running up a bill.
+- Exported CSVs neutralise spreadsheet formulas, but still contain personal data: delete them when done.
+
+**Read enquiries:**
+
+- In the browser: Upstash console → your database → **Data Browser**, search `enquiry:*`. Keys are dated, so
+  they sort oldest first.
+- As a spreadsheet: copy `KV_REST_API_URL` and `KV_REST_API_TOKEN` into `.env` (Vercel → Storage → the database
+  → `.env.local` tab), then run `npm run enquiries > enquiries.csv`. The file holds personal data; it is
+  git-ignored, so keep it that way and delete it when done.
+
 ## Cloudflare Turnstile setup
 
 1. Cloudflare dashboard → Turnstile → Add widget. Add your production domain (and any Vercel preview domain you test
@@ -166,7 +210,8 @@ memory, so it resets when a serverless instance is recycled; it is a speed bump,
 - [ ] Testimonials, client logos and case studies: only add them with the client's written permission
 - [ ] Privacy policy, terms and AI use statement reviewed by a qualified adviser
 - [ ] Production domain set in `astro.config.mjs` and `src/lib/site.ts`; `GITHUB_REPO` set in `keystatic.config.ts`
-- [ ] Resend domain verified (SPF, DKIM, DMARC) and all env vars set in Vercel
+- [ ] Upstash for Redis connected in an EU region; a test enquiry appears in the Data Browser
+- [ ] Resend domain verified (SPF, DKIM, DMARC) and all env vars set in Vercel; then switch off setup mode
 - [ ] Turnstile widget created for the production domain; keys set in Vercel
 - [ ] Keystatic GitHub App installed; sign in at `/keystatic` on the live site and save a test edit
 - [ ] Send a real enquiry: you receive it, reply-to is the sender, the auto-reply arrives and is not in spam

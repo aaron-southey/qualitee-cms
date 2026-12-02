@@ -52,7 +52,13 @@ const offers = [
       <h2 id="form-title" class="sr-only">
         Send us a message
       </h2>
-      <ContactForm client:load services={options} offers={offers} responseTime={settings.responseTime} />
+      <ContactForm
+        client:load
+        services={options}
+        offers={offers}
+        responseTime={settings.responseTime}
+        setupMessage={settings.setupMessage}
+      />
       <noscript>
         <p class="mt-4 rounded-xl border border-border p-4">
           The form needs JavaScript. Please email{' '}
@@ -113,9 +119,11 @@ const offers = [
             </li>
           )}
         </ul>
-        <div class="mt-8 border-t border-border pt-6">
-          <WhatsAppLink variant="inline" />
-        </div>
+        {settings.whatsappNumber && (
+          <div class="mt-8 border-t border-border pt-6">
+            <WhatsAppLink variant="inline" />
+          </div>
+        )}
       </div>
     </aside>
   </div>

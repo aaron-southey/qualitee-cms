@@ -17,7 +17,14 @@ const settings = defineCollection({
     legalName: z.string().nullish().default(''),
     email: z.email(),
     phone: z.string().nullish().default(''),
-    whatsappNumber: z.string().regex(E164_REGEX, 'WhatsApp number must be E.164, e.g. +447700900000'),
+    // Optional: every WhatsApp link is hidden while this is blank.
+    whatsappNumber: z
+      .union([
+        z.string().regex(E164_REGEX, 'WhatsApp number must be E.164, e.g. +447700900000'),
+        z.literal(''),
+      ])
+      .nullish()
+      .default(''),
     whatsappPrefill: z.string(),
     officeHours: z.string(),
     responseTime: z.string(),
@@ -26,6 +33,12 @@ const settings = defineCollection({
     registeredAddress: z.string().nullish().default(''),
     icoNumber: z.string().nullish().default(''),
     calUrl: optionalUrl,
+    setupMode: z.boolean().default(false),
+    setupMessage: z
+      .string()
+      .default(
+        'We are still setting things up. Your details have been saved, and we will reply to you personally by email.',
+      ),
   }),
 });
 

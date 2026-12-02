@@ -8,11 +8,13 @@ interface Props {
 }
 const { variant = 'inline' } = Astro.props;
 const s = await getSettings();
-const href = whatsappUrl(s.whatsappNumber, s.whatsappPrefill);
+// Renders nothing until a WhatsApp number is set in Site settings.
+const enabled = Boolean(s.whatsappNumber);
+const href = enabled ? whatsappUrl(s.whatsappNumber!, s.whatsappPrefill) : '';
 const label = `Chat with us on WhatsApp (opens in a new tab). ${s.officeHours}`;
 ---
 
-{variant === 'floating' && (
+{enabled && variant === 'floating' && (
   <aside
     aria-label="Quick contact"
     class="no-print fixed right-4 bottom-4 z-40 flex items-center gap-3 md:right-6 md:bottom-6"
@@ -35,7 +37,7 @@ const label = `Chat with us on WhatsApp (opens in a new tab). ${s.officeHours}`;
     </a>
   </aside>
 )}
-{variant !== 'floating' && (
+{enabled && variant !== 'floating' && (
   <div class="no-print" data-whatsapp={variant}>
     <a
       href={href}

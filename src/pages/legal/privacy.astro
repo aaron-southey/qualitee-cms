@@ -10,9 +10,6 @@ const s = await getSettings();
   description="How QUALITEE collects, uses and protects personal data under UK GDPR."
   updated="1 December 2026"
 >
-  <p>
-    <strong>TODO: have this policy reviewed by a qualified adviser before launch.</strong>
-  </p>
   <h2>Who we are</h2>
   <p>
     {dataController(s)} ("we", "us") is the controller of personal data collected through this website.
@@ -30,25 +27,30 @@ const s = await getSettings();
     number, the service you are interested in, your timeline and your message. We use this to reply to your
     enquiry and, if you become a client, to manage our relationship. Our lawful basis is legitimate interests
     (responding to enquiries) and, where relevant, steps taken at your request before entering into a
-    contract.
+    contract. We keep a secure copy of each enquiry in our enquiry database, so that no message is lost if an
+    email fails to arrive.
   </p>
   <h3>Spam protection</h3>
   <p>
     The form is protected by Cloudflare Turnstile, which processes technical information such as your IP
-    address and browser characteristics to check you are not a bot. We also temporarily process your IP
-    address in memory to limit repeated submissions. Our lawful basis is legitimate interests (keeping our
-    services secure).
+    address and browser characteristics to check you are not a bot. To limit repeated submissions we also keep
+    a one-way, scrambled form of your IP address (never the address itself) for 10 minutes, after which it is
+    deleted automatically. Our lawful basis is legitimate interests (keeping our services secure).
   </p>
   <h3>Analytics</h3>
   <p>
     We use Vercel Web Analytics and Speed Insights to understand how the site is used and how fast it loads.
     These tools are cookieless and do not identify individual visitors; data is aggregated.
   </p>
-  <h3>WhatsApp</h3>
-  <p>
-    If you contact us through WhatsApp, your messages are processed by WhatsApp (Meta) under its own privacy
-    policy and we will use them only to reply to you.
-  </p>
+  {s.whatsappNumber && (
+    <>
+      <h3>WhatsApp</h3>
+      <p>
+        If you contact us through WhatsApp, your messages are processed by WhatsApp (Meta) under its own
+        privacy policy and we will use them only to reply to you.
+      </p>
+    </>
+  )}
   <h2>Who we share data with</h2>
   <p>We use the following processors, under contracts that require them to protect your data:</p>
   <ul>
@@ -59,11 +61,13 @@ const s = await getSettings();
       <strong>Resend</strong> delivers the emails generated when you submit the contact form.
     </li>
     <li>
-      <strong>Cloudflare, Inc.</strong> provides Turnstile spam protection.
+      <strong>Upstash, Inc.</strong> stores the enquiries you submit through the contact form, in its EU
+      region.
     </li>
     <li>
-      TODO: your email provider (for example Google Workspace or Microsoft 365), where enquiries are stored.
+      <strong>Cloudflare, Inc.</strong> provides Turnstile spam protection.
     </li>
+    <li>Our business email provider, where enquiries and our replies are stored.</li>
   </ul>
   <p>
     Some of these providers process data outside the UK, including in the USA. Where they do, transfers are

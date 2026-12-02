@@ -4,7 +4,9 @@ ownerName: Aaron Southey
 legalName: ''
 email: hello@qualitee.co # TODO: confirm address
 phone: ''
-whatsappNumber: '+447700900000' # TODO: real WhatsApp number, E.164 format
+# WhatsApp is hidden site-wide while this is blank. Use a business number (e.g. WhatsApp Business on a second
+# number), not a personal mobile, in E.164 format such as +447700900000.
+whatsappNumber: ''
 whatsappPrefill: "Hi QUALITEE, I'd like to talk about testing for our product."
 officeHours: 'Mon–Fri, 9am–5:30pm UK time'
 responseTime: 'We reply within 1 working day'
@@ -15,3 +17,7 @@ companyRegNo: ''
 registeredAddress: ''
 icoNumber: '' # TODO: pay the ICO data protection fee and add the number
 calUrl: '' # TODO: optional Cal.com booking link, e.g. https://cal.com/qualitee/intro
+# Setup mode: enquiries are saved but no emails are sent, and visitors see the message below. Switch off once
+# email (Resend) is configured. Setup mode also applies automatically while email is not configured.
+setupMode: true
+setupMessage: QUALITEE is still in its setup phase, so our automatic email replies are not switched on yet. Your details have been saved securely, and Aaron will reply to you personally by email, usually within two working days.

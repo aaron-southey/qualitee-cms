@@ -46,10 +46,11 @@ export default config({
         }),
         whatsappNumber: fields.text({
           label: 'WhatsApp number',
-          description: 'E.164 format, e.g. +447700900000',
+          description:
+            'Optional. Leave blank to hide WhatsApp everywhere. Use a business number, not a personal one, in E.164 format, e.g. +447700900000',
           validation: {
-            isRequired: true,
-            pattern: { regex: /^\+[1-9]\d{6,14}$/, message: 'Use E.164 format, e.g. +447700900000' },
+            isRequired: false,
+            pattern: { regex: /^(\+[1-9]\d{6,14})?$/, message: 'Use E.164 format, e.g. +447700900000' },
           },
         }),
         whatsappPrefill: required('WhatsApp prefill message'),
@@ -74,6 +75,18 @@ export default config({
         calUrl: fields.url({
           label: 'Cal.com booking URL',
           description: 'Optional. Leave blank to hide "Book a call".',
+        }),
+        setupMode: fields.checkbox({
+          label: 'Setup mode',
+          description:
+            'Contact-form enquiries are saved but no emails are sent, and visitors see the setup message. Switch off once email is configured. Setup mode also applies automatically while email is not configured.',
+          defaultValue: true,
+        }),
+        setupMessage: fields.text({
+          label: 'Setup mode message',
+          description: 'Shown in the thank-you pop-up after someone submits the contact form in setup mode.',
+          multiline: true,
+          validation: { isRequired: true },
         }),
       },
     }),

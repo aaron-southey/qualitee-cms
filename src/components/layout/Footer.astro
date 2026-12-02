@@ -54,9 +54,11 @@ const nav = FOOTER_NAV.filter((i) => showCaseStudies || i.href !== '/case-studie
         )}
         <li>{settings.responseTime}</li>
       </ul>
-      <div class="mt-4">
-        <WhatsAppLink variant="footer" />
-      </div>
+      {settings.whatsappNumber && (
+        <div class="mt-4">
+          <WhatsAppLink variant="footer" />
+        </div>
+      )}
       {settings.socials.length > 0 && (
         <ul class="mt-4 flex gap-4">
           {settings.socials.map((s) => (
