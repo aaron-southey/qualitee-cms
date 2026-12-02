@@ -113,9 +113,11 @@ const offers = [
             </li>
           )}
         </ul>
-        <div class="mt-8 border-t border-border pt-6">
-          <WhatsAppLink variant="inline" />
-        </div>
+        {settings.whatsappNumber && (
+          <div class="mt-8 border-t border-border pt-6">
+            <WhatsAppLink variant="inline" />
+          </div>
+        )}
       </div>
     </aside>
   </div>

@@ -46,10 +46,11 @@ export default config({
         }),
         whatsappNumber: fields.text({
           label: 'WhatsApp number',
-          description: 'E.164 format, e.g. +447700900000',
+          description:
+            'Optional. Leave blank to hide WhatsApp everywhere. Use a business number, not a personal one, in E.164 format, e.g. +447700900000',
           validation: {
-            isRequired: true,
-            pattern: { regex: /^\+[1-9]\d{6,14}$/, message: 'Use E.164 format, e.g. +447700900000' },
+            isRequired: false,
+            pattern: { regex: /^(\+[1-9]\d{6,14})?$/, message: 'Use E.164 format, e.g. +447700900000' },
           },
         }),
         whatsappPrefill: required('WhatsApp prefill message'),

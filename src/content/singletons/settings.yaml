@@ -4,7 +4,9 @@ ownerName: Aaron Southey
 legalName: ''
 email: hello@qualitee.co # TODO: confirm address
 phone: ''
-whatsappNumber: '+447700900000' # TODO: real WhatsApp number, E.164 format
+# WhatsApp is hidden site-wide while this is blank. Use a business number (e.g. WhatsApp Business on a second
+# number), not a personal mobile, in E.164 format such as +447700900000.
+whatsappNumber: ''
 whatsappPrefill: "Hi QUALITEE, I'd like to talk about testing for our product."
 officeHours: 'Mon–Fri, 9am–5:30pm UK time'
 responseTime: 'We reply within 1 working day'
