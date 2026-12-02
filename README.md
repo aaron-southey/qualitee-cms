@@ -143,6 +143,22 @@ and still saved as a backup.
    `KV_REST_API_TOKEN` automatically.
 3. Redeploy, submit a test enquiry on the live site, and check it appears.
 
+**Security:**
+
+- Enquiries are personal data. Anyone with the database token can read them all, so treat `KV_REST_API_TOKEN`
+  like a password: never paste it into chat, tickets or the repository, and rotate it in Upstash (Settings →
+  Reset password) if it may have leaked. The website only uses it on the server.
+- Connect the database to **Production only**. If you want enquiries from Vercel preview deployments, give them
+  a separate database, so test data never mixes with real enquiries.
+- Abuse limits live in the database: 5 submissions per visitor per 10 minutes (by a keyed one-way hash of the
+  IP address, never the raw address) and 50 enquiries a day site-wide. A logged "Daily enquiry limit reached"
+  error means someone is probably scripting the form.
+- Set up **Cloudflare Turnstile** (below) before launch. Without it, only the honeypot and these limits stand
+  between a bot and the form.
+- Stay on Upstash's free plan unless you need more: if an attack ever reaches its limits, requests stop rather
+  than running up a bill.
+- Exported CSVs neutralise spreadsheet formulas, but still contain personal data: delete them when done.
+
 **Read enquiries:**
 
 - In the browser: Upstash console → your database → **Data Browser**, search `enquiry:*`. Keys are dated, so

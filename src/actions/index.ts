@@ -14,7 +14,7 @@ import { contactSchema, NOT_SURE } from '../lib/contact-schema';
 import { createRateLimiter } from '../lib/rate-limit';
 import { autoReplyEmail, enquiryEmail } from '../lib/email';
 import { verifyTurnstile } from '../lib/turnstile';
-import { enquiryRecord, resolveStore, storeEnquiry } from '../lib/enquiry-store';
+import { checkLimits, enquiryRecord, resolveStore, storeEnquiry } from '../lib/enquiry-store';
 import { getServices, getSettings } from '../lib/content';
 import { SITE } from '../lib/site';
 
@@ -77,6 +77,24 @@ export const server = {
         KV_REST_API_URL,
         KV_REST_API_TOKEN,
       });
+      if (store) {
+        // Durable abuse limits: hold across serverless instances, unlike the in-memory limiter above.
+        const limits = await checkLimits(ip, store);
+        if (!limits.ok && limits.reason === 'visitor') {
+          throw new ActionError({
+            code: 'TOO_MANY_REQUESTS',
+            message: 'Too many messages from your network. Please try again in 10 minutes.',
+          });
+        }
+        if (!limits.ok) {
+          console.error('[contact] Daily enquiry limit reached; possible automated abuse.');
+          throw new ActionError({
+            code: 'TOO_MANY_REQUESTS',
+            message:
+              'Sorry, we cannot accept more messages today. Please try again tomorrow or message us on LinkedIn.',
+          });
+        }
+      }
       const stored = store ? await storeEnquiry(enquiryRecord(input), store) : false;
       if (store && !stored) console.error('[contact] Could not save the enquiry to the enquiry store.');
 

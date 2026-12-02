@@ -1,10 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  checkLimits,
   ENQUIRY_TTL_SECONDS,
+  LIMITS,
   enquiryKey,
   enquiryRecord,
   resolveStore,
   storeEnquiry,
+  visitorHash,
 } from '../../src/lib/enquiry-store';
 import { contactSchema } from '../../src/lib/contact-schema';
 
@@ -86,5 +89,52 @@ describe('enquiry store', () => {
     await expect(storeEnquiry(record, config, vi.fn().mockRejectedValue(new Error('offline')))).resolves.toBe(
       false,
     );
+  });
+
+  it('never stores a raw IP address: visitors are a keyed one-way hash', async () => {
+    const a = await visitorHash('203.0.113.7', 'token-a');
+    expect(a).toMatch(/^[0-9a-f]{32}$/);
+    expect(a).not.toContain('203');
+    expect(await visitorHash('203.0.113.7', 'token-a')).toBe(a);
+    expect(await visitorHash('203.0.113.7', 'token-b')).not.toBe(a);
+  });
+
+  const pipeline = (visitor: number, day: number) =>
+    vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([{ result: visitor }, { result: 1 }, { result: day }, { result: 1 }]), {
+        status: 200,
+      }),
+    );
+
+  it('counts each submission per visitor and per day in one pipelined request', async () => {
+    const fetchMock = pipeline(1, 1);
+    await expect(checkLimits('203.0.113.7', config, now, fetchMock)).resolves.toEqual({ ok: true });
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe(`${config.url}/pipeline`);
+    const commands = JSON.parse(init.body);
+    expect(commands[0][0]).toBe('INCR');
+    expect(commands[0][1]).toMatch(/^ratelimit:visitor:[0-9a-f]{32}$/);
+    expect(commands[1]).toEqual(['EXPIRE', commands[0][1], LIMITS.perVisitor.windowSeconds, 'NX']);
+    expect(commands[2]).toEqual(['INCR', 'ratelimit:day:2026-12-02']);
+    expect(init.body).not.toContain('203.0.113.7');
+  });
+
+  it('blocks a visitor over the limit, and everyone once the daily cap is reached', async () => {
+    const max = LIMITS.perVisitor.max;
+    await expect(checkLimits('ip', config, now, pipeline(max, 1))).resolves.toEqual({ ok: true });
+    await expect(checkLimits('ip', config, now, pipeline(max + 1, 1))).resolves.toEqual({
+      ok: false,
+      reason: 'visitor',
+    });
+    await expect(checkLimits('ip', config, now, pipeline(1, LIMITS.perDay + 1))).resolves.toEqual({
+      ok: false,
+      reason: 'daily',
+    });
+  });
+
+  it('allows the submission when the store is unreachable (saving then fails and is reported)', async () => {
+    await expect(
+      checkLimits('ip', config, now, vi.fn().mockRejectedValue(new Error('offline'))),
+    ).resolves.toEqual({ ok: true });
   });
 });

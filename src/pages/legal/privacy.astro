@@ -33,9 +33,9 @@ const s = await getSettings();
   <h3>Spam protection</h3>
   <p>
     The form is protected by Cloudflare Turnstile, which processes technical information such as your IP
-    address and browser characteristics to check you are not a bot. We also temporarily process your IP
-    address in memory to limit repeated submissions. Our lawful basis is legitimate interests (keeping our
-    services secure).
+    address and browser characteristics to check you are not a bot. To limit repeated submissions we also keep
+    a one-way, scrambled form of your IP address (never the address itself) for 10 minutes, after which it is
+    deleted automatically. Our lawful basis is legitimate interests (keeping our services secure).
   </p>
   <h3>Analytics</h3>
   <p>

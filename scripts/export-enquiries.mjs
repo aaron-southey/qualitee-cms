@@ -44,10 +44,11 @@ for (let i = 0; i < keys.length; i += 100) {
 }
 
 const columns = ['receivedAt', 'name', 'email', 'company', 'phone', 'service', 'timeline', 'message', 'id'];
-// Quote every cell, and neutralise spreadsheet formulas (=, +, -, @) typed into the form.
+// Quote every cell, and neutralise spreadsheet formulas typed into the form: a cell starting with =, +, -, @,
+// a tab or a carriage return is prefixed with ' so Excel and Sheets treat it as text (OWASP CSV injection).
 const cell = (v) => {
   const s = String(v ?? '');
-  return `"${(/^[=+\-@]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
+  return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
 };
 const lines = [columns.join(','), ...records.map((r) => columns.map((c) => cell(r[c])).join(','))];
 process.stdout.write(`${lines.join('\n')}\n`);
