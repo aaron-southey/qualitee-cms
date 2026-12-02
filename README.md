@@ -131,8 +131,10 @@ privacy policy, and then deleted automatically.
 
 **Setup mode** (Keystatic → Site settings → Setup mode) is for before email works. While it is on, or
 while the Resend variables are missing, the form saves the enquiry, sends no emails and shows the visitor a
-thank-you pop-up with the **Setup mode message**. If an enquiry cannot be saved, the visitor sees an error rather
-than a false confirmation. Switch setup mode off once Resend is configured: enquiries are then emailed to you
+thank-you pop-up with the **Setup mode message**. If an enquiry cannot be saved (for example before
+the store is connected), the visitor sees a thank-you pop-up that says honestly their message was not sent and
+points them to LinkedIn and email, with their message kept in the form to copy across. It never claims to have
+saved something it did not. Switch setup mode off once Resend is configured: enquiries are then emailed to you
 and still saved as a backup.
 
 **Set up storage (about five minutes):**
