@@ -75,11 +75,18 @@ test('services index shows the fixed-price offers', async ({ page }) => {
 
 test('pricing lists the engagement ladder with explicit scope', async ({ page }) => {
   await page.goto('/pricing');
-  await expect(page.locator('[data-engagements] article')).toHaveCount(5);
+  await expect(page.locator('[data-engagements] article')).toHaveCount(6);
   const healthCheck = page.locator('#qa-health-check');
   await expect(healthCheck).toContainText('Fixed price from');
   await healthCheck.getByText('Scope, assumptions and exclusions').click();
   await expect(healthCheck.getByText('Not included')).toBeVisible();
+  const transformation = page.locator('#quality-transformation');
+  await expect(transformation).toContainText('Contact us for pricing');
+  await expect(transformation).toContainText('6–12 months');
+  await expect(transformation.getByRole('link', { name: /Ask about this/ })).toHaveAttribute(
+    'href',
+    '/contact?engagement=quality-transformation',
+  );
   // The customer journey links each step to the engagement that delivers it.
   await expect(page.locator('[data-journey] li')).toHaveCount(5);
   await page.locator('[data-journey]').getByRole('link', { name: 'Automation pilot' }).click();
