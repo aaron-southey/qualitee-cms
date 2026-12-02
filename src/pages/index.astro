@@ -51,8 +51,10 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
     <div class="container-site relative grid gap-10 py-12 md:gap-12 md:py-28 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-7">
         <p class="eyebrow reveal">{home.hero.eyebrow}</p>
-        <h1 class="reveal mt-4 text-4xl font-semibold sm:text-5xl lg:text-6xl">{home.hero.headline}</h1>
-        <p class="reveal mt-6 max-w-xl text-lg text-muted md:text-xl">{home.hero.subheadline}</p>
+        <!-- No reveal animation on the headline and subheadline: they are the largest contentful paint, and
+             fading them in from transparent delays it on slower devices. -->
+        <h1 class="mt-4 text-4xl font-semibold sm:text-5xl lg:text-6xl">{home.hero.headline}</h1>
+        <p class="mt-6 max-w-xl text-lg text-muted md:text-xl">{home.hero.subheadline}</p>
         <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button href={PRIMARY_CTA.href} size="lg" class="w-full sm:w-auto">
             {home.hero.primaryCta}
