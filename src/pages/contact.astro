@@ -58,6 +58,8 @@ const offers = [
         offers={offers}
         responseTime={settings.responseTime}
         setupMessage={settings.setupMessage}
+        linkedinUrl={settings.socials.find((x) => x.platform.toLowerCase() === 'linkedin')?.url}
+        email={settings.email}
       />
       <noscript>
         <p class="mt-4 rounded-xl border border-border p-4">

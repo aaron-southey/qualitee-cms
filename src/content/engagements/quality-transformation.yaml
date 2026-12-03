@@ -1,0 +1,30 @@
+# The top of the ladder: everything, end to end. Deliberately "contact us": it is always scoped from a paid health
+# check, then priced as phased milestones, so a large, open-ended commitment is never quoted blind.
+title: Full quality transformation
+stage: End-to-end transformation
+price: Contact us for pricing
+duration: Typically 6–12 months, in phases
+effort: Usually 2–4 days a week, led personally by Aaron
+summary: We take on the whole job. From assessment and strategy to automation across every layer, CI/CD, performance and governed AI, then embedding it all in your team so it keeps working after we step back.
+deliverables:
+  - 'Weeks 1–2: full assessment, baseline measures and a costed transformation roadmap'
+  - 'Months 1–3: automation architecture, critical journeys automated at the right layers, and quality gates in your CI/CD pipeline'
+  - 'Months 3–6: coverage scaled across products and teams, with performance testing on key services and AI-assisted test generation and maintenance under review'
+  - 'Months 6–12: test strategy, standards and governance embedded, and your engineers coached to own the suite'
+  - Monthly outcome reports against your baseline, and a quarterly review with leadership
+  - Documentation, training and a planned handover, with optional ongoing support afterwards
+assumptions:
+  - Starts with a QA health check, which sets the scope and the price
+  - Priced as phased, fixed-price milestones, each with its own deliverables and sign-off, invoiced per phase
+  - You can stop at the end of any phase and keep everything built so far
+  - An executive sponsor, a named engineering lead and access to the environments, pipelines and people each phase needs
+  - Timescales depend on the size of your estate and how quickly your team can take part; the roadmap sets them in writing
+exclusions:
+  - Building or running test environments and infrastructure
+  - Manual regression testing as an ongoing service
+  - Fixing defects found in your product
+  - Out-of-hours or on-call support
+  - Hiring or managing your staff, though we can help you define roles and interview
+nextStep: After handover, most teams keep a light monthly retainer for reviews, coaching and new initiatives.
+highlight: false
+order: 5

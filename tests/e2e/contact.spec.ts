@@ -122,7 +122,7 @@ test('outside setup mode, success confirms the emailed copy and shows no pop-up'
     route.fulfill({
       status: 200,
       contentType: 'application/json+devalue',
-      body: '[{"ok":1,"setupMode":2,"copySent":1},true,false]',
+      body: '[{"ok":1,"setupMode":2,"copySent":1,"saved":1},true,false]',
     }),
   );
   await fillValid(page);
@@ -132,6 +132,35 @@ test('outside setup mode, success confirms the emailed copy and shows no pop-up'
   await expect(success).toContainText('ada@example.com');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /Thanks, Ada/ })).toBeFocused();
+});
+
+test('in setup mode with nowhere to save, a pop-up points to LinkedIn and the form keeps the message', async ({
+  page,
+}) => {
+  // { ok: true, setupMode: true, copySent: false, saved: false }, as sent before the enquiry store is connected.
+  await page.route('**/_actions/contact**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json+devalue',
+      body: '[{"ok":1,"setupMode":1,"copySent":2,"saved":2},true,false]',
+    }),
+  );
+  await fillValid(page);
+  await page.getByRole('button', { name: 'Send message' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Thank you, Ada' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('has not been sent');
+  await expect(dialog.getByRole('link', { name: /Message us on LinkedIn/ })).toHaveAttribute(
+    'href',
+    /linkedin\.com/,
+  );
+  await expect(page.getByTestId('contact-error')).toHaveCount(0);
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByLabel('How can we help?')).toHaveValue(
+    'We would like a workshop on Playwright for our team.',
+  );
+  await expect(page.getByTestId('contact-success')).toHaveCount(0);
 });
 
 test('server rejects invalid input even if the client is bypassed', async ({ request }) => {

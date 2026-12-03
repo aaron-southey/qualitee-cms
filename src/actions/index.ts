@@ -23,11 +23,14 @@ const limiter = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
 /**
  * What the form shows on success. setupMode: saved, no emails sent, show the setup pop-up.
  * copySent: the visitor was emailed a copy of their message.
+ * saved: false only in setup mode when the enquiry could not be kept (no enquiry store connected yet, or it
+ * failed). The form then shows a pop-up pointing to other ways to get in touch, rather than an error.
  */
 export interface ContactResult {
   ok: true;
   setupMode: boolean;
   copySent: boolean;
+  saved: boolean;
 }
 
 export const server = {
@@ -35,7 +38,8 @@ export const server = {
     input: contactSchema,
     handler: async (input, ctx) => {
       // Honeypot filled: pretend it worked so bots learn nothing.
-      if (input.website) return { ok: true, setupMode: false, copySent: false } satisfies ContactResult;
+      if (input.website)
+        return { ok: true, setupMode: false, copySent: false, saved: true } satisfies ContactResult;
 
       let ip = 'unknown';
       try {
@@ -103,23 +107,23 @@ export const server = {
 
       // 2. Setup mode (switched on in Site settings, or email not configured yet): save only, send nothing.
       if (settings.setupMode || !emailReady) {
-        if (stored) return { ok: true, setupMode: true, copySent: false } satisfies ContactResult;
+        if (stored)
+          return { ok: true, setupMode: true, copySent: false, saved: true } satisfies ContactResult;
         if (import.meta.env.DEV) {
           console.info(
             '[contact] Setup mode, no enquiry store configured; would have saved:',
             enquiry.subject,
           );
-          return { ok: true, setupMode: true, copySent: false } satisfies ContactResult;
+          return { ok: true, setupMode: true, copySent: false, saved: true } satisfies ContactResult;
         }
-        // Never tell someone their details were saved when they were not.
+        // Never tell someone their details were saved when they were not: the form says so, kindly, and
+        // points them to LinkedIn and email instead.
         console.error(
-          '[contact] Setup mode and the enquiry was not saved; check the enquiry store settings.',
+          store
+            ? '[contact] Setup mode and the enquiry could not be saved; check the enquiry store.'
+            : '[contact] Setup mode and no enquiry store is connected; the enquiry was not kept.',
         );
-        throw new ActionError({
-          code: 'INTERNAL_SERVER_ERROR',
-          message:
-            'Sorry, our contact form is not accepting messages just yet. Please message us on LinkedIn instead.',
-        });
+        return { ok: true, setupMode: true, copySent: false, saved: false } satisfies ContactResult;
       }
 
       // 3. Normal mode: email the enquiry to us and a copy to the visitor.
@@ -141,7 +145,8 @@ export const server = {
       if (sent.error) {
         console.error('[contact] Resend error:', sent.error.name);
         // Saved already, so the visitor's message is not lost; we just could not email it.
-        if (stored) return { ok: true, setupMode: false, copySent: false } satisfies ContactResult;
+        if (stored)
+          return { ok: true, setupMode: false, copySent: false, saved: true } satisfies ContactResult;
         throw new ActionError({
           code: 'INTERNAL_SERVER_ERROR',
           message: 'Sorry, your message could not be sent. Please try again or email us directly.',
@@ -159,7 +164,7 @@ export const server = {
       });
       if (auto.error) console.warn('[contact] Auto-reply failed:', auto.error.name);
 
-      return { ok: true, setupMode: false, copySent: !auto.error } satisfies ContactResult;
+      return { ok: true, setupMode: false, copySent: !auto.error, saved: true } satisfies ContactResult;
     },
   }),
 };

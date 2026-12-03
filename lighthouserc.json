@@ -8,7 +8,7 @@
         "http://localhost/insights/reviewing-ai-generated-tests/index.html",
         "http://localhost/contact/index.html"
       ],
-      "numberOfRuns": 3,
+      "numberOfRuns": 5,
       "settings": {
         "chromeFlags": "--no-sandbox --headless=new"
       }
