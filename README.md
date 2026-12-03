@@ -16,7 +16,7 @@ only the Keystatic admin and the contact form action run on the server.
 
 ## Local setup
 
-Requires **Node.js 22.23.4 or later** (Node 24 LTS recommended).
+Requires **Node.js 24** (the version CI and Vercel use; `package.json` pins `24.x` so Vercel never jumps to a new major on its own).
 
 ```sh
 npm install
