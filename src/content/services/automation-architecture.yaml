@@ -1,5 +1,5 @@
 title: Automation architecture and implementation
-summary: We own your test automation transformation end to end, from architecture and the right test at the right layer to CI/CD quality gates and a suite your team trusts.
+summary: Test automation designed, built and owned end to end, with the right checks at the right layer and quality gates in your CI/CD.
 icon: workflow
 problem: |-
   Manual regression takes days, so releases slip or ship with risk. Existing automated suites are flaky, slow and trusted by nobody, most of the checks sit in slow UI tests, and pipelines report results that developers have learned to ignore.

@@ -13,8 +13,6 @@ import TestimonialCard from '../components/cards/TestimonialCard.astro';
 import ProcessSteps from '../components/sections/ProcessSteps.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import TrackRecord from '../components/sections/TrackRecord.astro';
-import AiWorkflows from '../components/sections/AiWorkflows.astro';
-import LifecycleGrid from '../components/sections/LifecycleGrid.astro';
 import { Picture } from 'astro:assets';
 import {
   getAbout,
@@ -100,7 +98,7 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
     id="services"
     eyebrow="Services"
     title="We own the automation transformation, not just the scripts"
-    intro="Strategy, architecture, implementation and leadership from one accountable team. Every engagement pairs AI speed with expert review."
+    intro="Strategy, architecture, delivery and leadership from one accountable team."
   >
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {services.map((s) => (
@@ -109,21 +107,23 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
         </li>
       ))}
     </ul>
-  </Section>
-
-  <Section
-    id="lifecycle"
-    tone="muted"
-    eyebrow="Technical depth"
-    title="Across the whole testing lifecycle"
-    intro="The right check at the right layer. Most of the value sits below the UI, where tests are faster, cheaper and more reliable."
-  >
-    <LifecycleGrid items={approach.lifecycle} />
+    {approach.lifecycle.length > 0 && (
+      <div class="mt-10 flex flex-col gap-3 md:flex-row md:items-baseline md:gap-6">
+        <p class="shrink-0 text-sm font-semibold">Across every layer</p>
+        <ul class="flex flex-wrap gap-2" aria-label="Testing we cover">
+          {approach.lifecycle.map((l) => (
+            <li class="rounded-full border border-border bg-surface px-3 py-1 text-sm text-muted">
+              {l.title}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
   </Section>
 
   <Section
     id="how-it-works"
-    tone="default"
+    tone="muted"
     eyebrow="How it works"
     title={home.howItWorks.title}
     intro={home.howItWorks.intro}
@@ -151,20 +151,9 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
         </li>
       ))}
     </ol>
-    {approach.workflows.length > 0 && (
-      <div class="mt-14">
-        <h3 class="text-2xl font-semibold">What that looks like in practice</h3>
-        <p class="mt-2 max-w-2xl text-muted">
-          Four of the AI-assisted workflows we run, and the control that keeps each one honest.
-        </p>
-        <div class="mt-6">
-          <AiWorkflows workflows={approach.workflows.slice(0, 4)} headingLevel="h4" />
-        </div>
-      </div>
-    )}
     <p class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-8">
       <a href="/how-we-work#ai-workflows" class="font-semibold text-primary underline underline-offset-4">
-        See every AI workflow we run
+        See the AI workflows we run
       </a>
       <a href="/how-we-work#ai-governance" class="font-semibold text-primary underline underline-offset-4">
         Read our AI governance model
@@ -173,7 +162,7 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
   </Section>
 
   <!-- Founder: the person accountable for every deliverable -->
-  <Section id="founder" tone="muted" eyebrow="Who you'll work with" title={`Led by ${about.founderName}`}>
+  <Section id="founder" tone="default" eyebrow="Who you'll work with" title={`Led by ${about.founderName}`}>
     <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-start lg:col-span-5 lg:flex-col">
         {about.photo && (
@@ -214,26 +203,6 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
       )}
     </div>
   </Section>
-
-  <!-- Founding client offer (shown while building a track record) -->
-  {home.foundingOffer?.title && (
-    <section aria-labelledby="founding-title" class="py-16 md:py-20">
-      <div class="container-site">
-        <div class="flex flex-col gap-6 rounded-3xl border border-accent/40 bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-12">
-          <div class="max-w-2xl">
-            <p class="eyebrow">Now booking</p>
-            <h2 id="founding-title" class="mt-3 text-3xl font-semibold">
-              {home.foundingOffer.title}
-            </h2>
-            <p class="mt-4 text-lg text-muted">{home.foundingOffer.body}</p>
-          </div>
-          <Button href={`${PRIMARY_CTA.href}`} size="lg" class="shrink-0">
-            {home.foundingOffer.button}
-          </Button>
-        </div>
-      </div>
-    </section>
-  )}
 
   <!-- Proof: only rendered once real, consented testimonials or client logos exist -->
   {(testimonials.length > 0 || home.logos.length > 0) && (
@@ -280,9 +249,10 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
 
   <Section
     id="process"
+    tone="muted"
     eyebrow="How engagements work"
-    title="A clear path from first call to ongoing optimisation"
-    intro="Fixed-price steps that each earn the next, with the outcome measured at every stage."
+    title="Start small, prove it, then scale"
+    intro="Fixed-price steps. Each one earns the next."
   >
     <ProcessSteps steps={journey} />
     <p class="mt-8">
@@ -290,10 +260,23 @@ const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy)
         See pricing, scope and what's included
       </a>
     </p>
+    <!-- Founding client offer (shown while building a track record) -->
+    {home.foundingOffer?.title && (
+      <div class="mt-12 flex flex-col gap-6 rounded-3xl border border-accent/40 bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-10">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Now booking</p>
+          <h3 class="mt-3 text-2xl font-semibold md:text-3xl">{home.foundingOffer.title}</h3>
+          <p class="mt-3 text-muted md:text-lg">{home.foundingOffer.body}</p>
+        </div>
+        <Button href={PRIMARY_CTA.href} size="lg" class="shrink-0">
+          {home.foundingOffer.button}
+        </Button>
+      </div>
+    )}
   </Section>
 
   {posts.length > 0 && (
-    <Section id="insights" tone="muted" eyebrow="Insights" title="Latest thinking">
+    <Section id="insights" eyebrow="Insights" title="Latest thinking">
       <ul class="grid gap-6 md:grid-cols-3">
         {posts.slice(0, 3).map((p) => (
           <li>

@@ -1,5 +1,5 @@
 title: AI-led test automation
-summary: Specific, governed AI workflows across your automation lifecycle, from scenario design and test generation to failure triage and maintenance, run for you or set up for your team.
+summary: Governed AI workflows that design, generate, triage and maintain your tests at speed, with an engineer reviewing every change.
 icon: sparkles
 problem: |-
   Your teams are experimenting with AI for testing, but the results are inconsistent: lots of generated tests, little confidence in them, rising maintenance, and no clear rules about what the AI can see.

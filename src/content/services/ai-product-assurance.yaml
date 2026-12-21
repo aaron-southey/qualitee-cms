@@ -1,5 +1,5 @@
 title: AI product assurance
-summary: Evaluation and assurance for products built on AI, so your AI features stay accurate, safe and predictable as models and prompts change.
+summary: Evaluation and guardrails for features built on AI, so they stay accurate and safe as models and prompts change.
 icon: brain-circuit
 problem: |-
   You have shipped, or are about to ship, features built on large language models. Outputs vary from run to run, a prompt or model change can quietly break things, and traditional tests do not tell you whether the answers are any good.
