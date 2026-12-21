@@ -15,8 +15,13 @@ proofPoints:
     label: to reply to every enquiry
 stack:
   - Playwright
+  - Cypress
+  - Jest
+  - k6
   - TypeScript
   - Python
+  - GitHub Actions
+  - Azure DevOps
 valueProps:
   - title: One accountable engineer
     body: The person who scopes the work does the work. No bench of junior script writers.

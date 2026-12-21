@@ -22,7 +22,7 @@ outcomes:
   - A suite your developers trust, run and contribute to
 faqs:
   - question: Which tools do you use?
-    answer: Whatever fits your stack and your team. We are tool-agnostic, favour open standards and open-source frameworks, and avoid proprietary tooling that locks you in.
+    answer: Usually Playwright or Cypress for UI, Jest for unit tests and k6 for load, in TypeScript or Python, wired into GitHub Actions or Azure DevOps. We build custom frameworks where your product needs one, and avoid proprietary tooling that locks you in.
   - question: Who owns the code?
     answer: You do. Everything lives in your repository from day one.
   - question: Do you just write the tests, or the whole thing?

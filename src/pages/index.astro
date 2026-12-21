@@ -144,8 +144,8 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
   >
     {home.stack.length > 0 && (
       <p slot="aside" class="mt-8 text-[0.9375rem] text-muted">
-        <span class="block font-semibold text-text">{home.stack.join(', ')}</span>
-        and the CI/CD platform you already use.
+        <span class="block font-semibold text-text">Tools we work in</span>
+        {home.stack.join(', ')}, plus custom frameworks built from scratch when off-the-shelf tools don't fit.
       </p>
     )}
     <ul class="grid gap-x-10 md:grid-cols-2" data-home-services>
@@ -172,9 +172,9 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
             src={about.photo}
             alt={about.photoAlt}
             formats={['avif', 'webp']}
-            widths={[320, 640]}
-            sizes="(min-width: 1024px) 22rem, 16rem"
-            class="aspect-[4/5] w-64 rounded-lg object-cover lg:w-full lg:max-w-[22rem]"
+            widths={[256, 400]}
+            sizes="16rem"
+            class="aspect-square w-56 rounded-lg object-cover lg:w-64"
             loading="lazy"
           />
         )}
