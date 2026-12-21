@@ -11,12 +11,12 @@ interface Props {
 const { eyebrow, title, intro, crumbs } = Astro.props;
 ---
 
-<header class="border-b border-border bg-surface-2">
-  <div class="container-site py-10 md:py-20">
+<header class="border-b border-border">
+  <div class="container-site pt-8 pb-12 md:pt-12 md:pb-20">
     {crumbs && crumbs.length > 1 && <Breadcrumbs crumbs={crumbs} />}
-    {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
-    <h1 class="reveal max-w-3xl text-4xl font-semibold md:text-5xl">{title}</h1>
-    {intro && <p class="mt-5 max-w-2xl text-lg text-muted">{intro}</p>}
+    {eyebrow && <p class="eyebrow mt-8 mb-3 md:mt-12">{eyebrow}</p>}
+    <h1 class:list={['max-w-4xl text-4xl font-bold md:text-6xl', !eyebrow && 'mt-8 md:mt-12']}>{title}</h1>
+    {intro && <p class="mt-6 max-w-2xl text-lg text-muted md:text-xl">{intro}</p>}
     <slot />
   </div>
 </header>

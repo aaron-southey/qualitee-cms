@@ -5,7 +5,7 @@ stage: Implementation
 price: Fixed price from £6,500
 duration: 3–4 weeks
 effort: About 10 consultant days
-summary: Proof that AI-led automation works on your product. We architect the framework, automate your most critical journeys at the right layers, and run them in your pipeline, with before-and-after measures.
+summary: Proof on your own product, with a framework and your critical journeys running in your pipeline.
 deliverables:
   - Automation framework in your repository, following your conventions
   - Up to five critical user journeys automated, with supporting API tests

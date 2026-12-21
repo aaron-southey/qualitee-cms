@@ -4,7 +4,7 @@ import satori from 'satori';
 import sharp from 'sharp';
 
 const fontDir = (pkg: string) => join(process.cwd(), 'node_modules', '@fontsource', pkg, 'files');
-let fonts: { name: string; data: Buffer; weight: 400 | 600; style: 'normal' }[] | undefined;
+let fonts: { name: string; data: Buffer; weight: 400 | 600 | 700; style: 'normal' }[] | undefined;
 const loadFonts = () =>
   (fonts ??= [
     {
@@ -14,15 +14,21 @@ const loadFonts = () =>
       style: 'normal',
     },
     {
-      name: 'Inter',
-      data: readFileSync(join(fontDir('inter'), 'inter-latin-400-normal.woff')),
+      name: 'Schibsted Grotesk',
+      data: readFileSync(join(fontDir('schibsted-grotesk'), 'schibsted-grotesk-latin-400-normal.woff')),
       weight: 400,
       style: 'normal',
     },
     {
-      name: 'Inter',
-      data: readFileSync(join(fontDir('inter'), 'inter-latin-600-normal.woff')),
+      name: 'Schibsted Grotesk',
+      data: readFileSync(join(fontDir('schibsted-grotesk'), 'schibsted-grotesk-latin-600-normal.woff')),
       weight: 600,
+      style: 'normal',
+    },
+    {
+      name: 'Schibsted Grotesk',
+      data: readFileSync(join(fontDir('schibsted-grotesk'), 'schibsted-grotesk-latin-700-normal.woff')),
+      weight: 700,
       style: 'normal',
     },
   ]);
@@ -52,7 +58,7 @@ export async function renderOgImage({
       padding: '72px 80px',
       background: '#0f2a33',
       color: '#f3f7f6',
-      fontFamily: 'Inter',
+      fontFamily: 'Schibsted Grotesk',
     },
     [
       h('div', { display: 'flex', alignItems: 'center', gap: 18 }, [
@@ -89,9 +95,7 @@ export async function renderOgImage({
                 {
                   fontSize: 26,
                   fontWeight: 600,
-                  color: '#f4a066',
-                  textTransform: 'uppercase',
-                  letterSpacing: 2,
+                  color: '#6cc9c6',
                 },
                 eyebrow,
               ),
@@ -100,11 +104,12 @@ export async function renderOgImage({
         h(
           'div',
           {
-            fontFamily: 'Fraunces',
+            fontFamily: 'Schibsted Grotesk',
             fontSize: title.length > 60 ? 56 : 68,
-            fontWeight: 600,
+            fontWeight: 700,
+            letterSpacing: -1.5,
             lineHeight: 1.1,
-            maxWidth: 1000,
+            maxWidth: 900,
           },
           title,
         ),
@@ -112,7 +117,7 @@ export async function renderOgImage({
       h(
         'div',
         { display: 'flex', width: '100%', justifyContent: 'space-between', fontSize: 26, color: '#b9cbcc' },
-        [h('div', {}, 'AI speed. Quality to a tee.'), h('div', {}, 'Quality engineering consultancy · UK')],
+        [h('div', {}, 'AI speed. Quality to a tee.'), h('div', {}, 'qualitee.co')],
       ),
     ],
   );

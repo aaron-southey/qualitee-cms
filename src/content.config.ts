@@ -53,7 +53,7 @@ const home = defineCollection({
       secondaryCta: z.string(),
     }),
     proofPoints: z.array(z.object({ value: z.string(), label: z.string() })),
-    valueProps: z.array(z.object({ title: z.string(), body: z.string(), icon: z.enum(ICON_NAMES) })),
+    stack: z.array(z.string()).default([]),
     howItWorks: z.object({
       title: z.string(),
       intro: z.string(),

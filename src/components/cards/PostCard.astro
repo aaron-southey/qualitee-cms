@@ -10,7 +10,7 @@ const { post, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
 ---
 
-<article class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface">
+<article class="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface">
   {post.data.cover && (
     <Picture
       src={post.data.cover}

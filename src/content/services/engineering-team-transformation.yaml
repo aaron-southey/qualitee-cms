@@ -1,10 +1,10 @@
 title: Engineering team transformation
-summary: Help your teams own quality, from upskilling testers into automation to embedding shift-left practices across engineering.
+summary: Help your teams own quality, from upskilling testers into automation to embedding shift-left practice across engineering.
 icon: graduation-cap
 problem: |-
-  Quality sits with a handful of testers at the end of the line. Developers see testing as someone else's job, testers want to grow into automation, and every release depends on a bottleneck.
+  Quality sits with a few testers at the end of the line. Developers see it as someone else's job.
 approach: |-
-  We work alongside your teams to change how quality happens. That means coaching testers into confident automation engineers, helping developers write meaningful tests, bringing quality into refinement and design, and setting standards everyone can follow. Coaching is hands-on and uses your own codebase, so the habits stick after we leave.
+  We work alongside your teams, coaching testers into automation engineers, helping developers write meaningful tests and bringing quality into refinement and design. Coaching is hands-on, on your own codebase, so the habits last.
 deliverables:
   - Skills assessment and tailored development plan
   - Hands-on coaching and workshops on your own codebase

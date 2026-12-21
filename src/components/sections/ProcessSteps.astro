@@ -6,32 +6,39 @@ interface Props {
     /** The engagement that delivers this step, shown with its price and linked to the pricing page. */
     engagement?: { id: string; title: string; price: string };
   }[];
+  /** Titles and prices only, for summary contexts such as the home page. */
+  compact?: boolean;
 }
-const { steps } = Astro.props;
+const { steps, compact = false } = Astro.props;
 ---
 
-<!-- A compact numbered list on phones; cards side by side from tablet up. -->
-<ol class="grid gap-3 md:grid-cols-5 md:gap-6" data-journey>
+<!-- A real sequence, so it is numbered: a vertical list on phones, a timeline from tablet up. -->
+<ol class="grid gap-0 md:grid-cols-5 md:gap-6" data-journey>
   {steps.map((s, i) => (
-    <li class="flex gap-4 rounded-2xl border border-border bg-surface p-4 md:flex-col md:gap-0 md:p-5">
-      <span class="font-heading text-lg font-semibold text-accent md:text-sm">
-        {String(i + 1).padStart(2, '0')}
-      </span>
+    <li
+      class:list={[
+        'relative flex gap-4 border-l-2 border-border pl-5 last:pb-0 md:flex-col md:gap-0 md:border-t-2 md:border-l-0 md:pt-5 md:pb-0 md:pl-0',
+        compact ? 'pb-6' : 'pb-8',
+      ]}
+    >
+      <span
+        class="absolute top-0 -left-[0.4375rem] size-3 rounded-full border-2 border-accent bg-bg md:-top-[0.4375rem] md:left-0"
+        aria-hidden="true"
+      ></span>
       <div class="flex flex-1 flex-col">
-        <h3 class="text-base font-semibold md:mt-2 md:text-lg">{s.title}</h3>
-        <p class="mt-1 text-sm text-muted md:mt-2">{s.body}</p>
-        {s.engagement && (
-          <div class="mt-3 md:mt-auto md:pt-4">
-            <p class="border-t border-border pt-3 text-sm">
-              <a
-                href={`/pricing#${s.engagement.id}`}
-                class="font-semibold text-primary underline-offset-4 hover:underline"
-              >
-                {s.engagement.title}
-              </a>
-              <span class="block text-muted">{s.engagement.price}</span>
-            </p>
-          </div>
+        <p class="text-sm font-semibold text-accent">Step {i + 1}</p>
+        <h3 class="mt-1 text-lg font-semibold">{s.title}</h3>
+        {!compact && <p class="mt-1.5 text-[0.9375rem] text-muted">{s.body}</p>}
+        {s.engagement && !(compact && steps[i - 1]?.engagement?.id === s.engagement.id) && (
+          <p class:list={['text-sm', compact ? 'mt-1' : 'mt-3 md:mt-auto md:pt-4']}>
+            <a
+              href={`/pricing#${s.engagement.id}`}
+              class="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              {s.engagement.title}
+            </a>
+            <span class="block text-muted">{s.engagement.price}</span>
+          </p>
         )}
       </div>
     </li>

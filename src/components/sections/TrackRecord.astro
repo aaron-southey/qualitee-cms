@@ -6,11 +6,11 @@ interface Props {
 const { items, class: className } = Astro.props;
 ---
 
-<dl class:list={['grid gap-4 sm:grid-cols-3', className]}>
+<dl class:list={['grid gap-6 sm:grid-cols-3', className]}>
   {items.map((h) => (
-    <div class="flex flex-col rounded-2xl border border-border bg-surface p-5">
+    <div class="flex flex-col border-l-2 border-accent pl-4">
       <dt class="mt-1 text-sm text-muted">{h.label}</dt>
-      <dd class="order-first font-heading text-3xl font-semibold text-primary">{h.value}</dd>
+      <dd class="order-first text-3xl font-bold">{h.value}</dd>
     </div>
   ))}
 </dl>

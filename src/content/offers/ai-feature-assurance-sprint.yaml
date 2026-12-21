@@ -1,6 +1,6 @@
 title: AI feature assurance sprint
 trigger: We are shipping an AI feature and cannot prove it is safe or accurate.
-summary: A focused sprint to put evaluation and guardrails around one AI-powered feature, so you can release it with evidence and keep it reliable as prompts and models change.
+summary: Evaluation and guardrails around one AI feature, so you can release it with evidence.
 includes:
   - Evaluation dataset from your real use cases
   - Automated checks for accuracy, grounding and safety

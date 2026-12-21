@@ -3,7 +3,7 @@ stage: Discovery
 price: Free
 duration: 30 minutes
 effort: ''
-summary: A focused conversation with Aaron about your product, your release process and what is getting in the way. You leave with an honest view of where you are and whether we can help.
+summary: An honest conversation about your releases, what's slowing them down and whether we can help.
 deliverables:
   - A senior quality engineer's view of your biggest testing and release risks
   - A recommended next step, even if that is not working with us

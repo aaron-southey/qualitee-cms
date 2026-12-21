@@ -1,4 +1,4 @@
 question: Which tools and languages do you work with?
-answer: We work in your stack, whatever the language, framework or CI/CD platform. We are tool-agnostic, recommend what suits your product and team, and avoid proprietary tooling that locks you in.
+answer: Most often Playwright, Cypress, Jest and k6, in TypeScript or Python, running in GitHub Actions or Azure DevOps. Where nothing off the shelf fits, we build a custom framework. We work in your existing stack where we can, and avoid proprietary tooling that locks you in.
 category: Services
 order: 8

@@ -1,6 +1,4 @@
 ---
-import Check from '@lucide/astro/icons/check';
-import Clock from '@lucide/astro/icons/clock';
 import type { CollectionEntry } from 'astro:content';
 import Button from '../ui/Button.astro';
 import ScopeDetails from '../ui/ScopeDetails.astro';
@@ -28,38 +26,24 @@ const {
 <article
   id={engagement.id}
   class:list={[
-    'flex h-full scroll-mt-24 flex-col rounded-2xl border bg-surface p-6',
-    highlight ? 'border-accent/60' : 'border-border',
+    'flex h-full scroll-mt-24 flex-col rounded-lg border bg-surface p-6 md:p-7',
+    highlight ? 'border-text shadow-[inset_0_3px_0_var(--accent)]' : 'border-border',
   ]}
 >
-  <p class="eyebrow">{highlight ? `${stage} · Best place to start` : stage}</p>
-  <h3 class="mt-2 text-2xl font-semibold">{title}</h3>
-  <p class="mt-2 text-lg font-semibold text-primary">{price}</p>
-  <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-    <span class="inline-flex items-center gap-1">
-      <Clock size={14} aria-hidden="true" />
-      {duration}
-    </span>
-    {effort && <span>{effort}</span>}
+  <p class="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
+    <span class="font-semibold text-primary">{stage}</span>
+    {highlight && <span class="font-semibold text-accent">Best place to start</span>}
   </p>
-  <p class="mt-4 text-muted">{summary}</p>
-  {deliverables.length > 0 && (
-    <>
-      <p class="mt-5 text-sm font-semibold">What you get</p>
-      <ul class="mt-2 space-y-2 text-sm">
-        {deliverables.map((d) => (
-          <li class="flex gap-2">
-            <Check size={16} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-            {d}
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
-  <ScopeDetails assumptions={assumptions} exclusions={exclusions} />
-  <div class="mt-auto pt-6">
-    {nextStep && <p class="border-t border-border pt-4 text-sm text-muted">{nextStep}</p>}
-    <div class="mt-4">
+  <h3 class="mt-2 text-2xl font-bold">{title}</h3>
+  <p class="mt-4 text-lg font-semibold">{price}</p>
+  <p class="mt-0.5 text-sm text-muted">
+    {duration}
+    {effort && <span class="block">{effort}</span>}
+  </p>
+  <p class="mt-4 text-[0.9375rem] text-muted">{summary}</p>
+  <div class="mt-auto pt-2">
+    <ScopeDetails includes={deliverables} assumptions={assumptions} exclusions={exclusions} note={nextStep} />
+    <div class="mt-5">
       {engagement.id === 'discovery-call' ? (
         <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
       ) : (

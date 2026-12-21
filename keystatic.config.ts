@@ -97,7 +97,7 @@ export default config({
       schema: {
         hero: fields.object(
           {
-            eyebrow: required('Eyebrow'),
+            eyebrow: required('Audience line', 'Short line above the headline saying who this is for.'),
             headline: required('Headline'),
             subheadline: multiline('Subheadline'),
             primaryCta: required('Primary button'),
@@ -107,12 +107,15 @@ export default config({
         ),
         proofPoints: fields.array(fields.object({ value: required('Value'), label: required('Label') }), {
           label: 'Proof points',
+          description:
+            'Four short commitments under the hero buttons: a bold value, then the rest of the sentence.',
           itemLabel: (p) => `${p.fields.value.value} ${p.fields.label.value}`,
         }),
-        valueProps: fields.array(
-          fields.object({ title: required('Title'), body: multiline('Body'), icon: iconField }),
-          { label: 'Value propositions', itemLabel: (p) => p.fields.title.value },
-        ),
+        stack: fields.array(fields.text({ label: 'Tool or language' }), {
+          label: 'Tools and languages',
+          description: 'Shown beside the services list on the home page.',
+          itemLabel: (p) => p.value,
+        }),
         howItWorks: fields.object(
           {
             title: required('Title'),
@@ -133,7 +136,11 @@ export default config({
               { label: 'Steps', itemLabel: (p) => p.fields.title.value },
             ),
           },
-          { label: 'How AI + expert oversight works' },
+          {
+            label: 'How AI + expert oversight works',
+            description:
+              'The hero review panel shows the title, intro and step titles only, so make each step title make sense on its own.',
+          },
         ),
         foundingOffer: fields.object(
           {

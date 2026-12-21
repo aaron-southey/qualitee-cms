@@ -3,7 +3,7 @@ export const SITE = {
   url: 'https://qualitee.co',
   tagline: 'AI speed. Quality to a tee.',
   description:
-    'AI-led quality engineering and test automation consultancy in the UK. We design, build and run automation across API, UI, integration and performance testing, with governed AI workflows and senior engineering oversight.',
+    'UK test automation and quality engineering consultancy. Playwright, Cypress and k6 automation across API, UI and performance testing, built into your CI/CD, with AI speed and senior engineer review.',
   locale: 'en_GB',
 } as const;
 

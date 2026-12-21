@@ -1,16 +1,14 @@
 title: Automation architecture and implementation
-summary: We own your test automation transformation end to end, from architecture and the right test at the right layer to CI/CD quality gates and a suite your team trusts.
+summary: Test automation designed, built and owned end to end, with the right checks at the right layer and quality gates in your CI/CD.
 icon: workflow
 problem: |-
-  Manual regression takes days, so releases slip or ship with risk. Existing automated suites are flaky, slow and trusted by nobody, most of the checks sit in slow UI tests, and pipelines report results that developers have learned to ignore.
+  Manual regression takes days, and existing suites are flaky, slow and untrusted. Most checks sit in slow UI tests.
 
-  Buying more test scripts does not fix this. The problem is architecture, test design and how testing fits into delivery.
+  More scripts will not fix this: the problem is architecture, test design and how testing fits into delivery.
 approach: |-
-  We take ownership of the whole transformation, not just the scripts. First we design the architecture: which risks are covered at which layer (unit, API, integration, UI and end to end), how test data and environments work, and how the suite runs in your pipeline. Most checks move down to fast, stable API and integration tests, with a small set of critical journeys tested through the UI.
+  Architecture comes first: risks covered at each layer (unit, API, integration, UI and end to end), test data, environments and pipeline integration. Most checks move down to fast, stable API and integration tests; few critical journeys stay in the UI.
 
-  Then we build it into delivery: fast checks on every change, broader regression on a schedule and before release, parallel runs to keep feedback short, and clear reporting where your team already works. AI agents draft API clients, journey tests and test data; a senior engineer reviews every test, and each new test must prove it can fail before it is merged.
-
-  Most clients start with a fixed-price automation pilot on their most critical journeys, then scale through a monthly retainer.
+  Then we build it into delivery: fast checks on every change, scheduled and pre-release regression, and parallel runs. AI agents draft API clients, journey tests and test data. A senior engineer reviews every test, and each new test must prove it can fail before merge. Most clients start with a fixed-price pilot, then a monthly retainer.
 deliverables:
   - Automation architecture and test strategy across every layer
   - Framework in your repository, following your conventions
@@ -24,7 +22,7 @@ outcomes:
   - A suite your developers trust, run and contribute to
 faqs:
   - question: Which tools do you use?
-    answer: Whatever fits your stack and your team. We are tool-agnostic, favour open standards and open-source frameworks, and avoid proprietary tooling that locks you in.
+    answer: Usually Playwright or Cypress for UI, Jest for unit tests and k6 for load, in TypeScript or Python, wired into GitHub Actions or Azure DevOps. We build custom frameworks where your product needs one, and avoid proprietary tooling that locks you in.
   - question: Who owns the code?
     answer: You do. Everything lives in your repository from day one.
   - question: Do you just write the tests, or the whole thing?

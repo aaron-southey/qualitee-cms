@@ -1,5 +1,4 @@
 ---
-import ShieldCheck from '@lucide/astro/icons/shield-check';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import Section from '../components/ui/Section.astro';
@@ -7,10 +6,10 @@ import ProcessSteps from '../components/sections/ProcessSteps.astro';
 import AiWorkflows from '../components/sections/AiWorkflows.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import Button from '../components/ui/Button.astro';
-import { getApproach, getEngagements, getJourney } from '../lib/content';
+import { getApproach, getJourney } from '../lib/content';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 
-const [journey, approach, engagements] = await Promise.all([getJourney(), getApproach(), getEngagements()]);
+const [journey, approach] = await Promise.all([getJourney(), getApproach()]);
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'How we work', path: '/how-we-work' },
@@ -19,27 +18,27 @@ const crumbs = [
 const governance = [
   {
     title: 'Human review of everything',
-    body: 'Every AI-generated test, script, report and recommendation is reviewed by a quality engineering specialist before it reaches your codebase or your team. Output that does not meet the bar is corrected or rejected.',
+    body: 'A specialist reviews every AI output before it reaches your codebase.',
   },
   {
     title: 'Data handling agreed up front',
-    body: 'Before work starts we agree in writing what the AI tools may see. By default that means code and specifications, never production personal data. We use synthetic or anonymised test data.',
+    body: 'Code and specs only. Never production personal data.',
   },
   {
     title: 'No training on your data',
-    body: 'We only use AI services whose commercial terms exclude customer inputs and outputs from model training, with data processed under UK GDPR-compliant agreements.',
+    body: 'Only AI services whose terms exclude your data from training.',
   },
   {
     title: 'Named, approved tools',
-    body: 'We only use enterprise-grade AI services on commercial terms, run within our own secured accounts. Before work starts, we tell you exactly which tools will be used on your project.',
+    body: 'Enterprise AI tools, named to you before work starts.',
   },
   {
     title: 'Traceability',
-    body: 'AI-assisted work is labelled in pull requests and reports, so you always know what was generated, what was changed and who signed it off.',
+    body: 'AI-assisted work is labelled, with who signed it off.',
   },
   {
     title: 'You can opt out',
-    body: 'If your policies do not allow AI tools on your code, we can deliver any service without them. It will take longer, and we will tell you how much.',
+    body: 'We can deliver without AI. It takes longer, and we say how much.',
   },
 ];
 ---
@@ -50,42 +49,44 @@ const governance = [
   jsonLd={[breadcrumbJsonLd(crumbs)]}
 >
   <PageHeader
-    eyebrow="How we work"
-    title="A clear process, with a human accountable at every step"
-    intro="AI makes us faster. Engineering controls and a senior engineer accountable for every step make sure that speed produces work you can rely on."
+    title="A clear process, with an engineer accountable for every step"
+    intro="AI makes us faster. Engineering controls make that speed safe to rely on."
     crumbs={crumbs}
   />
 
   <Section
     id="engagement"
     title="From first call to ongoing optimisation"
-    intro="Discovery, assessment, roadmap, implementation and optimisation. Each step has a clear scope and price, and earns the next."
+    intro="Each step has a fixed scope and price, and earns the next."
   >
     <ProcessSteps steps={journey} />
+    <div class="mt-10">
+      <Button href="/pricing" variant="secondary">
+        Pricing and scope
+      </Button>
+    </div>
   </Section>
 
   <Section
     id="ai-workflows"
     tone="muted"
-    eyebrow="AI in practice"
     title="Exactly how we use AI"
-    intro="Not a vague promise of AI-powered testing. These are the workflows we run, what the AI does in each, what the engineer does, and the control that stops bad output reaching you."
+    intro="Who does what in each workflow, and the control that stops bad output reaching you."
   >
     <AiWorkflows workflows={approach.workflows} />
   </Section>
 
   <Section
     id="ai-governance"
-    eyebrow="AI governance"
-    title="How we use AI responsibly"
-    intro="Clear rules about what AI does, what it sees and who checks it."
+    layout="split"
+    title="AI governance"
+    intro="What AI does, what it sees and who checks it."
   >
-    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <ul class="grid gap-x-10 md:grid-cols-2">
       {governance.map((g) => (
-        <li class="rounded-2xl border border-border bg-surface p-6">
-          <ShieldCheck size={22} class="text-primary" aria-hidden="true" />
-          <h3 class="mt-3 text-lg font-semibold">{g.title}</h3>
-          <p class="mt-2 text-muted">{g.body}</p>
+        <li class="border-t border-border py-5">
+          <h3 class="font-semibold">{g.title}</h3>
+          <p class="mt-1.5 text-[0.9375rem] text-muted">{g.body}</p>
         </li>
       ))}
     </ul>
@@ -94,39 +95,6 @@ const governance = [
         Read the full AI use statement
       </a>
     </p>
-  </Section>
-
-  <Section
-    id="pricing"
-    tone="muted"
-    eyebrow="Engagement models"
-    title="Start small, scale when it's working"
-    intro="Fixed-price health checks and pilots, then a monthly retainer or day rate. Every engagement states its deliverables, assumptions and exclusions."
-  >
-    <ul class="divide-y divide-border rounded-2xl border border-border bg-surface">
-      {engagements.map((e) => (
-        <li class="flex flex-col gap-1 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-          <div>
-            <a
-              href={`/pricing#${e.id}`}
-              class="font-semibold text-primary underline-offset-4 hover:underline"
-            >
-              {e.data.title}
-            </a>
-            <p class="text-sm text-muted">{e.data.stage}</p>
-          </div>
-          <p class="shrink-0 text-sm sm:text-right">
-            <span class="font-semibold">{e.data.price}</span>
-            <span class="block text-muted">{e.data.duration}</span>
-          </p>
-        </li>
-      ))}
-    </ul>
-    <div class="mt-8">
-      <Button href="/pricing" variant="secondary">
-        See full pricing and scope
-      </Button>
-    </div>
   </Section>
 
   <CtaBand />

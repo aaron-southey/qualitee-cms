@@ -1,44 +1,39 @@
 ---
-import Bot from '@lucide/astro/icons/bot';
-import UserCheck from '@lucide/astro/icons/user-check';
-import ShieldCheck from '@lucide/astro/icons/shield-check';
-
 interface Props {
   workflows: { title: string; ai: string; engineer: string; control: string }[];
   headingLevel?: 'h3' | 'h4';
 }
 const { workflows, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
+const cols = 'lg:grid lg:grid-cols-[minmax(0,0.9fr)_repeat(3,minmax(0,1fr))] lg:gap-8';
 ---
 
-<!-- Each workflow splits the work explicitly: what the AI does, what the engineer does, and the control. -->
-<ul class="grid gap-6 lg:grid-cols-2" data-ai-workflows>
-  {workflows.map((w) => (
-    <li class="rounded-2xl border border-border bg-surface p-5 md:p-6">
-      <H class="text-xl font-semibold">{w.title}</H>
-      <div class="mt-4 space-y-4 text-sm">
-        <div class="flex gap-3">
-          <Bot size={18} class="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
-          <div>
-            <p class="font-semibold">AI agents</p>
-            <p class="mt-0.5 text-muted">{w.ai}</p>
-          </div>
+<!-- Read as a table on large screens: workflow, what the AI does, what the engineer does, and the control.
+     Each row keeps its own labels for screen readers and small screens. -->
+<div>
+  <div class:list={['hidden border-b-2 border-text pb-3 text-sm font-semibold', cols]} aria-hidden="true">
+    <span>Workflow</span>
+    <span>AI agents</span>
+    <span>Engineer</span>
+    <span>Control</span>
+  </div>
+  <ul data-ai-workflows>
+    {workflows.map((w) => (
+      <li class:list={['space-y-3 border-b border-border py-6 text-[0.9375rem] lg:space-y-0', cols]}>
+        <H class="text-lg font-semibold">{w.title}</H>
+        <div>
+          <p class="text-sm font-semibold lg:sr-only">AI agents</p>
+          <p class="text-muted">{w.ai}</p>
         </div>
-        <div class="flex gap-3">
-          <UserCheck size={18} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-          <div>
-            <p class="font-semibold">Engineer</p>
-            <p class="mt-0.5 text-muted">{w.engineer}</p>
-          </div>
+        <div>
+          <p class="text-sm font-semibold lg:sr-only">Engineer</p>
+          <p class="text-muted">{w.engineer}</p>
         </div>
-        <div class="flex gap-3 rounded-xl bg-primary-soft p-3">
-          <ShieldCheck size={18} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-          <div>
-            <p class="font-semibold">Control</p>
-            <p class="mt-0.5">{w.control}</p>
-          </div>
+        <div class="border-l-2 border-primary pl-3">
+          <p class="text-sm font-semibold lg:sr-only">Control</p>
+          <p>{w.control}</p>
         </div>
-      </div>
-    </li>
-  ))}
-</ul>
+      </li>
+    ))}
+  </ul>
+</div>

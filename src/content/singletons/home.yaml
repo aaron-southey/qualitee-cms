@@ -1,48 +1,50 @@
 hero:
-  eyebrow: AI-led quality engineering and test automation, UK
-  headline: AI-led test automation. Engineered to last.
-  subheadline: We design, build and run the quality engineering behind fast, confident releases, from automation architecture and CI/CD to API, UI and performance testing. AI agents do the volume. A senior engineer is accountable for every line.
+  eyebrow: For CTOs, engineering leaders and heads of QA
+  headline: Test automation your team can trust.
+  subheadline: Strategy, frameworks and CI/CD for software teams. AI does the volume; a senior engineer signs off every change.
   primaryCta: Book a free consultation
-  secondaryCta: See exactly how we use AI
+  secondaryCta: View services
 proofPoints:
-  - value: 100%
-    label: of AI-generated work reviewed before merge
-  - value: '0'
-    label: client data used to train AI models
-  - value: Fixed
-    label: price, scope and exclusions agreed up front
-  - value: 1 day
-    label: response time, every working day
-valueProps:
-  - title: AI speed, governed
-    body: Agents draft scenarios, API and UI tests, test data and failure triage in hours, inside a reviewed and auditable workflow.
-    icon: sparkles
-  - title: One accountable engineer
-    body: Senior ownership from strategy and architecture to the pipeline. Not a bench of script writers.
-    icon: user-check
-  - title: Outcomes you can measure
-    body: We baseline regression time, pipeline speed, flakiness and escaped defects, then report against them.
-    icon: chart-line
+  - value: Fixed price
+    label: and scope, agreed up front
+  - value: One engineer
+    label: accountable from scope to delivery
+  - value: Your repositories
+    label: hold everything we build
+  - value: Your data
+    label: never trains an AI model
+stack:
+  - Playwright
+  - Cypress
+  - Jest
+  - k6
+  - TypeScript
+  - Python
+  - GitHub Actions
+  - Azure DevOps
 howItWorks:
-  title: Where AI does the work, and where an engineer decides
-  intro: AI is fast but fallible. Every workflow we run has a specialist deciding what to test, reviewing what the AI produces and owning the result.
+  title: Every change, reviewed by an engineer
+  intro: Nothing merges until a senior engineer has checked it.
   steps:
     - actor: human
-      title: An engineer sets the boundaries
-      body: Risks, priorities, which layers to test at, and exactly what data the AI may see.
+      title: Scope set by an engineer
+      body: Risks, priorities and exactly what data the AI may see.
     - actor: ai
-      title: Agents do the volume
-      body: Scenarios, API clients, UI journeys, test data, failure triage and maintenance fixes, drafted at speed.
+      title: Tests drafted by AI agents
+      body: Scenarios, test code, test data and failure triage.
     - actor: human
-      title: Everything is reviewed before merge
-      body: Each output is checked, corrected or rejected in a pull request. New tests must prove they can fail.
+      title: Each test proven able to fail
+      body: Run against a deliberately broken build before it counts.
     - actor: human
-      title: Results are measured
-      body: Regression time, pipeline speed, flakiness and coverage, tracked against the baseline we set together.
+      title: Reviewed before merge
+      body: Checked, corrected or rejected in a pull request.
+    - actor: human
+      title: Measured against your baseline
+      body: Regression time, pipeline speed and flakiness.
 foundingOffer:
   title: Founding client programme
-  body: We are taking on a small number of founding clients. You get 20% off a QA health check or automation pilot and direct access to the founder. In return, if you are happy with the measured results, we ask to publish them as an anonymised case study.
-  button: Ask about founding client places
+  body: 20% off a health check or pilot. In return, if you're happy with the results, we publish them as an anonymised case study.
+  button: Claim a founding place
 process:
   - title: Discovery
     body: A free 30-minute call to understand your product, your releases and what is slowing you down.
@@ -63,5 +65,5 @@ logos: []
 featuredCaseStudy: null
 cta:
   title: Find out where your testing really stands
-  body: Book a free 30-minute call with Aaron. No hard sell, just an honest view of your biggest risks and the most valuable next step.
+  body: A free 30-minute call with Aaron. No hard sell.
   button: Book a free consultation

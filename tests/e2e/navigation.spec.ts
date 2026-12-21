@@ -78,7 +78,7 @@ test('pricing lists the engagement ladder with explicit scope', async ({ page })
   await expect(page.locator('[data-engagements] article')).toHaveCount(6);
   const healthCheck = page.locator('#qa-health-check');
   await expect(healthCheck).toContainText('Fixed price from');
-  await healthCheck.getByText('Scope, assumptions and exclusions').click();
+  await healthCheck.getByText("What's included, and what's not").click();
   await expect(healthCheck.getByText('Not included')).toBeVisible();
   const transformation = page.locator('#quality-transformation');
   await expect(transformation).toContainText('Contact us for pricing');
@@ -87,7 +87,8 @@ test('pricing lists the engagement ladder with explicit scope', async ({ page })
     'href',
     '/contact?engagement=quality-transformation',
   );
-  // The customer journey links each step to the engagement that delivers it.
+  // The customer journey (on How we work) links each step to the engagement that delivers it.
+  await page.goto('/how-we-work');
   await expect(page.locator('[data-journey] li')).toHaveCount(5);
   await page.locator('[data-journey]').getByRole('link', { name: 'Automation pilot' }).click();
   await expect(page).toHaveURL(/\/pricing#automation-pilot$/);

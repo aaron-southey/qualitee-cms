@@ -1,16 +1,12 @@
 title: AI-led test automation
-summary: Specific, governed AI workflows across your automation lifecycle, from scenario design and test generation to failure triage and maintenance, run for you or set up for your team.
+summary: Governed AI workflows that design, generate, triage and maintain your tests at speed, with an engineer reviewing every change.
 icon: sparkles
 problem: |-
-  Your teams are experimenting with AI for testing, but the results are inconsistent: lots of generated tests, little confidence in them, rising maintenance, and no clear rules about what the AI can see.
-
-  Generated tests that pass whatever the application does are worse than no tests. They create false confidence.
+  AI experiments in testing have produced plenty of generated tests, little confidence, rising maintenance and no rules on what the AI can see. Tests that pass whatever the application does are worse than none.
 approach: |-
-  We put AI to work on the parts of test automation where it genuinely saves time, and build engineering controls around each one. Agents draft scenarios from your requirements, generate API tests from your OpenAPI or GraphQL contracts, draft UI journeys in your framework's conventions, group failures by likely cause, and propose maintenance fixes as pull requests rather than silently "healing" tests at run time.
+  AI does the work where it saves real time: agents draft scenarios from your requirements, API tests from OpenAPI or GraphQL contracts, and UI journeys in your framework's conventions. They group failures by likely cause and propose maintenance fixes as pull requests, never silent run-time healing.
 
-  Every output goes through a defined review. New tests must fail against a deliberately broken response or build before they are accepted, flaky candidates are caught by repeated runs before merge, and AI-assisted changes are labelled so you can see what was generated and who approved it. Data handling, access and tool choices are agreed in writing before we start.
-
-  We can run these workflows as part of our delivery, or set them up and coach your engineers to run them, with a review standard everyone follows.
+  New tests must fail against a deliberately broken response or build before they are accepted. Flaky candidates are caught by repeated runs, and AI-assisted changes are labelled with who approved them. Data handling, access and tools are agreed in writing before we start. We run these as part of delivery, or coach your engineers to run them.
 deliverables:
   - AI-assisted workflows for test design, generation, triage and maintenance
   - Review standard, including fail-first checks and flakiness screening

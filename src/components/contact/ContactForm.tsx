@@ -52,7 +52,7 @@ declare global {
 }
 
 const inputClass =
-  'mt-2 block w-full rounded-xl border border-border bg-surface px-4 py-3 text-base text-text placeholder:text-muted/80 focus:border-primary focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 aria-[invalid=true]:border-danger';
+  'mt-2 block w-full rounded-md border border-border bg-surface px-4 py-3 text-base text-text placeholder:text-muted/80 focus:border-primary focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 aria-[invalid=true]:border-danger';
 
 const NO_OFFERS: NonNullable<Props['offers']> = [];
 
@@ -235,7 +235,7 @@ export default function ContactForm({
   }
 
   const buttonClass =
-    'inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition-colors';
+    'inline-flex min-h-11 items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold transition-colors';
 
   // The setup-mode pop-up, either after a saved enquiry or when the form could not keep it.
   const setupDialog = (first: string, notKept: boolean) => (
@@ -245,7 +245,7 @@ export default function ContactForm({
       aria-describedby={id('setup-body')}
       data-testid="setup-dialog"
       onClose={() => (notKept ? setUnsaved(false) : successRef.current?.focus())}
-      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl border border-border bg-surface p-0 text-text shadow-xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
+      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-md border border-border bg-surface p-0 text-text shadow-xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
     >
       <div className="p-6 md:p-8">
         <p className="eyebrow">Setup mode</p>
@@ -317,7 +317,7 @@ export default function ContactForm({
       <>
         <div
           role="status"
-          className="rounded-2xl border border-success/40 bg-surface p-8"
+          className="rounded-lg border border-success/40 bg-surface p-8"
           data-testid="contact-success"
         >
           <h2 ref={successRef} tabIndex={-1} className="text-2xl font-semibold focus:outline-none">
@@ -376,7 +376,7 @@ export default function ContactForm({
         <div role="alert" aria-live="assertive" className="empty:hidden">
           {status === 'error' && (serverMessage || errorCount > 0) ? (
             <div
-              className="rounded-xl border border-danger/50 bg-surface p-4 text-sm"
+              className="rounded-md border border-danger/50 bg-surface p-4 text-sm"
               data-testid="contact-error"
             >
               <p className="font-semibold text-danger">
@@ -566,7 +566,7 @@ export default function ContactForm({
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 font-semibold text-accent-contrast transition-colors hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70"
+            className="inline-flex min-h-12 items-center justify-center rounded-md bg-accent px-6 py-3 font-semibold text-accent-contrast transition-colors hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70"
           >
             {status === 'submitting' ? 'Sending…' : 'Send message'}
           </button>
