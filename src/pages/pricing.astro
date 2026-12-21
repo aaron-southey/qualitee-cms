@@ -4,16 +4,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import Section from '../components/ui/Section.astro';
 import EngagementCard from '../components/cards/EngagementCard.astro';
-import ProcessSteps from '../components/sections/ProcessSteps.astro';
 import OutcomeMeasures from '../components/sections/OutcomeMeasures.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
-import { getApproach, getEngagements, getHome, getJourney, getPricing } from '../lib/content';
+import { getApproach, getEngagements, getHome, getPricing } from '../lib/content';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 
-const [pricing, engagements, journey, approach, home] = await Promise.all([
+const [pricing, engagements, approach, home] = await Promise.all([
   getPricing(),
   getEngagements(),
-  getJourney(),
   getApproach(),
   getHome(),
 ]);
@@ -31,18 +29,10 @@ const crumbs = [
   <PageHeader title="Fixed prices, agreed before we start" intro={pricing.intro} crumbs={crumbs} />
 
   <Section
-    id="journey"
-    title="How engagements fit together"
-    intro="Each step earns the next. Stop after any of them and keep everything we produced."
-  >
-    <ProcessSteps steps={journey} />
-  </Section>
-
-  <Section
     id="engagements"
     tone="muted"
     title="What each engagement includes"
-    intro="Each price states what it covers, what it assumes and what costs extra."
+    intro="In the order most clients take them. Stop after any step and keep everything we produced."
   >
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-engagements>
       {engagements.map((e) => (

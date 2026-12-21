@@ -5,7 +5,7 @@ stage: Assessment and roadmap
 price: Fixed price from £2,950
 duration: 2 weeks
 effort: About 5 consultant days
-summary: An evidence-based review of how your team builds quality in, from strategy and automation to pipelines and skills, with baseline measures and a prioritised, costed 90-day roadmap.
+summary: A review of how you build quality in, with baseline measures and a costed 90-day roadmap.
 deliverables:
   - Quality maturity assessment across strategy, process, automation, pipelines, environments and skills
   - Baseline of your outcome measures, such as regression time, pipeline duration and flaky test rate

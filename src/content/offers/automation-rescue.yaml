@@ -1,6 +1,6 @@
 title: Automation rescue
 trigger: Our test suite is flaky, slow and nobody trusts it.
-summary: We diagnose why your existing automation is failing you, fix the foundations and stabilise the suite, so red builds mean something again and the team starts relying on it.
+summary: We find why your suite fails, fix the foundations and make red builds mean something again.
 includes:
   - Diagnosis of flakiness, slowness and coverage gaps
   - Framework and test data fixes to stabilise the suite

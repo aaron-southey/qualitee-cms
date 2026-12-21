@@ -6,32 +6,30 @@
 founderName: Aaron Southey
 founderRole: Founder and Principal Quality Engineer
 intro: QUALITEE is a quality engineering and test automation consultancy led by Aaron Southey. The person who sets your strategy also architects the framework, builds the pipeline and writes the code.
-summary: Aaron sets the strategy, architects the framework and writes the code himself. He is as comfortable pairing with your developers as presenting to your board.
+summary: Aaron sets the strategy, designs the framework and writes the code himself, and is as at home with your developers as with your board.
 sectors: ''
 story: |-
-  Teams usually bring me in at the same point. Releases are held up by manual regression, the test suite is flaky and ignored, or there is no automation and nobody is sure where to start.
+  Teams bring me in when releases wait on manual regression, the test suite is flaky and ignored, or there is no automation at all.
 
-  I set the strategy, architect the framework and build it into how you deliver, across unit, API, integration, UI, end-to-end and performance testing. The goal is never a big pile of tests. It is a fast suite that catches the defects that matter, and that your team can own. I also make the case for quality in business terms: where testing investment pays off, and whether it did.
+  I set the strategy, build the framework into how you deliver, and leave a fast suite your team owns: one that catches the defects that matter, not a big pile of tests.
 
-  When AI coding agents arrived, I saw both sides. They produce in an afternoon what used to take a sprint. They also produce confident nonsense: tests that pass whatever the application does. QUALITEE is my answer. AI handles the volume, and an engineer reviews and signs off everything it produces. I personally lead every health check and pilot.
+  AI agents can write in an afternoon what used to take a sprint. They also write tests that pass whatever the application does. So at QUALITEE, AI handles the volume and an engineer signs off everything it produces. I personally lead every health check and pilot.
 photo: ../../assets/images/about/photo.jpg
 photoAlt: Aaron Southey, founder of QUALITEE
 highlights: []
 credentials:
-  - Senior quality leadership, owning strategy, standards and release confidence
-  - Automation frameworks architected from scratch for web, API and mobile
-  - Hands-on delivery, from the first test to a suite the team owns
-  - CI/CD pipelines with fast, reliable quality gates on every change
-  - Performance and load engineering, from traffic modelling to bottleneck fixes
-  - AI-assisted testing workflows with review, governance and data controls
-  - Mentoring that turns testers and developers into automation contributors
-  - Clear, jargon-free reporting to leadership on quality, risk and return
+  - Quality strategy, standards and release confidence
+  - Automation frameworks built from scratch for web, API and mobile
+  - CI/CD pipelines with fast, reliable quality gates
+  - Performance and load engineering
+  - AI-assisted testing with review and data controls
+  - Mentoring testers and developers into automation
 principles:
   - title: Outcomes, not hours
-    body: We agree what success looks like and measure it. You are buying faster, safer releases, not testing time.
+    body: We agree what success looks like, then measure it.
   - title: Judgement over volume
-    body: A hundred tests that check nothing are worse than ten that matter. Every test has to earn its place.
+    body: Ten tests that matter beat a hundred that check nothing.
   - title: Transparent use of AI
-    body: We tell you which tools we use, what they see and how their output is checked.
+    body: You know which tools we use, what they see and who checks them.
   - title: Leave you stronger
-    body: Your repo, your stack, your team. We build things you can own and grow, with or without us.
+    body: Your repo, your stack, your team. Built to work without us.

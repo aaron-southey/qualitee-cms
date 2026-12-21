@@ -5,7 +5,7 @@ stage: End-to-end transformation
 price: Contact us for pricing
 duration: Typically 6–12 months, in phases
 effort: Usually 2–4 days a week, led personally by Aaron
-summary: We take on the whole job. From assessment and strategy to automation across every layer, CI/CD, performance and governed AI, then embedding it all in your team so it keeps working after we step back.
+summary: We take on the whole job, from strategy to automation, CI/CD and AI, then hand it to your team.
 deliverables:
   - 'Weeks 1–2: full assessment, baseline measures and a costed transformation roadmap'
   - 'Months 1–3: automation architecture, critical journeys automated at the right layers, and quality gates in your CI/CD pipeline'

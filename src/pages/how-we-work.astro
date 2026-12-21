@@ -18,27 +18,27 @@ const crumbs = [
 const governance = [
   {
     title: 'Human review of everything',
-    body: 'Every AI-generated test, script and report is reviewed by a specialist before it reaches your codebase. Anything below the bar is corrected or rejected.',
+    body: 'A specialist reviews every AI output before it reaches your codebase.',
   },
   {
     title: 'Data handling agreed up front',
-    body: 'We agree in writing what the AI may see: code and specifications, never production personal data. Test data is synthetic or anonymised.',
+    body: 'Code and specs only. Never production personal data.',
   },
   {
     title: 'No training on your data',
-    body: 'We only use AI services whose commercial terms exclude your inputs and outputs from training, under UK GDPR-compliant agreements.',
+    body: 'Only AI services whose terms exclude your data from training.',
   },
   {
     title: 'Named, approved tools',
-    body: 'Enterprise AI services on commercial terms, in our own secured accounts. You know which tools touch your project before work starts.',
+    body: 'Enterprise AI tools, named to you before work starts.',
   },
   {
     title: 'Traceability',
-    body: 'AI-assisted work is labelled in pull requests and reports, so you can see what was generated, what changed and who signed it off.',
+    body: 'AI-assisted work is labelled, with who signed it off.',
   },
   {
     title: 'You can opt out',
-    body: 'If your policies rule out AI tools, we deliver without them. It takes longer, and we tell you how much.',
+    body: 'We can deliver without AI. It takes longer, and we say how much.',
   },
 ];
 ---
@@ -71,7 +71,7 @@ const governance = [
     id="ai-workflows"
     tone="muted"
     title="Exactly how we use AI"
-    intro="The workflows we run, who does what in each, and the control that stops bad output reaching you."
+    intro="Who does what in each workflow, and the control that stops bad output reaching you."
   >
     <AiWorkflows workflows={approach.workflows} />
   </Section>

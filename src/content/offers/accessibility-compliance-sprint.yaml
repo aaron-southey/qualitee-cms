@@ -1,6 +1,6 @@
 title: Accessibility compliance sprint
 trigger: We have a procurement or European Accessibility Act deadline.
-summary: A WCAG 2.2 AA audit of your key journeys with developer-ready fixes, verification of the critical ones, and automated checks so you stay compliant after the deadline.
+summary: A WCAG 2.2 AA audit of your key journeys, with developer-ready fixes and automated checks.
 includes:
   - WCAG 2.2 AA audit of your key journeys
   - Prioritised, developer-ready remediation guidance

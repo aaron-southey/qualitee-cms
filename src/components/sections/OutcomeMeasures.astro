@@ -6,16 +6,12 @@ const { measures } = Astro.props;
 ---
 
 <div>
-  <dl class="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3" data-measures>
+  <ul class="grid gap-x-10 sm:grid-cols-2" data-measures>
     {measures.map((m) => (
-      <div class="border-t border-border py-5">
-        <dt class="font-semibold">{m.title}</dt>
-        <dd class="mt-1 text-[0.9375rem] text-muted">{m.body}</dd>
-      </div>
+      <li class="border-t border-border py-3 font-semibold">{m.title}</li>
     ))}
-  </dl>
-  <p class="mt-6 max-w-3xl text-sm text-muted">
-    Baselined in the health check, compared at the end of a pilot and reported monthly on a retainer. These
-    are what we measure, not promised results.
+  </ul>
+  <p class="mt-6 max-w-2xl text-[0.9375rem] text-muted">
+    Baselined in the health check and reported against from then on. What we measure, not promised results.
   </p>
 </div>

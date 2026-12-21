@@ -13,7 +13,6 @@ import { Picture } from 'astro:assets';
 import {
   formatDate,
   getAbout,
-  getApproach,
   getHome,
   getJourney,
   getOffers,
@@ -23,20 +22,16 @@ import {
 } from '../lib/content';
 import { PRIMARY_CTA, SITE } from '../lib/site';
 
-const [home, about, services, offers, posts, testimonials, approach, journey] = await Promise.all([
+const [home, about, services, offers, posts, testimonials, journey] = await Promise.all([
   getHome(),
   getAbout(),
   getServices(),
   getOffers(),
   getPosts(),
   getTestimonials(),
-  getApproach(),
   getJourney(),
 ]);
 const featured = home.featuredCaseStudy ? await getEntry(home.featuredCaseStudy) : undefined;
-// The first six lifecycle entries are the test layers (unit to performance); the rest are services already listed.
-const lowerFirst = (t: string) => (/^[A-Z][a-z]/.test(t) ? t[0]!.toLowerCase() + t.slice(1) : t);
-const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
 ---
 
 <BaseLayout description={SITE.description}>
@@ -74,7 +69,6 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
                       {step.actor === 'ai' ? 'AI agents' : 'Engineer'}
                     </span>
                   </p>
-                  <p class="mt-0.5 text-sm text-on-ink-muted">{step.body}</p>
                 </div>
               </li>
             ))}
@@ -106,12 +100,7 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
 
   <!-- The problems people arrive with, each tied to a fixed-price offer. -->
   {offers.length > 0 && (
-    <Section
-      id="problems"
-      layout="split"
-      title="Where teams usually bring us in"
-      intro="Each starting point has a fixed scope and a fixed price."
-    >
+    <Section id="problems" layout="split" title="Where teams bring us in">
       <ul class="border-b border-border">
         {offers.map((o) => (
           <li class="grid gap-3 border-t border-border py-6 md:grid-cols-[1fr_11rem] md:gap-8">
@@ -123,11 +112,8 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
                 </a>
               </h3>
             </div>
-            <p class="text-sm text-muted md:pt-1.5 md:text-right">
-              <span class="block font-semibold text-text">
-                {o.data.price.replace(/^Fixed price from /, 'From ')}
-              </span>
-              {o.data.duration}
+            <p class="text-sm font-semibold md:pt-1.5 md:text-right">
+              {o.data.price.replace(/^Fixed price from /, 'From ')}
             </p>
           </li>
         ))}
@@ -135,32 +121,20 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
     </Section>
   )}
 
-  <Section
-    id="services"
-    tone="muted"
-    layout="split"
-    title="Services"
-    intro="Strategy, architecture, delivery and leadership from one accountable team."
-  >
+  <Section id="services" tone="muted" layout="split" title="Services">
     {home.stack.length > 0 && (
       <p slot="aside" class="mt-8 text-[0.9375rem] text-muted">
         <span class="block font-semibold text-text">Tools we work in</span>
-        {home.stack.join(', ')}, plus custom frameworks built from scratch when off-the-shelf tools don't fit.
+        {home.stack.join(', ')}, and custom frameworks where nothing off the shelf fits.
       </p>
     )}
     <ul class="grid gap-x-10 md:grid-cols-2" data-home-services>
       {services.map((s) => (
         <li>
-          <ServiceCard service={s} />
+          <ServiceCard service={s} compact />
         </li>
       ))}
     </ul>
-    {layers.length > 0 && (
-      <p class="mt-10 max-w-3xl text-[0.9375rem] text-muted">
-        <span class="font-semibold text-text">Every layer of testing: </span>
-        {layers.slice(0, -1).join(', ')} and {layers.at(-1)}.
-      </p>
-    )}
   </Section>
 
   <!-- Founder: the person accountable for every deliverable -->
@@ -187,16 +161,6 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
         <p class="mt-2 text-muted">{about.founderRole}</p>
         <p class="mt-6 max-w-2xl text-lg md:text-xl">{about.summary}</p>
         {about.highlights.length > 0 && <TrackRecord items={about.highlights.slice(0, 3)} class="mt-8" />}
-        {home.valueProps.length > 0 && (
-          <dl class="mt-10 grid gap-x-8 gap-y-6 border-t border-border pt-8 md:grid-cols-3">
-            {home.valueProps.map((v) => (
-              <div>
-                <dt class="font-semibold">{v.title}</dt>
-                <dd class="mt-1.5 text-[0.9375rem] text-muted">{v.body}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
         <p class="mt-8">
           <a href="/about" class="font-semibold text-primary underline underline-offset-4">
             More about {about.founderName.split(' ')[0]}
@@ -249,9 +213,9 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
     id="process"
     tone="muted"
     title="Start small, prove it, then scale"
-    intro="Fixed-price steps. Each one earns the next, and you can stop after any of them."
+    intro="Fixed prices. Stop after any step."
   >
-    <ProcessSteps steps={journey} />
+    <ProcessSteps steps={journey} compact />
     <p class="mt-10">
       <a href="/pricing" class="font-semibold text-primary underline underline-offset-4">
         Pricing, scope and what's included
@@ -262,7 +226,6 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
       <div class="mt-12 flex flex-col gap-6 rounded-lg border border-border bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-8">
         <div class="max-w-2xl">
           <h3 class="text-xl font-bold">{home.foundingOffer.title}</h3>
-          <p class="mt-1 text-sm font-semibold text-accent">Limited places</p>
           <p class="mt-2 text-muted">{home.foundingOffer.body}</p>
         </div>
         <Button href={PRIMARY_CTA.href} variant="secondary" class="shrink-0">
@@ -273,12 +236,7 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
   </Section>
 
   {posts.length > 0 && (
-    <Section
-      id="insights"
-      layout="split"
-      title="Insights"
-      intro="Notes from the work: what helps, what doesn't."
-    >
+    <Section id="insights" layout="split" title="Insights">
       <a
         slot="aside"
         href="/insights"
@@ -288,7 +246,7 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
       </a>
       <ul class="border-b border-border">
         {posts.slice(0, 3).map((p) => (
-          <li class="border-t border-border py-6">
+          <li class="border-t border-border py-5">
             <p class="text-sm text-muted">
               <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
             </p>
@@ -297,7 +255,6 @@ const layers = approach.lifecycle.slice(0, 6).map((l) => lowerFirst(l.title));
                 {p.data.title}
               </a>
             </h3>
-            <p class="mt-2 max-w-2xl text-[0.9375rem] text-muted">{p.data.excerpt}</p>
           </li>
         ))}
       </ul>

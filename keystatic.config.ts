@@ -107,7 +107,8 @@ export default config({
         ),
         proofPoints: fields.array(fields.object({ value: required('Value'), label: required('Label') }), {
           label: 'Proof points',
-          description: 'Short facts under the hero buttons. Keep to four.',
+          description:
+            'Four short commitments under the hero buttons: a bold value, then the rest of the sentence.',
           itemLabel: (p) => `${p.fields.value.value} ${p.fields.label.value}`,
         }),
         stack: fields.array(fields.text({ label: 'Tool or language' }), {
@@ -115,14 +116,6 @@ export default config({
           description: 'Shown beside the services list on the home page.',
           itemLabel: (p) => p.value,
         }),
-        valueProps: fields.array(
-          fields.object({ title: required('Title'), body: multiline('Body'), icon: iconField }),
-          {
-            label: 'Value propositions',
-            description: 'Shown as "What you can expect" in the founder section.',
-            itemLabel: (p) => p.fields.title.value,
-          },
-        ),
         howItWorks: fields.object(
           {
             title: required('Title'),
@@ -143,7 +136,11 @@ export default config({
               { label: 'Steps', itemLabel: (p) => p.fields.title.value },
             ),
           },
-          { label: 'How AI + expert oversight works', description: 'Shown as the review panel in the hero.' },
+          {
+            label: 'How AI + expert oversight works',
+            description:
+              'The hero review panel shows the title, intro and step titles only, so make each step title make sense on its own.',
+          },
         ),
         foundingOffer: fields.object(
           {

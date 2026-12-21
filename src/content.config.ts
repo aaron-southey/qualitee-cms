@@ -54,7 +54,6 @@ const home = defineCollection({
     }),
     proofPoints: z.array(z.object({ value: z.string(), label: z.string() })),
     stack: z.array(z.string()).default([]),
-    valueProps: z.array(z.object({ title: z.string(), body: z.string(), icon: z.enum(ICON_NAMES) })),
     howItWorks: z.object({
       title: z.string(),
       intro: z.string(),

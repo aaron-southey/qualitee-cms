@@ -1,51 +1,67 @@
 ---
-import Info from '@lucide/astro/icons/info';
+import Check from '@lucide/astro/icons/check';
 import Minus from '@lucide/astro/icons/minus';
 
 interface Props {
+  /** What the engagement delivers, listed first when the panel opens. */
+  includes?: string[];
   assumptions: string[];
   exclusions: string[];
-  /** Start expanded, e.g. on the pricing page where the boundaries are the point. */
+  /** A closing line, such as what usually happens next. */
+  note?: string | null;
+  /** Start expanded. */
   open?: boolean;
 }
-const { assumptions, exclusions, open = false } = Astro.props;
+const { includes = [], assumptions, exclusions, note, open = false } = Astro.props;
+const label = includes.length > 0 ? "What's included, and what's not" : 'Scope, assumptions and exclusions';
 ---
 
-{(assumptions.length > 0 || exclusions.length > 0) && (
-  <details class="group mt-4 rounded-md border border-border text-sm" open={open}>
-    <summary class="cursor-pointer list-none rounded-md px-4 py-3 font-semibold marker:hidden hover:bg-surface-2">
-      <span class="inline-block transition-transform group-open:rotate-90" aria-hidden="true">
+{(includes.length > 0 || assumptions.length > 0 || exclusions.length > 0) && (
+  <details class="group mt-5 border-t border-border text-[0.9375rem]" open={open}>
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-3 font-semibold marker:hidden hover:text-primary">
+      {label}
+      <span
+        class="text-lg leading-none text-muted transition-transform group-open:rotate-90"
+        aria-hidden="true"
+      >
         ›
       </span>
-      Scope, assumptions and exclusions
     </summary>
-    <div class="space-y-4 px-4 pb-4">
+    <div class="space-y-4 pb-2">
+      {includes.length > 0 && (
+        <ul class="space-y-1.5">
+          {includes.map((i) => (
+            <li class="flex gap-2">
+              <Check size={16} class="mt-1 shrink-0 text-primary" aria-hidden="true" />
+              {i}
+            </li>
+          ))}
+        </ul>
+      )}
       {assumptions.length > 0 && (
         <div>
-          <p class="font-semibold">Assumes</p>
-          <ul class="mt-2 space-y-1.5">
+          <p class="text-sm font-semibold">Assumes</p>
+          <ul class="mt-1.5 space-y-1 text-muted">
             {assumptions.map((a) => (
-              <li class="flex gap-2 text-muted">
-                <Info size={14} class="mt-1 shrink-0" aria-hidden="true" />
-                {a}
-              </li>
+              <li>{a}</li>
             ))}
           </ul>
         </div>
       )}
       {exclusions.length > 0 && (
         <div>
-          <p class="font-semibold">Not included</p>
-          <ul class="mt-2 space-y-1.5">
+          <p class="text-sm font-semibold">Not included</p>
+          <ul class="mt-1.5 space-y-1 text-muted">
             {exclusions.map((e) => (
-              <li class="flex gap-2 text-muted">
-                <Minus size={14} class="mt-1 shrink-0" aria-hidden="true" />
+              <li class="flex gap-2">
+                <Minus size={14} class="mt-1.5 shrink-0" aria-hidden="true" />
                 {e}
               </li>
             ))}
           </ul>
         </div>
       )}
+      {note && <p class="text-muted">{note}</p>}
     </div>
   </details>
 )}

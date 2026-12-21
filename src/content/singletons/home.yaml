@@ -1,18 +1,18 @@
 hero:
   eyebrow: For CTOs, engineering leaders and heads of QA
   headline: Test automation your team can trust.
-  subheadline: We design, build and run test automation for software teams, from strategy to CI/CD. AI agents handle the volume. A senior engineer signs off every change.
+  subheadline: Strategy, frameworks and CI/CD for software teams. AI does the volume; a senior engineer signs off every change.
   primaryCta: Book a free consultation
   secondaryCta: View services
 proofPoints:
   - value: Fixed price
-    label: and scope, agreed before work starts
-  - value: Every
-    label: AI-generated test reviewed by an engineer
-  - value: None
-    label: of your data used to train AI
-  - value: 1 working day
-    label: to reply to every enquiry
+    label: and scope, agreed up front
+  - value: One engineer
+    label: accountable from scope to delivery
+  - value: Your repositories
+    label: hold everything we build
+  - value: Your data
+    label: never trains an AI model
 stack:
   - Playwright
   - Cypress
@@ -22,19 +22,9 @@ stack:
   - Python
   - GitHub Actions
   - Azure DevOps
-valueProps:
-  - title: One accountable engineer
-    body: The person who scopes the work does the work. No bench of junior script writers.
-    icon: user-check
-  - title: Outcomes you can measure
-    body: We baseline regression time, pipeline speed and flakiness, then report against them.
-    icon: chart-line
-  - title: Yours to keep
-    body: Code, pipelines and documentation live in your repositories from day one.
-    icon: git-branch
 howItWorks:
   title: Every change, reviewed by an engineer
-  intro: AI drafts at speed. Nothing merges until a senior engineer has checked it.
+  intro: Nothing merges until a senior engineer has checked it.
   steps:
     - actor: human
       title: Scope set by an engineer
@@ -43,14 +33,17 @@ howItWorks:
       title: Tests drafted by AI agents
       body: Scenarios, test code, test data and failure triage.
     - actor: human
+      title: Each test proven able to fail
+      body: Run against a deliberately broken build before it counts.
+    - actor: human
       title: Reviewed before merge
-      body: Every new test must prove it can fail.
+      body: Checked, corrected or rejected in a pull request.
     - actor: human
       title: Measured against your baseline
       body: Regression time, pipeline speed and flakiness.
 foundingOffer:
   title: Founding client programme
-  body: 20% off a QA health check or automation pilot, with direct access to the founder. In return, if you are happy with the results, we publish them as an anonymised case study.
+  body: 20% off a health check or pilot. In return, if you're happy with the results, we publish them as an anonymised case study.
   button: Claim a founding place
 process:
   - title: Discovery
@@ -72,5 +65,5 @@ logos: []
 featuredCaseStudy: null
 cta:
   title: Find out where your testing really stands
-  body: A free 30-minute call with Aaron. No hard sell, just your biggest risks and the best next step.
+  body: A free 30-minute call with Aaron. No hard sell.
   button: Book a free consultation

@@ -1,5 +1,4 @@
 ---
-import Check from '@lucide/astro/icons/check';
 import type { CollectionEntry } from 'astro:content';
 import Button from '../ui/Button.astro';
 import ScopeDetails from '../ui/ScopeDetails.astro';
@@ -41,24 +40,10 @@ const {
     {duration}
     {effort && <span class="block">{effort}</span>}
   </p>
-  <p class="mt-4 border-t border-border pt-4 text-[0.9375rem] text-muted">{summary}</p>
-  {deliverables.length > 0 && (
-    <>
-      <p class="mt-5 text-sm font-semibold">What you get</p>
-      <ul class="mt-2 space-y-2 text-[0.9375rem]">
-        {deliverables.map((d) => (
-          <li class="flex gap-2">
-            <Check size={16} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-            {d}
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
-  <ScopeDetails assumptions={assumptions} exclusions={exclusions} />
-  <div class="mt-auto pt-6">
-    {nextStep && <p class="border-t border-border pt-4 text-sm text-muted">{nextStep}</p>}
-    <div class="mt-4">
+  <p class="mt-4 text-[0.9375rem] text-muted">{summary}</p>
+  <div class="mt-auto pt-2">
+    <ScopeDetails includes={deliverables} assumptions={assumptions} exclusions={exclusions} note={nextStep} />
+    <div class="mt-5">
       {engagement.id === 'discovery-call' ? (
         <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
       ) : (
