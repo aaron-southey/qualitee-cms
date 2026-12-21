@@ -11,14 +11,14 @@ interface Props {
 }
 const {
   offers,
-  title = 'Common starting points',
-  intro = 'Fixed scope, fixed price, built around the situations teams most often bring to us.',
+  title = 'Fixed-price offers',
+  intro = 'For the situations teams most often bring to us.',
   tone = 'muted',
 } = Astro.props;
 ---
 
 {offers.length > 0 && (
-  <Section id="offers" tone={tone} eyebrow="Fixed-price offers" title={title} intro={intro}>
+  <Section id="offers" tone={tone} title={title} intro={intro}>
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {offers.map((o) => (
         <li>

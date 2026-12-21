@@ -5,19 +5,15 @@
 #  - years of experience and the tools and frameworks you have led, in the story
 founderName: Aaron Southey
 founderRole: Founder and Principal Quality Engineer
-intro: QUALITEE is an AI-led quality engineering and test automation consultancy led by Aaron Southey. Aaron combines senior quality leadership with hands-on engineering, so the person who sets your strategy can also architect the framework, build the pipeline and write the code.
+intro: QUALITEE is a quality engineering and test automation consultancy led by Aaron Southey. The person who sets your strategy also architects the framework, builds the pipeline and writes the code.
 summary: Aaron sets the strategy, architects the framework and writes the code himself. He is as comfortable pairing with your developers as presenting to your board.
 sectors: ''
 story: |-
-  My work sits where quality engineering, software delivery and business risk meet. Teams usually bring me in at the same point: releases are slowed by manual regression, the existing test suite is flaky and ignored, or there is no automation at all and nobody is sure where to start.
+  Teams usually bring me in at the same point. Releases are held up by manual regression, the test suite is flaky and ignored, or there is no automation and nobody is sure where to start.
 
-  I set the strategy and roadmap, architect automation frameworks from scratch, and build them into how software is delivered, across unit, API, integration, UI, end-to-end and performance testing, so every change gets fast, trustworthy feedback. The goal is never a big pile of tests. It is a suite that catches the defects that matter, runs fast enough that developers rely on it, and is clear enough that the team can own it.
+  I set the strategy, architect the framework and build it into how you deliver, across unit, API, integration, UI, end-to-end and performance testing. The goal is never a big pile of tests. It is a fast suite that catches the defects that matter, and that your team can own. I also make the case for quality in business terms: where testing investment pays off, and whether it did.
 
-  Just as importantly, I make the case for quality in business terms. I work with engineering, product and leadership to decide where testing investment pays off, measure whether it did, and bring teams with me, turning testers and developers into confident contributors to automation.
-
-  When AI coding agents arrived, I put them to work in my own testing and saw both sides. They can produce in an afternoon what used to take a sprint. They also produce confident nonsense: tests that pass whatever the application does. The answer is not to avoid AI or to trust it blindly. It is to build engineering controls around it, so every test proves it can fail and every change is reviewed.
-
-  That is QUALITEE. AI agents handle the volume, and specialist engineers review and sign off everything they produce, so you get the speed without the risk. I personally lead every health check and pilot, and as the team grows, every engineer who joins works the same way.
+  When AI coding agents arrived, I saw both sides. They produce in an afternoon what used to take a sprint. They also produce confident nonsense: tests that pass whatever the application does. QUALITEE is my answer. AI handles the volume, and an engineer reviews and signs off everything it produces. I personally lead every health check and pilot.
 photo: ../../assets/images/about/photo.jpg
 photoAlt: Aaron Southey, founder of QUALITEE
 highlights: []

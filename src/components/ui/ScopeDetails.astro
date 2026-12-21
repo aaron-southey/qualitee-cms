@@ -12,8 +12,8 @@ const { assumptions, exclusions, open = false } = Astro.props;
 ---
 
 {(assumptions.length > 0 || exclusions.length > 0) && (
-  <details class="group mt-4 rounded-xl border border-border text-sm" open={open}>
-    <summary class="cursor-pointer list-none rounded-xl px-4 py-3 font-semibold marker:hidden hover:bg-surface-2">
+  <details class="group mt-4 rounded-md border border-border text-sm" open={open}>
+    <summary class="cursor-pointer list-none rounded-md px-4 py-3 font-semibold marker:hidden hover:bg-surface-2">
       <span class="inline-block transition-transform group-open:rotate-90" aria-hidden="true">
         ›
       </span>

@@ -2,11 +2,11 @@ title: Fractional Head of Quality
 summary: Senior quality leadership a few days a month, covering strategy, standards and release confidence without a full-time hire.
 icon: user-check
 problem: |-
-  You are too early or too lean for a full-time Head of Quality, but quality decisions are being made by default rather than design, automation has no owner, and nobody owns release readiness.
+  You are too lean for a full-time Head of Quality, so quality decisions happen by default, automation has no owner and nobody owns release readiness.
 approach: |-
-  A senior quality engineering leader joins your organisation on a regular monthly retainer. We own the quality strategy and roadmap, set engineering standards, direct automation and AI-assisted testing, run release-readiness reviews and report to leadership against agreed measures.
+  A senior quality engineering leader joins on a monthly retainer. We own strategy, standards and release readiness, direct automation and AI-assisted testing, and report to leadership on agreed measures.
 
-  Because we are hands-on engineers as well as leaders, the role is not limited to advice: we can review pull requests, unblock the framework and pair with your engineers. When you are ready to hire, we help you build the in-house team and hand over cleanly.
+  As hands-on engineers, we also review pull requests and pair with your team. When you hire, we help build and hand over the in-house team.
 deliverables:
   - Quality strategy, roadmap and engineering standards
   - Release-readiness ownership and regular reviews

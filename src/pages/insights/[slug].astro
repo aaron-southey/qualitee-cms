@@ -44,7 +44,7 @@ const crumbs = [
   <article>
     <header class="container-site max-w-3xl pt-14 md:pt-20">
       <Breadcrumbs crumbs={crumbs} />
-      <h1 class="reveal text-4xl font-semibold md:text-5xl">{data.title}</h1>
+      <h1 class="text-4xl font-semibold md:text-5xl">{data.title}</h1>
       <p class="mt-5 text-lg text-muted">{data.excerpt}</p>
       <p class="mt-6 text-sm text-muted">
         By {data.author} · <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
@@ -58,7 +58,7 @@ const crumbs = [
           formats={['avif', 'webp']}
           widths={[640, 1024, 1600]}
           sizes="(min-width: 1024px) 1024px, 100vw"
-          class="aspect-[16/9] w-full rounded-2xl object-cover"
+          class="aspect-[16/9] w-full rounded-lg object-cover"
           loading="eager"
           fetchpriority="high"
         />

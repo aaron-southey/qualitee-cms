@@ -6,9 +6,9 @@
 /* Design tokens. Every text/background pair below meets WCAG AA (4.5:1). */
 :root {
   color-scheme: light;
-  --bg: #fbfaf7;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #eef3f2;
+  --surface-2: #f2f5f5;
   --text: #0f2a33;
   --text-muted: #4a5d63;
   --border: #d5dedd;
@@ -26,6 +26,7 @@
   --ink: #0f2a33;
   --on-ink: #f3f7f6;
   --on-ink-muted: #b9cbcc;
+  --on-ink-accent: #6cc9c6;
 }
 
 .dark {
@@ -50,6 +51,7 @@
   --ink: #071317;
   --on-ink: #f3f7f6;
   --on-ink-muted: #b9cbcc;
+  --on-ink-accent: #6cc9c6;
 }
 
 @theme inline {
@@ -72,8 +74,11 @@
   --color-ink: var(--ink);
   --color-on-ink: var(--on-ink);
   --color-on-ink-muted: var(--on-ink-muted);
-  --font-heading: 'Fraunces Variable', 'Fraunces', Georgia, serif;
-  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-on-ink-accent: var(--on-ink-accent);
+  /* One family for headings and text; the logo keeps its own serif wordmark. */
+  --font-heading: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-logo: 'Fraunces', Georgia, serif;
 }
 
 @utility container-site {
@@ -86,11 +91,10 @@
   }
 }
 
+/* A short, sentence-case label. Used only where it adds context the heading does not. */
 @utility eyebrow {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--primary);
 }
 
@@ -99,6 +103,8 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     scroll-padding-top: 5.5rem;
@@ -113,10 +119,13 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    font-optical-sizing: auto;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
-    line-height: 1.15;
+    line-height: 1.12;
+  }
+  h1 {
+    letter-spacing: -0.03em;
+    line-height: 1.04;
   }
   p {
     text-wrap: pretty;
@@ -129,19 +138,6 @@
   ::selection {
     background: var(--primary-soft);
     color: var(--text);
-  }
-}
-
-/* Subtle reveal motion, disabled when users prefer reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    animation: reveal 0.6s ease-out both;
-  }
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
   }
 }
 

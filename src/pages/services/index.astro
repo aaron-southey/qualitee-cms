@@ -21,13 +21,12 @@ const crumbs = [
   jsonLd={[breadcrumbJsonLd(crumbs)]}
 >
   <PageHeader
-    eyebrow="Services"
-    title="Quality engineering services for growing product teams"
-    intro="Everything you need to build, scale and optimise a quality engineering capability. AI agents bring the speed; specialists review and sign off the work."
+    title="Quality engineering services"
+    intro="From a two-week health check to leading quality across your engineering team."
     crumbs={crumbs}
   />
   <Section>
-    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-services>
+    <ul class="grid gap-x-10 md:grid-cols-2" data-services>
       {services.map((s) => (
         <li>
           <ServiceCard service={s} headingLevel="h2" />

@@ -8,20 +8,20 @@ export const getStaticPaths = (async () => {
   const pages: { slug: string; title: string; eyebrow?: string }[] = [
     {
       slug: 'home',
-      title: 'AI-led test automation. Engineered to last.',
-      eyebrow: 'AI-led quality engineering',
+      title: 'Test automation your team can trust.',
+      eyebrow: 'Quality engineering consultancy',
     },
     {
       slug: 'services',
-      title: 'Quality engineering services for growing product teams',
+      title: 'Quality engineering services',
       eyebrow: 'Services',
     },
     {
       slug: 'how-we-work',
-      title: 'A clear process, with a human accountable at every step',
+      title: 'A clear process, with an engineer accountable for every step',
       eyebrow: 'How we work',
     },
-    { slug: 'pricing', title: 'Clear scope, fixed prices, measured outcomes', eyebrow: 'Pricing' },
+    { slug: 'pricing', title: 'Fixed prices, agreed before we start', eyebrow: 'Pricing' },
     { slug: 'about', title: 'Expert judgement, accelerated by AI', eyebrow: 'About' },
     { slug: 'case-studies', title: 'Results from real engagements', eyebrow: 'Case studies' },
     { slug: 'insights', title: 'Practical thinking on software quality', eyebrow: 'Insights' },

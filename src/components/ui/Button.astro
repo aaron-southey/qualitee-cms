@@ -9,17 +9,17 @@ type Props = (HTMLAttributes<'a'> | HTMLAttributes<'button'>) & {
 };
 const { href, variant = 'primary', size = 'md', class: className, ...rest } = Astro.props;
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-semibold text-center transition-colors duration-200 no-underline disabled:opacity-60 disabled:cursor-not-allowed';
+  'inline-flex items-center justify-center gap-2 rounded-md font-semibold text-center transition-colors duration-200 no-underline disabled:opacity-60 disabled:cursor-not-allowed';
 const sizes = {
-  sm: 'px-3.5 py-2 text-sm min-h-11 min-[360px]:px-4',
+  sm: 'px-2.5 py-2 text-sm min-h-11 min-[360px]:px-4',
   md: 'px-5 py-2.5 text-sm min-h-11',
-  lg: 'px-6 py-3.5 text-base min-h-12',
+  lg: 'px-6 py-3 text-base min-h-12',
 };
 const variants: Record<Variant, string> = {
   primary: 'bg-accent text-accent-contrast hover:bg-accent-hover',
-  secondary: 'border border-primary text-primary hover:bg-primary-soft',
+  secondary: 'border border-text/25 text-text hover:border-text/60',
   ghost: 'text-primary hover:bg-primary-soft',
-  onInk: 'border border-on-ink/40 text-on-ink hover:bg-white/10',
+  onInk: 'border border-on-ink/40 text-on-ink hover:border-on-ink',
 };
 const classes = [base, sizes[size], variants[variant], className].filter(Boolean).join(' ');
 ---

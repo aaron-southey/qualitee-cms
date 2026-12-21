@@ -5,16 +5,14 @@ import PageHeader from '../components/ui/PageHeader.astro';
 import Section from '../components/ui/Section.astro';
 import EngagementCard from '../components/cards/EngagementCard.astro';
 import ProcessSteps from '../components/sections/ProcessSteps.astro';
-import OffersSection from '../components/sections/OffersSection.astro';
 import OutcomeMeasures from '../components/sections/OutcomeMeasures.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
-import { getApproach, getEngagements, getHome, getJourney, getOffers, getPricing } from '../lib/content';
+import { getApproach, getEngagements, getHome, getJourney, getPricing } from '../lib/content';
 import { breadcrumbJsonLd } from '../lib/jsonld';
 
-const [pricing, engagements, offers, journey, approach, home] = await Promise.all([
+const [pricing, engagements, journey, approach, home] = await Promise.all([
   getPricing(),
   getEngagements(),
-  getOffers(),
   getJourney(),
   getApproach(),
   getHome(),
@@ -30,18 +28,12 @@ const crumbs = [
   description="Fixed-price QA health checks and automation pilots, monthly retainers and day-rate consultancy, with deliverables, assumptions and exclusions stated up front."
   jsonLd={[breadcrumbJsonLd(crumbs)]}
 >
-  <PageHeader
-    eyebrow="Pricing"
-    title="Clear scope, fixed prices, measured outcomes"
-    intro={pricing.intro}
-    crumbs={crumbs}
-  />
+  <PageHeader title="Fixed prices, agreed before we start" intro={pricing.intro} crumbs={crumbs} />
 
   <Section
     id="journey"
-    eyebrow="How engagements fit together"
-    title="Start small, prove it, then scale"
-    intro="Each step earns the next. You can stop after any of them and keep everything we have produced."
+    title="How engagements fit together"
+    intro="Each step earns the next. Stop after any of them and keep everything we produced."
   >
     <ProcessSteps steps={journey} />
   </Section>
@@ -49,9 +41,8 @@ const crumbs = [
   <Section
     id="engagements"
     tone="muted"
-    eyebrow="Engagements"
     title="What each engagement includes"
-    intro="Every price states what it covers, what it assumes and what is quoted separately, so there are no surprises on either side."
+    intro="Each price states what it covers, what it assumes and what costs extra."
   >
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-engagements>
       {engagements.map((e) => (
@@ -60,26 +51,24 @@ const crumbs = [
         </li>
       ))}
     </ul>
+    <p class="mt-8 text-[0.9375rem] text-muted">
+      Got a specific problem, like a flaky suite or an accessibility deadline?{' '}
+      <a href="/services#offers" class="font-semibold text-primary underline underline-offset-4">
+        See the fixed-price offers
+      </a>
+    </p>
   </Section>
-
-  <OffersSection
-    offers={offers}
-    tone="default"
-    title="Packaged specialist engagements"
-    intro="Fixed scope, fixed price, built around the situations teams most often bring to us."
-  />
 
   <Section
     id="measures"
-    tone="muted"
-    eyebrow="Outcomes, not hours"
+    layout="split"
     title="What we measure"
-    intro="You are paying for faster, safer releases. These are the measures we use to show whether that is happening."
+    intro="You pay for faster, safer releases, not hours."
   >
     <OutcomeMeasures measures={approach.measures} />
   </Section>
 
-  <Section id="terms" eyebrow="Commercial terms" title="The small print, up front">
+  <Section id="terms" tone="muted" layout="split" title="The small print, up front">
     <ul class="max-w-3xl space-y-3">
       {pricing.terms.map((t) => (
         <li class="flex gap-3">
@@ -89,7 +78,7 @@ const crumbs = [
       ))}
     </ul>
     {home.foundingOffer?.title && (
-      <p class="mt-8 max-w-3xl rounded-2xl border border-accent/40 bg-surface p-5 text-muted">
+      <p class="mt-8 max-w-3xl rounded-lg border border-border bg-surface p-5 text-muted">
         <span class="font-semibold text-text">{home.foundingOffer.title}:</span> {home.foundingOffer.body}
       </p>
     )}

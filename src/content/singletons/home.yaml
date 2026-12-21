@@ -1,44 +1,48 @@
 hero:
-  eyebrow: Test automation consultancy, UK
-  headline: AI-led test automation. Engineered to last.
-  subheadline: Release faster without a flaky test suite. AI agents do the heavy lifting; a senior engineer signs off every line.
+  eyebrow: For CTOs, engineering leaders and heads of QA
+  headline: Test automation your team can trust.
+  subheadline: We design, build and run test automation for software teams, from strategy to CI/CD. AI agents handle the volume. A senior engineer signs off every change.
   primaryCta: Book a free consultation
-  secondaryCta: See how it works
+  secondaryCta: View services
 proofPoints:
-  - value: 100%
-    label: of AI output reviewed by an engineer
-  - value: '0'
-    label: client data used to train AI
-  - value: Fixed
-    label: price and scope, agreed up front
-  - value: 1 day
-    label: reply time, every working day
+  - value: Fixed price
+    label: and scope, agreed before work starts
+  - value: Every
+    label: AI-generated test reviewed by an engineer
+  - value: None
+    label: of your data used to train AI
+  - value: 1 working day
+    label: to reply to every enquiry
+stack:
+  - Playwright
+  - TypeScript
+  - Python
 valueProps:
-  - title: AI speed, governed
-    body: Tests drafted in hours, not sprints, in a reviewed workflow.
-    icon: sparkles
   - title: One accountable engineer
-    body: Senior ownership from strategy to pipeline. No bench of script writers.
+    body: The person who scopes the work does the work. No bench of junior script writers.
     icon: user-check
   - title: Outcomes you can measure
-    body: Regression time, pipeline speed and flakiness, baselined and reported.
+    body: We baseline regression time, pipeline speed and flakiness, then report against them.
     icon: chart-line
+  - title: Yours to keep
+    body: Code, pipelines and documentation live in your repositories from day one.
+    icon: git-branch
 howItWorks:
-  title: AI does the volume. An engineer makes the calls.
-  intro: AI is fast but fallible, so a specialist decides, reviews and owns every result.
+  title: Every change, reviewed by an engineer
+  intro: AI drafts at speed. Nothing merges until a senior engineer has checked it.
   steps:
     - actor: human
-      title: An engineer sets the boundaries
-      body: Risks, priorities and what data the AI may see.
+      title: Scope set by an engineer
+      body: Risks, priorities and exactly what data the AI may see.
     - actor: ai
-      title: Agents do the volume
-      body: Scenarios, tests, test data and triage, drafted at speed.
+      title: Tests drafted by AI agents
+      body: Scenarios, test code, test data and failure triage.
     - actor: human
-      title: Everything is reviewed before merge
-      body: Checked in a pull request. Every new test must prove it can fail.
+      title: Reviewed before merge
+      body: Every new test must prove it can fail.
     - actor: human
-      title: Results are measured
-      body: Tracked against the baseline we agree at the start.
+      title: Measured against your baseline
+      body: Regression time, pipeline speed and flakiness.
 foundingOffer:
   title: Founding client programme
   body: 20% off a QA health check or automation pilot, with direct access to the founder. In return, if you are happy with the results, we publish them as an anonymised case study.
